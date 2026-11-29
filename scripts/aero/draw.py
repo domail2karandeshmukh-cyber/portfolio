@@ -305,7 +305,7 @@ def fan_ri(post):
     calls.append(co(v, (275, 85, 162 + lift - 10), 170, -40, "1", "001"))
     calls.append(co(v, (303, 269, 60 + lift - 10), -190, 120, "11", "011"))
     body += "".join(calls)
-    title = "Fan assembly - removal and installation (" + ("after" if post else "before") + " Modification M01)"
+    title = "Fan Assembly - Removal and Installation (" + ("After" if post else "Before") + " Modification M01)"
     desc = ("Exploded view: the fan assembly (1) lifted off the base plate. " + ("Two quick-release latches (4) on two brackets (5) hold it." if post else
             "Four screws (2) and four washers (3) hold its flange to the base plate.") + " The connector (11) is disconnected.")
     return svg(ICN["fan-latches" if post else "fan-screws"], title, desc, body, "Fictional training rig. Not to scale.")
@@ -331,7 +331,7 @@ def filter_view():
     body += '<circle cx="60" cy="72" r="30" fill="#fff" stroke="#1b1b1b"/><circle cx="60" cy="72" r="14" fill="#2e8b57" stroke="#1b1b1b"/>'
     body += '<circle cx="150" cy="72" r="30" fill="#fff" stroke="#1b1b1b"/><circle cx="150" cy="72" r="14" fill="#c62828" stroke="#1b1b1b"/>'
     body += label(60, 114, "Green: serviceable", "middle", 10.5) + label(150, 114, "Red: blocked", "middle", 10.5) + "</g>"
-    return svg(ICN["filter"], "Air filter - examination",
+    return svg(ICN["filter"], "Air Filter - Examination",
                "Exploded view of the air filter: the filter element (7) pulled out of the filter housing (6), the clamp (8) released, and the differential pressure indicator (9) on top. An inset shows the green and red bands of the indicator.",
                body, "Fictional training rig. Not to scale.")
 
@@ -405,7 +405,7 @@ def control_front():
     s += f'<rect x="76" y="120" width="44" height="40" rx="3" fill="#fff" stroke="{INK}"/><circle cx="98" cy="140" r="11" fill="#fff" stroke="{INK}"/><line x1="92" y1="140" x2="104" y2="140" stroke="{INK}" stroke-width="2"/>'
     s += label(98, 186, "R2", "middle", 13, "600") + label(98, 200, "adjustment", "middle", 10)
     s += "</g>"
-    return svg(ICN["control"], "Control box - controls, indicators, test points and adjustment potentiometer",
+    return svg(ICN["control"], "Control Box - Controls, Indicators, Test Points and Adjustment Potentiometer",
                "Front panel of the control box with the power switch S1, circuit breaker CB1, POWER lamp DS1, FAN FAULT lamp DS2, speed control R1 with MIN and MAX, and test points TP1 and TP2. A second view shows the circuit board inside with the adjustment potentiometer R2.",
                s, "Fictional training rig. Not to scale.")
 
