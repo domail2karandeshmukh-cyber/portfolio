@@ -462,7 +462,7 @@
     if (sel.kind === "clip") {
       var c = find(P.clips, sel.id); if (!c) { sel = null; return props(); }
       var m = MEDIA[c.media], i = P.clips.indexOf(c);
-      h = "<h3>" + esc(T("Clip {n}: {name}", { n: i + 1, name: m.name })) + "</h3>" + field(T("Starts at (s in the footage)"), "in", c.in.toFixed(2)) + field(T("Ends at (s in the footage)"), "out", c.out.toFixed(2)) +
+      h = "<h3>" + esc(Kit.h("Clip {n}: {name}", { n: i + 1, name: m.name })) + "</h3>" + field(T("Starts at (s in the footage)"), "in", c.in.toFixed(2)) + field(T("Ends at (s in the footage)"), "out", c.out.toFixed(2)) +
         '<p class="ann-btns"><button type="button" class="btn line sm" data-act="in-here">' + T("Start here") + '</button><button type="button" class="btn line sm" data-act="out-here">' + T("End here") + "</button>" +
         '<button type="button" class="btn line sm" data-act="left"' + (i ? "" : " disabled") + ">" + T("Move earlier") + '</button><button type="button" class="btn line sm" data-act="right"' + (i < P.clips.length - 1 ? "" : " disabled") + ">" + T("Move later") + '</button><button type="button" class="btn line sm" data-act="del">' + T("Delete clip") + "</button></p>";
     } else if (sel.kind === "overlay") {
@@ -482,7 +482,7 @@
       h = "<h3>" + T("Marker") + "</h3>" + field(T("Label"), "label", mk.label, "text") + field(T("Time (s)"), "t", mk.t.toFixed(2)) + '<p class="ann-btns"><button type="button" class="btn line sm" data-act="del">' + T("Delete") + "</button></p>";
     } else if (sel.kind === "narration") {
       var n = P.narration, nm = MEDIA[n.media];
-      h = "<h3>" + esc(T("Narration: {name}", { name: nm.name })) + "</h3>" + '<div class="vd-two">' + field(T("Starts at (s on the timeline)"), "offset", n.offset.toFixed(2)) + field(T("Volume (%)"), "volume", Math.round(n.volume * 100), "number", ' step="5" min="0" max="200"') + "</div>" +
+      h = "<h3>" + esc(Kit.h("Narration: {name}", { name: nm.name })) + "</h3>" + '<div class="vd-two">' + field(T("Starts at (s on the timeline)"), "offset", n.offset.toFixed(2)) + field(T("Volume (%)"), "volume", Math.round(n.volume * 100), "number", ' step="5" min="0" max="200"') + "</div>" +
         '<div class="vd-two">' + field(T("Trim start (s)"), "trimIn", (n.trimIn || 0).toFixed(2)) + field(T("Trim end (s)"), "trimOut", (n.trimOut || nm.duration).toFixed(2)) + "</div>" +
         '<div class="vd-two">' + field(T("Fade in (s)"), "fadeIn", n.fadeIn) + field(T("Fade out (s)"), "fadeOut", n.fadeOut) + "</div>" + '<p class="ann-btns"><button type="button" class="btn line sm" data-act="del">' + T("Remove narration") + "</button></p>";
     } else if (sel.kind === "cursor") {

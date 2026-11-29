@@ -73,7 +73,7 @@ with sync_playwright() as p:
         # aerospace: the interface is translated; the publication, written in English, stays English and says so
         pg.goto(f"{BASE}/{lang}/studio/ietm?dm=DMC-ARFRIG-A-20-00-00-00A-520A-A", wait_until="networkidle"); pg.wait_for_timeout(900)
         body = pg.evaluate("(() => { const b = document.querySelector('#ie-main .s1k-body'); return b ? { lang: b.lang, text: b.innerText } : null; })()")
-        check(f"{lang}: the IETM shows the module in English, marked en-US, with its generated text (WARNING, Procedure) in English", body and body["lang"] == "en-US" and "Procedure" in body["text"] and "Preliminary requirements" in body["text"], body and (body["lang"], body["text"][:80]))
+        check(f"{lang}: the IETM shows the module in English, marked en-US, with its generated text (WARNING, Procedure) in English", body and body["lang"] == "en-US" and "Procedure" in body["text"] and "Preliminary Requirements" in body["text"], body and (body["lang"], body["text"][:80]))
         check(f"{lang}: the IETM's own controls are in the language, and its links stay in it", pg.evaluate("document.querySelector('#ie-main h2').lang") == "en-US" and pg.evaluate(f"Array.from(document.querySelectorAll('#ie-main a.s1k-dmref')).every(a => !a.getAttribute('href').startsWith('/studio'))"))
         pg.goto(f"{BASE}/{lang}/studio/ietm?dm=DMC-ARFRIG-A-00-00-00-00A-941A-D", wait_until="networkidle"); pg.wait_for_timeout(1200)
         ipc_link = pg.evaluate("(() => { const a = Array.from(document.querySelectorAll('#ie-main a.btn')).find(a => a.getAttribute('href').includes('/studio/ipc')); return a ? a.getAttribute('href') : ''; })()")

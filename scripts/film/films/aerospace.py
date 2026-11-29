@@ -23,7 +23,7 @@ TOUCH = False
 REMOVE = "DMC-ARFRIG-A-20-00-00-00A-520A-A_002-00_EN-US.XML"
 
 LAST_CARD = (
-    "<h2>Aerospace technical publications, on a fictional training rig.</h2>"
+    "<h2>Aerospace Technical Publications, on a Fictional Training Rig</h2>"
     '<p class="url">karandeshmukh.dev/studio/aerospace</p>'
     '<p class="who"><b>Karan Deshmukh</b>Technical Documentation Specialist. Demonstrations only: the rig and its data are invented, '
     "and nothing here is approved maintenance data.</p>"

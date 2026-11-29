@@ -38,7 +38,7 @@
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem("s1k-work") || "{}"); } catch (e) { saved = {}; }
     var names = Object.keys(saved);
-    $("#cd-work").innerHTML = names.length ? '<h3 class="ae-h3">' + esc(T("Saved in this browser")) + "</h3><ul>" + names.map(function (n) { return '<li><a href="' + esc(S1K.pageHref("/studio/s1000d?open=" + encodeURIComponent("saved:" + n))) + '"><code>' + esc(n) + "</code></a> <small>" + esc(T("saved {when}", { when: saved[n].at.slice(0, 16).replace("T", " ") })) + "</small></li>"; }).join("") + "</ul>" : "";
+    $("#cd-work").innerHTML = names.length ? '<h3 class="ae-h3">' + esc(Kit.h("Saved in this browser")) + "</h3><ul>" + names.map(function (n) { return '<li><a href="' + esc(S1K.pageHref("/studio/s1000d?open=" + encodeURIComponent("saved:" + n))) + '"><code>' + esc(n) + "</code></a> <small>" + esc(T("saved {when}", { when: saved[n].at.slice(0, 16).replace("T", " ") })) + "</small></li>"; }).join("") + "</ul>" : "";
   }
 
   /* ---------- One module ---------- */
@@ -90,19 +90,19 @@
       (id.kind === "dm" && !/^(022|00W|00Q|00P)$/.test(id.infoCode) ? '<a class="btn line sm" href="' + esc(S1K.pageHref("/studio/ietm?dm=" + encodeURIComponent(id.code))) + '">' + esc(T("Read it in the IETM")) + "</a>" : "") + "</p>";
     // relationships
     var out = R.dm.filter(function (r) { return !r.brex && !r.act; }).map(function (r) { var t = db.get(r.code, r.issue) || db.latest(r.code); return t ? "<li>" + link(t) + "</li>" : "<li><code>" + esc(r.code) + "</code> " + esc(T("(not in the CSDB)")) + "</li>"; });
-    html += '<h3 class="ae-h3">' + esc(T("Relationships")) + '</h3><div class="cd-rel"><div><h4>' + esc(T("Refers to")) + "</h4><ul>" + (out.join("") || "<li>" + esc(T("No other module")) + "</li>") + "</ul></div>" +
-      "<div><h4>" + esc(T("Referred to by")) + "</h4><ul>" + (by.filter(function (o) { return o.id.kind === "dm"; }).map(function (o) { return "<li>" + link(o) + "</li>"; }).join("") || "<li>" + esc(T("No data module")) + "</li>") + "</ul></div>" +
-      "<div><h4>" + esc(T("In publications")) + "</h4><ul>" + (pubs.map(function (o) { var r = S1K.refs(o.doc).dm.filter(function (q) { return q.code === id.code; })[0]; return "<li>" + link(o) + (r && r.issue ? " " + esc(T("contains issue {n}", { n: r.issue })) : "") + "</li>"; }).join("") || "<li>" + esc(id.kind === "pm" ? T("This is a publication module.") : T("Not in a publication")) + "</li>") + "</ul></div>" +
-      "<div><h4>" + esc(T("Illustrations")) + "</h4><ul>" + (R.icn.map(function (g) { return '<li><a href="' + esc(S1K.icnUrl(g.icn)) + '"><code>' + esc(g.icn) + "</code></a></li>"; }).join("") || "<li>" + esc(T("None")) + "</li>") + "</ul></div></div>";
+    html += '<h3 class="ae-h3">' + esc(Kit.h("Relationships")) + '</h3><div class="cd-rel"><div><h4>' + esc(Kit.h("Refers to")) + "</h4><ul>" + (out.join("") || "<li>" + esc(T("No other module")) + "</li>") + "</ul></div>" +
+      "<div><h4>" + esc(Kit.h("Referred to by")) + "</h4><ul>" + (by.filter(function (o) { return o.id.kind === "dm"; }).map(function (o) { return "<li>" + link(o) + "</li>"; }).join("") || "<li>" + esc(T("No data module")) + "</li>") + "</ul></div>" +
+      "<div><h4>" + esc(Kit.h("In publications")) + "</h4><ul>" + (pubs.map(function (o) { var r = S1K.refs(o.doc).dm.filter(function (q) { return q.code === id.code; })[0]; return "<li>" + link(o) + (r && r.issue ? " " + esc(T("contains issue {n}", { n: r.issue })) : "") + "</li>"; }).join("") || "<li>" + esc(id.kind === "pm" ? T("This is a publication module.") : T("Not in a publication")) + "</li>") + "</ul></div>" +
+      "<div><h4>" + esc(Kit.h("Illustrations")) + "</h4><ul>" + (R.icn.map(function (g) { return '<li><a href="' + esc(S1K.icnUrl(g.icn)) + '"><code>' + esc(g.icn) + "</code></a></li>"; }).join("") || "<li>" + esc(T("None")) + "</li>") + "</ul></div></div>";
     // checks
-    html += '<h3 class="ae-h3">' + esc(T("Checks")) + '</h3><ul class="cd-checks">' + (ci && ci.schema ? '<li class="ae-' + (ci.schema === "pass" ? "pass" : "fail") + '">' + esc(ci.schema === "pass" ? T("Valid against the official S1000D Issue 6 schema (build check, {date}).", { date: db.index.validation.checked.slice(0, 10) }) : T("Not valid against the official schema in the build check.")) + "</li>" : "") +
+    html += '<h3 class="ae-h3">' + esc(Kit.h("Checks")) + '</h3><ul class="cd-checks">' + (ci && ci.schema ? '<li class="ae-' + (ci.schema === "pass" ? "pass" : "fail") + '">' + esc(ci.schema === "pass" ? T("Valid against the official S1000D Issue 6 schema (build check, {date}).", { date: db.index.validation.checked.slice(0, 10) }) : T("Not valid against the official schema in the build check.")) + "</li>" : "") +
       (ci && ci["default-brex"] ? '<li class="ae-' + (ci["default-brex"] === "pass" ? "pass" : "fail") + '">' + esc(ci["default-brex"] === "pass" ? T("No rule of the S1000D Issue 6 default BREX is broken (build check).") : T("The S1000D default BREX check found a problem.")) + "</li>" : "") +
       check.layers.map(function (l) { return '<li class="ae-' + l.status + '">' + esc(l.name) + ": " + esc(l.findings[0] ? l.findings[0].message : "") + (l.findings.length > 1 ? " " + esc(T("(+{n} more)", { n: l.findings.length - 1 })) : "") + "</li>"; }).join("") + "</ul>";
     // history
     if (issues.length > 1) {
-      html += '<h3 class="ae-h3">' + esc(T("History")) + "</h3><ol class=\"cd-hist\">" + issues.map(function (o) { return "<li>" + link(o) + " · " + esc(o.id.date) + (o.id.rfu.length ? "<br><small" + S1K.langAttr(o.id) + ">" + esc(o.id.rfu[0].text) + "</small>" : "") + "</li>"; }).join("") + "</ol>";
+      html += '<h3 class="ae-h3">' + esc(Kit.h("History")) + "</h3><ol class=\"cd-hist\">" + issues.map(function (o) { return "<li>" + link(o) + " · " + esc(o.id.date) + (o.id.rfu.length ? "<br><small" + S1K.langAttr(o.id) + ">" + esc(o.id.rfu[0].text) + "</small>" : "") + "</li>"; }).join("") + "</ol>";
       var prev = issues[issues.indexOf(x) - 1] || issues[0], next = prev === x ? issues[1] : x, d = diff(prev.text, next.text);
-      html += '<h4>' + esc(T("Issue {a} compared with issue {b}: {add} lines added, {del} removed", { a: prev.id.issue, b: next.id.issue, add: d.added, del: d.removed })) + '</h4><div class="cd-diffbox" role="region" tabindex="0" aria-label="' + esc(T("Changes between issues")) + '">' + d.html + "</div>";
+      html += '<h4>' + esc(Kit.h("Issue {a} compared with issue {b}: {add} lines added, {del} removed", { a: prev.id.issue, b: next.id.issue, add: d.added, del: d.removed })) + '</h4><div class="cd-diffbox" role="region" tabindex="0" aria-label="' + esc(T("Changes between issues")) + '">' + d.html + "</div>";
     }
     html += '<details class="cd-src"><summary>' + esc(T("XML source ({n} lines)", { n: x.text.split("\n").length })) + '</summary><div class="cd-xmlbox" role="region" tabindex="0" aria-label="' + esc(T("XML source")) + '">' + pretty(x.text) + "</div></details>";
     $("#cd-d-h").textContent = id.title;

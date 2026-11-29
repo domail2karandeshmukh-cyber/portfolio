@@ -67,7 +67,7 @@ with sync_playwright() as p:
     pg.fill("#se-info", "Remove procedure (draft)"); pg.wait_for_timeout(600)
     check("the form edits the infoName in the XML", "<infoName>Remove procedure (draft)</infoName>" in pg.input_value("#se-xml"))
     st, text = status_of(pg, "Identification")
-    check("a non-standard infoName for 520 is a warning", st == "ae-warn" and "Remove procedure" in text, text)
+    check("a non-standard infoName for 520 is a warning", st == "ae-warn" and "Remove Procedure" in text, text)
     st, _ = status_of(pg, "Official")
     check("after an edit the official-schema result is no longer claimed", st == "ae-skip", st)
     pg.fill("#se-dmc [data-a=systemCode]", "70"); pg.wait_for_timeout(600)
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     pg.click("#se-save"); pg.wait_for_timeout(300)
     check("saving keeps the module in this browser and lists it", pg.locator("#se-open option[value^='saved:']").count() >= 1, pg.inner_text("#se-status"))
     pg.click("#se-tab-preview"); pg.wait_for_timeout(300)
-    check("the preview renders the module", "Preliminary requirements" in pg.inner_text("#se-preview") and "Open the access panel." in pg.inner_text("#se-preview"))
+    check("the preview renders the module", "Preliminary Requirements" in pg.inner_text("#se-preview") and "Open the access panel." in pg.inner_text("#se-preview"))
     pg.click("#se-tab-checks")
     f = _os.path.join(OUT, "visitor.xml"); open(f, "w").write(good.replace("Hold the fan assembly", "Hold the fan assembly firmly"))
     pg.set_input_files("#se-file", f); pg.wait_for_timeout(800)
@@ -208,7 +208,7 @@ with sync_playwright() as p:
     check("a search result opens with the word marked", pg.locator("#ie-main mark.ie-hit").count() >= 1)
     pg.goto(BASE + "/studio/ietm?dm=DMC-ARFRIG-A-20-00-00-00A-720A-A", wait_until="networkidle"); pg.wait_for_timeout(800)
     pg.click("#ie-main a.s1k-dmref[data-code$='340A-A']"); pg.wait_for_timeout(700)
-    check("a cross-reference opens the module it names", "Fan assembly - Function test" in pg.inner_text("#ie-main h2"))
+    check("a cross-reference opens the module it names", "Fan Assembly - Function Test" in pg.inner_text("#ie-main h2"))
     code = pg.evaluate("IETM.renderAll()")
     check("the whole publication renders for printing", pg.locator("#ie-printarea .ie-psec").count() == 8, code)
     # Version 10.1: printed, the labels are a size larger than drawn. Each one has to stay inside its drawing and clear
@@ -250,7 +250,7 @@ with sync_playwright() as p:
     off = ctx.new_page(); oerr = []
     off.on("pageerror", lambda e: oerr.append(str(e)))
     off.goto("file://" + _os.path.join(d, "arf1-ietm", "index.html")); off.wait_for_timeout(1200)
-    check("the offline IETM opens from a file, with its contents and no script error", off.locator("#ie-toc li").count() == 8 and not oerr and "Training rig - Description" in off.inner_text("#ie-main"), oerr)
+    check("the offline IETM opens from a file, with its contents and no script error", off.locator("#ie-toc li").count() == 8 and not oerr and "Training Rig - Description" in off.inner_text("#ie-main"), oerr)
     off.goto("file://" + _os.path.join(d, "arf1-ietm", "index.html") + "?dm=DMC-ARFRIG-A-00-00-00-00A-941A-D"); off.wait_for_timeout(1200)
     check("offline, the parts data draws its picture inline", off.locator("#ie-main .s1k-svg svg").count() == 1, oerr)
     off.close()
@@ -340,7 +340,7 @@ with sync_playwright() as p:
     pdf = urllib.request.urlopen(BASE + "/studio/aerospace/downloads/arf1-maintenance-publication.pdf").read()
     from pypdf import PdfReader
     rd = PdfReader(io.BytesIO(pdf)); first = rd.pages[0].extract_text() + rd.pages[1].extract_text()
-    check("the maintenance PDF opens with a title page, highlights and the list of effective data modules", "Unverified" in first and "Highlights of issue 002" in first and "List of effective data modules" in first, first[:200])
+    check("the maintenance PDF opens with a title page, highlights and the list of effective data modules", "Unverified" in first and "Highlights of Issue 002" in first and "List of Effective Data Modules" in first, first[:200])
     def marks(o): return sum(marks(x) if isinstance(x, list) else 1 for x in o)
     check("the maintenance PDF has bookmarks, tags and a title that says it is not maintenance data", marks(rd.outline) > 20 and "/StructTreeRoot" in rd.trailer["/Root"] and "not maintenance data" in (rd.metadata.title or ""), rd.metadata.title)
     blank = [i + 1 for i, pgx in enumerate(rd.pages) if len(_re.sub(r"\s+|Demonstration data.*?Page \d+ of \d+", "", pgx.extract_text())) < 15]
