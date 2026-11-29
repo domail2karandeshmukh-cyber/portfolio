@@ -45,9 +45,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 
 /* The checklist */
 .rail .rk{margin:0 0 6px;font:500 13px/1 var(--mono);color:var(--annot)}
-.rail .rt{margin:0 0 16px;font:400 26px/1.1 var(--serif);color:#fff}
+.rail .rt{margin:0 0 12px;font:400 26px/1.1 var(--serif);color:#fff}
 .reqs{list-style:none;margin:0;padding:0;display:grid;gap:3px}
-.reqs li{display:flex;align-items:center;gap:11px;font:400 15px/1.25 var(--sans);color:#8E9097;padding:5px 8px;border-radius:5px;transition:color .3s,background .6s}
+.reqs li{display:flex;align-items:center;gap:11px;font:400 15px/1.25 var(--sans);color:#8E9097;padding:4px 8px;border-radius:5px;transition:color .3s,background .6s}
 .reqs li i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4A4C52;position:relative;transition:background .25s,box-shadow .25s,transform .4s cubic-bezier(.2,1.8,.4,1)}
 .reqs li i::after{content:"";position:absolute;left:5.5px;top:2.5px;width:5px;height:9px;border:solid #0B2E16;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1) .08s}
 .reqs li.ok{color:#fff}
@@ -174,6 +174,37 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #media .list .chip{text-align:center;font-size:15px;padding:9px 10px}
 #media .list .chip.t{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+
+/* 4b. APIs */
+.gq{position:absolute;left:0;top:6px;width:430px;border-radius:12px;overflow:hidden;background:#141518;box-shadow:0 26px 50px -22px rgba(17,17,17,.5)}
+.gq .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1E1F23;font:600 12px/1 var(--mono);color:#C9CBD1}
+.gq .hd b{background:var(--annot);color:#0B2E16;padding:4px 6px;border-radius:3px;font-weight:700}
+.gq pre{margin:0;padding:12px 16px 10px;font:500 13.5px/1.55 var(--mono);color:#E6E6E3;white-space:pre}
+.gq pre span{display:block;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s}
+.gq pre span.on{opacity:1;transform:none}
+.gq .k{color:#8FB8FF}.gq .s{color:var(--annot)}.gq .n{color:#F4C542}
+.gq .res{border-top:1px solid #2A2B30;background:#0F1012}
+.gq .res .lb{display:block;opacity:1;transform:none;color:#8E9097;font-size:11px;margin-bottom:2px}
+.checks{position:absolute;left:452px;top:6px;width:304px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px 12px}
+.checks h3{margin:0 0 8px;font:650 15px/1.2 var(--sans);color:var(--ink)}
+.checks ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.checks li{display:flex;align-items:center;gap:9px;font:400 13.5px/1.25 var(--sans);color:var(--mute);opacity:.35;transition:opacity .25s,color .25s}
+.checks li i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9CBD1;position:relative;transition:background .2s,box-shadow .2s}
+.checks li i::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .25s}
+.checks li.on{opacity:1;color:var(--ink)}
+.checks li.on i{background:var(--green);box-shadow:none}
+.checks li.on i::after{transform:rotate(45deg) scale(1)}
+.checks li em{font-style:normal;font:600 10px/1 var(--mono);color:var(--red);border:1px solid currentColor;border-radius:3px;padding:2px 4px;margin-left:auto}
+.checks .more{opacity:.35}
+.checks .pass{margin-top:10px;padding:9px 11px;border-radius:7px;background:#E8F7EC;color:#0B4F2C;font:650 14px/1.25 var(--sans);display:flex;justify-content:space-between;align-items:baseline}
+.checks .pass b{font:400 30px/1 var(--serif);color:var(--green)}
+.fails{position:absolute;left:452px;top:356px;width:304px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#FBEAE8;border:1px solid #F1C4BE;font:400 14px/1.35 var(--sans);color:#6B1D14}
+.fails b{color:var(--red)}
+.rest{position:absolute;left:0;top:356px;width:430px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#fff;border:1px solid var(--rule);font:400 14px/1.35 var(--sans);color:var(--ink2)}
+.rest b{color:var(--ink)}
+.reqs li.plus2{margin-top:0}
+#card .who .place{display:block;color:var(--annot);font-size:15px;margin-top:2px}
+
 /* 8. process */
 .life{display:flex;gap:7px}
 .life span{flex:1;text-align:center;font:500 14px/1.2 var(--sans);padding:12px 4px;border-radius:6px;background:#fff;border:1px solid var(--rule);color:var(--mute);transition:background .3s,color .3s,border-color .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
@@ -264,6 +295,17 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
   </div>
 </div></section>
 
+<section class="slide" id="api"><div class="cam">
+  <h2 class="q" id="q-api">APIs?</h2>
+  <div class="body" id="b-api">
+    <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">his library API</span></div><pre><span id="g-q1"><span class="k">query</span> FirstPage {</span><span id="g-q2">  documents(<span class="k">first</span>: <span class="n">3</span>) {</span><span id="g-q3">    totalCount</span><span id="g-q4">    edges { node { id title kind } }</span><span id="g-q5">  }</span><span id="g-q6">}</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "documents": {</span><span id="g-r2">  "totalCount": <span class="n">25</span>,</span><span id="g-r3">  "edges": [{ "node": { "id": <span class="s">"cg-threat"</span>,</span><span id="g-r4">      "title": <span class="s">"Threat model"</span>, …</span></pre></div>
+    <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Read the first page</li><li id="g-c2"><i></i>Read the next page</li><li id="g-c3"><i></i>Keep one kind of document</li><li id="g-c4"><i></i>Read one document</li><li id="g-c5"><i></i>Send feedback without a token<em>ERROR</em></li><li id="g-c6"><i></i>Ask for a field that doesn't exist<em>ERROR</em></li><li class="more" id="g-c7"><i></i>and 5 more, errors included</li></ol>
+      <div class="pass in" id="g4"><span>Answers that match</span><b><span id="gn">0</span> of 11</b></div></div>
+    <div class="fails in" id="g3"><b>If one answer changes, the build fails.</b> The guide can't drift from the API.</div>
+    <div class="rest in" id="g5"><b>Also: a REST reference</b> from an OpenAPI 3.1 description, with every request and response recorded.</div>
+  </div>
+</div></section>
+
 <section class="slide" id="proof"><div class="cam">
   <h2 class="q" id="q-proof">Accuracy?</h2>
   <div class="body" id="b-proof">
@@ -315,13 +357,13 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
   <h2 class="in" id="z1">Every Requirement, <em>Answered</em></h2>
   <p class="ready in" id="z4">Karan is ready to start. Scan for more.</p>
   <div class="codes">
-    <figure class="code main pop" id="sc1"><img src="qr.svg" alt=""><b>The Evidence</b><small>His page for Swan</small></figure>
+    <figure class="code main pop" id="sc1"><img src="qr.svg" alt=""><b>His Portfolio</b><small>Made for Swan</small></figure>
     <figure class="code pop" id="sc2"><img src="qr-yt.svg" alt=""><b>His Videos</b><small>YouTube playlist</small></figure>
     <figure class="code pop" id="sc3"><img src="qr-gif.svg" alt=""><b>His GIFs</b><small>How-to GIFs on Drive</small></figure>
     <figure class="code pop" id="sc4"><img src="qr-cv.svg" alt=""><b>His CV</b><small>PDF</small></figure>
   </div>
   <div class="reach in" id="z3"><p class="talk" id="z6">Let's talk</p>
-    <p class="who"><b>Karan Deshmukh</b>, technical writer<span class="tel" id="tel"></span><span class="mail">domail2karandeshmukh@gmail.com</span></p></div>
+    <p class="who"><b>Karan Deshmukh</b>, technical writer<span class="tel" id="tel"></span><span class="mail">domail2karandeshmukh@gmail.com</span><span class="place">Based in France: remote, or any Swan hub</span></p></div>
 </div></section>
 
 </div>
@@ -342,6 +384,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
     <li id="r-edit"><i></i>Self-Editing and Review</li>
     <li id="r-a11y"><i></i>Accessibility and Localization</li>
     <li id="r-plus" class="plus"><i></i>Plus: Video, Voiceover and GIFs</li>
+    <li id="r-api" class="plus2"><i></i>Plus: GraphQL and REST APIs</li>
   </ol>
   <div class="tally"><b id="tally">0</b><span>of 11 requirements<br>answered</span></div>
 </aside>
@@ -351,6 +394,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 // The film calls these. Time moves only when the film moves it, so every count and tick lands on its frames.
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
+function seq(ids, gap) { ids.split(" ").forEach(function (i, n) { setTimeout(function () { on(i); }, n * gap); }); }
+function up(id, to, ms) { var b = $(id), n = 0, step = ms / to; (function f() { b.textContent = n; if (n < to) { n++; setTimeout(f, step); } })(); }
+function greet(name) { document.querySelector("#intro h1").innerHTML = "Hello, " + name + "<br>and the Swan Team" + '<span class="hi" id="hi"></span>'; document.querySelector("#intro h1").style.fontSize = "84px"; }
 function tel(t) { $("tel").textContent = t; }
 function go(id) {
   if (current) { current.classList.remove("on"); current.classList.add("gone"); }
@@ -373,7 +419,7 @@ function tick(ids) {
   ids.split(" ").forEach(function (i, n) {
     setTimeout(function () {
       var li = $(i); li.classList.add("ok", "now");
-      if (i !== "r-plus" && !done[i]) {
+      if (i !== "r-plus" && i !== "r-api" && !done[i]) {
         done[i] = 1; var t = $("tally"); t.textContent = Object.keys(done).length;
         t.classList.add("bump"); setTimeout(function () { t.classList.remove("bump"); }, 260);
       }
