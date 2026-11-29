@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Three Reasons to Hire Karan Deshmukh as Swan's Technical Writer</title>
+<title>Every Requirement, with Proof: Karan Deshmukh for Swan's Technical Writer Role</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <style>
@@ -16,97 +16,130 @@
  --serif:"Instrument Serif",Georgia,serif;--sans:"Lexend Deca",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-.stage{position:absolute;inset:0 0 116px 0;overflow:hidden;background:var(--night)}
-.slide{position:absolute;inset:0;padding:54px 72px 0;background:var(--desk);opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .7s var(--ease)}
-.slide.on{opacity:1;transform:none}
-.slide.gone{opacity:0;transform:translateY(-14px)}
-.dark{background:var(--night);color:#fff}
-/* a part that enters on its beat */
-.in{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .6s var(--ease)}
-.in.on{opacity:1;transform:none}
 
-/* the reason's heading: its number, then its claim */
-.rh{display:flex;align-items:baseline;gap:20px;margin:0}
-.rh .n{font:400 30px/1 var(--mono);color:var(--green);border:1.5px solid var(--green);border-radius:50%;width:52px;height:52px;display:inline-grid;place-items:center;flex:none;transform:translateY(-6px)}
-.rh h2{margin:0;font:400 54px/1.05 var(--serif);letter-spacing:-.02em}
+/* The picture: the stage on the left, the posting's checklist on the right, the captions below. */
+.stage{position:absolute;left:0;top:0;width:860px;height:604px;overflow:hidden;background:var(--night)}
+.rail{position:absolute;left:860px;top:0;width:420px;height:604px;background:var(--night);color:#fff;padding:30px 30px 0;border-left:1px solid #26272B}
+.slide{position:absolute;inset:0;padding:44px 52px 0;background:var(--desk);opacity:0;transform:translateY(16px);transition:opacity .55s ease-out,transform .65s var(--ease)}
+.slide.on{opacity:1;transform:none}
+.slide.gone{opacity:0;transform:translateY(-12px)}
+.in{opacity:0;transform:translateY(14px);transition:opacity .45s ease-out,transform .55s var(--ease)}
+.in.on{opacity:1;transform:none}
+.pop{opacity:0;transform:scale(.86);transition:opacity .3s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1),background .35s,border-color .35s}
+.pop.on{opacity:1;transform:none}
+.k{margin:0 0 10px;font:500 14px/1 var(--mono);color:var(--green);letter-spacing:.01em}
+h2{margin:0;font:400 46px/1.04 var(--serif);letter-spacing:-.02em}
+.shot{position:absolute;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule),0 18px 40px -18px rgba(17,17,17,.3)}
+.shot img{display:block;width:100%}
+
+/* The checklist */
+.rail .rk{margin:0 0 6px;font:500 13px/1 var(--mono);color:var(--annot)}
+.rail .rt{margin:0 0 16px;font:400 26px/1.1 var(--serif);color:#fff}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.reqs li{display:flex;align-items:center;gap:11px;font:400 15px/1.25 var(--sans);color:#8E9097;padding:5px 8px;border-radius:5px;opacity:0;transform:translateX(16px);transition:opacity .35s ease-out,transform .45s var(--ease),color .3s,background .6s}
+.reqs li.in{opacity:1;transform:none}
+.reqs li i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4A4C52;position:relative;transition:background .25s,box-shadow .25s}
+.reqs li i::after{content:"";position:absolute;left:5.5px;top:2.5px;width:5px;height:9px;border:solid #0B2E16;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1) .08s}
+.reqs li.ok{color:#fff}
+.reqs li.ok i{background:var(--annot);box-shadow:none}
+.reqs li.ok i::after{transform:rotate(45deg) scale(1)}
+.reqs li.now{background:rgba(108,233,117,.16)}
+.reqs li.plus{margin-top:6px;border-top:1px dashed #33353A;border-radius:0;padding-top:10px}
+.tally{position:absolute;left:30px;right:30px;bottom:22px;display:flex;align-items:baseline;gap:12px;border-top:1px solid #26272B;padding-top:12px}
+.tally b{font:400 52px/1 var(--serif);color:var(--annot);min-width:1.1em}
+.tally span{font:400 15px/1.35 var(--sans);color:#B7B9BF}
 
 /* 1. intro */
-#intro{display:flex;flex-direction:column;justify-content:center;padding:0 110px}
-#intro .for{font:500 18px/1 var(--mono);color:var(--annot);margin:0 0 26px}
-#intro h1{margin:0;font:400 92px/1 var(--serif);letter-spacing:-.025em}
-#intro .who{margin:30px 0 0;font:400 23px/1.45 var(--sans);color:#B7B9BF;max-width:36em}
-#intro .who b{color:#fff;font-weight:600}
+#intro{display:flex;flex-direction:column;justify-content:center;padding:0 60px;background:var(--night);color:#fff}
+#intro .k{color:var(--annot);font-size:16px;margin-bottom:22px}
+#intro h1{margin:0;font:400 84px/.98 var(--serif);letter-spacing:-.025em}
+#intro h1 em{font-style:normal;color:var(--annot)}
+#intro p.sub{margin:26px 0 0;font:400 21px/1.45 var(--sans);color:#B7B9BF;max-width:30em}
+#intro p.sub b{color:#fff;font-weight:600}
 
-/* 2. scale */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
-.tile{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:24px 24px 22px;min-height:300px;display:flex;flex-direction:column}
-.tile .big{font:400 76px/1 var(--serif);letter-spacing:-.03em;margin:0}
-.tile p{margin:16px 0 0;font:400 18px/1.45 var(--sans);color:var(--ink2)}
-.tile .where{margin-top:auto;padding-top:18px;font:600 15px/1 var(--sans);color:var(--ink)}
-.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;align-self:flex-start;background:var(--ink);color:#fff;font:500 13px/1 var(--sans);padding:7px 10px;border-radius:4px}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
-.badge.demo{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.badge.demo::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* 2. who */
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.count{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:20px 20px 18px}
+.count b{display:block;font:400 74px/1 var(--serif);letter-spacing:-.03em}
+.count span{display:block;margin-top:10px;font:400 16px/1.4 var(--sans);color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{font:500 16px/1 var(--sans);padding:10px 14px;border-radius:99px;background:#fff;border:1px solid var(--rule);color:var(--ink2);transition:background .3s,color .3s,border-color .3s}
+.chip.lit{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* 3. before */
-.shot{position:absolute;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 18px 40px -18px rgba(17,17,17,.28)}
-.shot img{display:block;width:100%}
-#before .card{left:72px;top:142px;width:430px;transform-origin:50% 62%;transition:transform 1.4s var(--ease)}
-#before .card.zoom{transform:scale(1.06)}
-.tag{position:absolute;left:56px;top:116px;z-index:3;font:700 15px/1 var(--sans);color:var(--red);background:#fff;box-shadow:inset 0 0 0 1.5px var(--red);padding:6px 12px;border-radius:99px}
-.ring{position:absolute;border:3px solid var(--red);border-radius:6px;opacity:0;transform:scale(1.15);transition:opacity .35s ease-out,transform .45s var(--ease)}
+/* 3. tools */
+#tools .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+#tools .tool{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:18px 16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+#tools .tool b{font:600 19px/1.2 var(--sans)}
+#tools .tool small{font:400 14px/1.3 var(--sans);color:var(--mute)}
+#tools .tool.z{background:#E9FBEA;border-color:var(--green)}
+#tools .tool.z small{color:var(--green)}
+
+/* 4. code */
+#code .git{left:40px;top:144px;width:492px}
+#code .vale{position:absolute;left:546px;top:150px;width:262px;background:var(--night);color:#fff;border-radius:8px;padding:20px 20px 18px}
+#code .vale p{margin:0;font:500 13px/1.35 var(--mono);color:#8E9097}
+#code .vale .num{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px}
+#code .vale .num b{font:400 92px/.9 var(--serif);color:#FF6B5C;transition:color .4s}
+#code .vale .num b.zero{color:var(--annot)}
+#code .vale .num span{font:400 18px/1 var(--sans);color:#B7B9BF}
+#code .docu{left:546px;top:372px;width:262px;margin:0}
+#code .docu figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(11,11,12,.86);color:#fff;font:500 12px/1 var(--sans);padding:8px 10px}
+
+/* 5. proof */
+#proof .card{left:52px;top:142px;width:388px}
+.ring{position:absolute;border:3px solid var(--red);border-radius:6px;opacity:0;transform:scale(1.15);transition:opacity .3s ease-out,transform .45s var(--ease)}
 .ring.on{opacity:1;transform:none}
-.note{position:absolute;left:580px;width:600px}
-.note .k{font:600 15px/1 var(--sans);color:var(--red);margin:0 0 12px}
-.note .say{margin:0;font:400 40px/1.15 var(--serif);letter-spacing:-.015em}
-#n1{top:190px}
-#n2{top:350px}
-#n2 .k{color:var(--ink)}
-#n2 .say code{font:500 24px/1 var(--mono);background:#fff;border:1px solid var(--rule);padding:3px 7px;border-radius:4px}
+.stamp{position:absolute;padding:14px 18px;border-radius:6px;font:400 30px/1.12 var(--serif);opacity:0;transition:opacity .25s ease-out,transform .4s cubic-bezier(.2,1.5,.4,1)}
+.stamp small{display:block;font:500 13px/1.2 var(--mono);margin-bottom:6px}
+.stamp code{display:inline-block;margin-top:6px;font:500 19px/1 var(--mono)}
+#s-bad{left:470px;top:166px;width:340px;background:#FFF1EF;border:2px solid var(--red);color:var(--ink);transform:rotate(-2deg) scale(1.2)}
+#s-bad.on{opacity:1;transform:rotate(-2deg)}
+#s-bad small{color:var(--red)}
+#s-good{left:470px;top:380px;width:340px;background:#E9FBEA;border:2px solid var(--green);color:var(--ink);transform:rotate(1.5deg) scale(1.2)}
+#s-good.on{opacity:1;transform:rotate(1.5deg)}
+#s-good small{color:var(--green)}
 
-/* 4. after */
-.browser{position:absolute;left:72px;top:132px;width:690px;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule),0 22px 50px -22px rgba(17,17,17,.35)}
-.browser .bar{height:30px;background:#EDEDEA;display:flex;align-items:center;gap:7px;padding:0 12px;font:500 12px/1 var(--sans);color:var(--mute)}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#D3D3CF}
-.browser .bar span{margin-left:12px}
-.browser .view{position:relative;height:404px;overflow:hidden}
-.browser .view .zw{position:absolute;left:0;top:0;width:690px;transition:transform 1.6s var(--ease);transform-origin:0 0}
-.browser .view .zw.zoom{transform:translate(-150px,-92px) scale(1.45)}
-.browser .view img{display:block;width:690px}
-.mark{position:absolute;border:3px solid var(--annot);border-radius:6px;box-shadow:0 0 0 4px rgba(108,233,117,.25);opacity:0;transition:opacity .4s ease-out}
-.mark.on{opacity:1}
-.ok{position:absolute;left:800px;top:150px;width:410px}
-.ok .k{font:600 15px/1 var(--sans);color:var(--green);margin:0 0 12px}
-.ok p{margin:0;font:400 36px/1.15 var(--serif);letter-spacing:-.015em}
-.flow{position:absolute;left:800px;top:290px;width:410px;margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.flow li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:10px 14px;font:500 17px/1.2 var(--sans)}
-.flow li b{font:500 14px/1 var(--mono);color:var(--mute);width:18px}
-.flow li em{font-style:normal;margin-left:auto;font:600 15px/1 var(--sans);color:var(--green)}
+/* 6. ai */
+#ai .page{left:52px;top:138px;width:756px;height:446px}
+#ai .page img{transform-origin:100% 52%;transition:transform 1.6s var(--ease)}
+#ai .page.zoom img{transform:scale(1.3)}
 
-/* 5. evidence */
-#evidence .table{left:72px;top:150px;width:1136px;transform-origin:0 0;transition:transform 1.6s var(--ease)}
-#evidence .table{transform-origin:50% 0}
-#evidence .table.zoom{transform:scale(1.12)}
-.hl{position:absolute;border:3px solid var(--annot);border-radius:6px;box-shadow:0 0 0 4px rgba(108,233,117,.25);opacity:0;transition:opacity .35s ease-out}
-.hl.on{opacity:1}
+/* 7. media */
+#media .frame{left:52px;top:138px;width:520px}
+#media .tl{position:absolute;left:52px;top:484px;width:520px;height:58px;background:var(--night);border-radius:6px;padding:10px 12px;display:grid;grid-template-rows:1fr 1fr;gap:5px}
+#media .tl div{position:relative;border-radius:3px;background:#26272B;overflow:hidden}
+#media .tl div span{position:absolute;top:0;bottom:0;border-radius:3px}
+#media .tl .v span{background:#4C7DF0}
+#media .tl .a span{background:var(--annot)}
+#media .ph{position:absolute;top:6px;bottom:6px;width:2px;background:#fff;left:12px;transition:left 9s linear}
+#media .ph.go{left:506px}
+#media .list{position:absolute;left:600px;top:138px;width:208px;display:grid;gap:8px}
+#media .list .chip{text-align:center;font-size:15px;padding:9px 10px}
+#media .list .chip.t{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rec{position:absolute;left:66px;top:152px;font:600 13px/1 var(--sans);color:#fff;background:var(--red);padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .3s}
+.rec.on{opacity:1}
 
-/* 6. where he'd be new */
-#new{display:flex;flex-direction:column;justify-content:center;padding:0 110px}
-#new .k{font:500 17px/1 var(--mono);color:var(--mute);margin:0 0 22px}
-#new h2{margin:0;font:400 78px/1 var(--serif);letter-spacing:-.025em}
-#new p{margin:28px 0 0;max-width:30em;font:400 26px/1.45 var(--sans);color:var(--ink2)}
-#new p b{color:var(--ink);font-weight:600}
+/* 8. process */
+.life{display:flex;gap:7px;margin-top:28px}
+.life span{flex:1;text-align:center;font:500 14px/1.2 var(--sans);padding:12px 4px;border-radius:5px;background:#fff;border:1px solid var(--rule);color:var(--mute);transition:background .3s,color .3s,border-color .3s}
+.life span.lit{background:var(--ink);color:#fff;border-color:var(--ink)}
+#process .loc{left:52px;top:236px;width:440px}
+#process .langs{position:absolute;left:520px;top:236px;width:288px}
+#process .langs b{display:block;font:400 112px/.9 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+#process .langs p{margin:8px 0 0;font:400 17px/1.45 var(--sans);color:var(--ink2)}
+#process .teams{margin-top:18px}
 
-/* 7. the card */
-#card{display:flex;flex-direction:column;justify-content:center;padding:0 110px}
-#card h2{margin:0;font:400 66px/1.04 var(--serif);letter-spacing:-.025em;max-width:16em}
-#card .url{margin:34px 0 0;align-self:flex-start;font:650 34px/1.2 var(--sans);letter-spacing:-.01em;background:var(--annot);color:#0B2E16;padding:10px 18px 12px;border-radius:3px}
-#card .who{margin:44px 0 0;padding-top:22px;border-top:1px solid #303136;font:400 20px/1.5 var(--sans);color:#B7B9BF}
-#card .who b{display:block;color:#fff;font-size:26px;font-weight:600;margin-bottom:4px}
+/* 9. card */
+#card{background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 60px}
+#card h2{font-size:72px;line-height:1}
+#card h2 em{font-style:normal;color:var(--annot)}
+#card .url{margin:30px 0 0;align-self:flex-start;font:650 30px/1.2 var(--sans);letter-spacing:-.01em;background:var(--annot);color:#0B2E16;padding:9px 16px 11px;border-radius:3px}
+#card .who{margin:36px 0 0;padding-top:20px;border-top:1px solid #303136;font:400 18px/1.5 var(--sans);color:#B7B9BF}
+#card .who b{display:block;color:#fff;font-size:24px;font-weight:600;margin-bottom:4px}
 
-/* the captions: the narration's words, two lines at most */
-#cap{position:absolute;left:0;right:0;bottom:0;height:116px;background:var(--night);display:flex;align-items:center;justify-content:center;padding:0 90px}
-#cap p{margin:0;text-align:center;font:400 27px/1.32 var(--sans);color:#fff;white-space:pre-line;transition:opacity .16s linear}
+/* The captions: the narration's words, two lines at most. */
+#cap{position:absolute;left:0;right:0;bottom:0;height:116px;background:var(--night);border-top:1px solid #26272B;display:flex;align-items:center;justify-content:center;padding:0 90px}
+#cap p{margin:0;text-align:center;font:400 26px/1.32 var(--sans);color:#fff;white-space:pre-line;transition:opacity .16s linear}
 #cap p.out{opacity:0}
 #cap .site{position:absolute;right:22px;bottom:12px;font:600 12px/1 var(--sans);color:#8E9097}
 </style>
@@ -114,80 +147,159 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <body>
 <div class="stage">
 
-<section class="slide dark" id="intro">
-  <p class="for in" id="i1">For the Technical Writer role at Swan</p>
-  <h1 class="in" id="i2">Three Reasons to Hire<br>Karan Deshmukh</h1>
-  <p class="who in" id="i3"><b>Technical writer.</b> More than five years of documentation work, most recently at MongoDB and Magna International.</p>
+<section class="slide" id="intro">
+  <p class="k in" id="i1">For Swan's Technical Writer role</p>
+  <h1 class="in" id="i2">Every Requirement,<br><em>with Proof</em></h1>
+  <p class="sub in" id="i3"><b>Karan Deshmukh, technical writer.</b> More than five years of documentation work, most recently at MongoDB and Magna International.</p>
 </section>
 
-<section class="slide" id="scale">
-  <div class="rh"><span class="n">1</span><h2>He Has Done This Work at Scale</h2></div>
-  <div class="tiles">
-    <div class="tile in" id="t1"><p class="big">500+</p><p>knowledge-base articles, how-to guides, runbooks and troubleshooting guides, created, reviewed or maintained</p><span class="where">MongoDB</span><span class="badge">Verified professional experience</span></div>
-    <div class="tile in" id="t2"><p class="big">Zendesk</p><p>articles migrated into an internal wiki, with structure, metadata, ownership, review status and approvals</p><span class="where">MongoDB, migration supported</span><span class="badge">Verified professional experience</span></div>
-    <div class="tile in" id="t3"><p class="big">29</p><p>languages covered by the localization workflows he supported, with translation-ready source content</p><span class="where">Magna International</span><span class="badge">Verified professional experience</span></div>
+<section class="slide" id="who">
+  <p class="k">Experience</p>
+  <h2>Done at Scale</h2>
+  <div class="counts">
+    <div class="count pop" id="w1"><b data-to="5" data-suffix="+">0</b><span>years of documentation work</span></div>
+    <div class="count pop" id="w2"><b data-to="1000" data-suffix="+">0</b><span>documents and articles across his roles</span></div>
+    <div class="count pop" id="w3"><b data-to="500" data-suffix="+">0</b><span>of them at MongoDB, across departments</span></div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="d1">IT</span><span class="chip" id="d2">Security</span><span class="chip" id="d3">IAM</span><span class="chip" id="d4">HR</span><span class="chip" id="d5">Marketing</span><span class="chip" id="d6">Procurement</span>
   </div>
 </section>
 
-<section class="slide" id="before">
-  <div class="rh"><span class="n">2</span><h2>He Tests What He Writes</h2></div>
-  <div class="shot card" id="bcard"><img src="before.png" alt=""><div class="ring" id="r1" style="left:20px;top:223px;width:390px;height:52px"></div></div>
-  <span class="tag">Before</span>
-  <div class="note in" id="n1"><p class="k">The original help-center article</p><p class="say">Step 3 deletes the user's one-time password first.</p></div>
-  <div class="note in" id="n2"><p class="k">Tested on Keycloak 26.8.2</p><p class="say">For a moment, a password alone opened the account: <code>otp_prompt: false</code></p></div>
-</section>
-
-<section class="slide" id="after">
-  <div class="rh"><span class="n">2</span><h2>He Tests What He Writes</h2></div>
-  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>karandeshmukh.dev/case-study/help-center-to-docs-as-code/site/how-to/reset-otp</span></div>
-    <div class="view"><div class="zw" id="az"><img src="after.png" alt=""><div class="mark" id="m1" style="left:163px;top:99px;width:394px;height:56px"></div></div></div></div>
-  <div class="ok in" id="o1"><p class="k">After</p><p>The steps in a safe order, checked against Keycloak.</p></div>
-  <ol class="flow">
-    <li class="in" id="f1"><b>1</b>Audit<em>14 findings</em></li>
-    <li class="in" id="f2"><b>2</b>MDX in Git<em>a commit per stage</em></li>
-    <li class="in" id="f3"><b>3</b>Vale checks<em>7 errors to 0</em></li>
-    <li class="in" id="f4"><b>4</b>Docusaurus build<em>published</em></li>
-    <li class="in" id="f5"><b>5</b>Translation test<em>pseudo-locale</em></li>
-  </ol>
-</section>
-
-<section class="slide" id="evidence">
-  <div class="rh"><span class="n">3</span><h2>He Shows His Evidence</h2></div>
-  <div class="shot table" id="ftab"><img src="fit.png" alt="">
-    <div class="hl" id="h1" style="left:2px;top:52px;width:410px;height:94px"></div>
-    <div class="hl" id="h2" style="left:417px;top:112px;width:231px;height:29px"></div>
-    <div class="hl" id="h3" style="left:646px;top:112px;width:207px;height:29px"></div>
+<section class="slide" id="tools">
+  <p class="k">The tools</p>
+  <h2>Zendesk Is Home Ground</h2>
+  <div class="grid">
+    <div class="tool z pop" id="u1"><b>Help Center</b><small>Zendesk</small></div>
+    <div class="tool z pop" id="u2"><b>Knowledge Base</b><small>Zendesk</small></div>
+    <div class="tool z pop" id="u3"><b>Ticketing</b><small>Zendesk</small></div>
+    <div class="tool z pop" id="u4"><b>KB Migration</b><small>Zendesk, at MongoDB</small></div>
+    <div class="tool pop" id="u5"><b>Confluence</b><small>Wikis</small></div>
+    <div class="tool pop" id="u6"><b>Document360</b><small>Knowledge bases</small></div>
+    <div class="tool pop" id="u7"><b>MadCap Flare</b><small>Authoring</small></div>
+    <div class="tool pop" id="u8"><b>Git and GitHub</b><small>Docs-as-code</small></div>
+    <div class="tool pop" id="u9"><b>Markdown and MDX</b><small>Docs-as-code</small></div>
   </div>
 </section>
 
-<section class="slide" id="new">
-  <p class="k in" id="w1">Where he'd be new</p>
-  <h2 class="in" id="w2">Banking and Payments</h2>
-  <p class="in" id="w3">He hasn't worked in them. The nearest is <b>identity and access documentation at MongoDB</b>, where a wrong step is a security problem.</p>
+<section class="slide" id="code">
+  <p class="k">Docs-as-code</p>
+  <h2>One Article, Into Git</h2>
+  <div class="shot git in" id="c1"><img src="git.png" alt=""></div>
+  <div class="vale in" id="c2"><p>Vale errors</p><div class="num"><b id="vn">7</b><span>to zero</span></div><p>Google style, alex, Readability and house rules</p></div>
+  <figure class="shot docu in" id="c3"><img src="after.png" alt=""><figcaption>Published with Docusaurus</figcaption></figure>
 </section>
 
-<section class="slide dark" id="card">
-  <h2 class="in" id="c1">Everything in This Film<br>Opens in Your Browser</h2>
-  <p class="url in" id="c2">karandeshmukh.dev/for/swan</p>
-  <p class="who in" id="c3"><b>Karan Deshmukh</b>Technical writer, based in France. domail2karandeshmukh@gmail.com</p>
+<section class="slide" id="proof">
+  <p class="k">Accuracy</p>
+  <h2>He Tests What He Writes</h2>
+  <div class="shot card" id="pcard"><img src="before.png" alt=""><div class="ring" id="r1" style="left:16px;top:198px;width:356px;height:48px"></div></div>
+  <div class="stamp" id="s-bad"><small>Tested on Keycloak 26.8.2</small>A password alone opened the account <code>otp_prompt: false</code></div>
+  <div class="stamp" id="s-good"><small>Fixed</small>The steps in a safe order, checked on the product</div>
+</section>
+
+<section class="slide" id="ai">
+  <p class="k">AI tools</p>
+  <h2>AI Drafts, Human Accuracy</h2>
+  <div class="shot page" id="apage"><img src="ai.png" alt=""></div>
+</section>
+
+<section class="slide" id="media">
+  <p class="k">Visuals</p>
+  <h2>Videos, GIFs and Screenshots</h2>
+  <div class="shot frame in" id="m1"><img src="annotated.png" alt=""></div>
+  <span class="rec" id="rec">REC</span>
+  <div class="tl in" id="m2"><div class="v"><span style="left:0;width:34%"></span><span style="left:36%;width:22%"></span><span style="left:60%;width:40%"></span></div><div class="a"><span style="left:4%;width:28%"></span><span style="left:38%;width:46%"></span></div><i class="ph" id="ph"></i></div>
+  <div class="list">
+    <span class="chip pop" id="t1">Product Videos</span><span class="chip pop" id="t2">Narrated Walkthroughs</span><span class="chip pop" id="t3">Voiceover</span><span class="chip pop" id="t4">GIFs</span><span class="chip pop" id="t5">Annotated Screenshots</span>
+    <span class="chip t pop" id="t6">Snagit</span><span class="chip t pop" id="t7">Final Cut Pro</span><span class="chip t pop" id="t8">Google Vids</span>
+  </div>
+</section>
+
+<section class="slide" id="process">
+  <p class="k">Process</p>
+  <h2>Intake to Archive, Every Language</h2>
+  <div class="life">
+    <span id="l1">Intake</span><span id="l2">Draft</span><span id="l3">Self-Edit</span><span id="l4">SME Review</span><span id="l5">Approval</span><span id="l6">Publish</span><span id="l7">Archive</span>
+  </div>
+  <div class="shot loc in" id="q1"><img src="pseudo.png" alt=""></div>
+  <div class="langs in" id="q2"><b>29</b><p>languages covered by the localization workflows he supported at Magna</p>
+    <div class="chips teams"><span class="chip" id="e1">Engineering</span><span class="chip" id="e2">Product</span><span class="chip" id="e3">Support</span></div></div>
+</section>
+
+<section class="slide" id="card">
+  <h2 class="in" id="z1">Every Requirement,<br><em>Answered</em></h2>
+  <p class="url in" id="z2">karandeshmukh.dev/for/swan</p>
+  <p class="who in" id="z3"><b>Karan Deshmukh</b>Technical writer. domail2karandeshmukh@gmail.com</p>
 </section>
 
 </div>
+
+<aside class="rail">
+  <p class="rk">Swan's posting asks for</p>
+  <p class="rt">The Technical Writer</p>
+  <ol class="reqs" id="reqs">
+    <li id="q-range"><i></i>A Wide Range of Content</li>
+    <li id="q-tools"><i></i>Zendesk, CMS and Docs-as-Code</li>
+    <li id="q-git"><i></i>Git and Markdown or MDX</li>
+    <li id="q-mig"><i></i>Help-Center Migration</li>
+    <li id="q-guides"><i></i>Guides, Articles and UI Copy</li>
+    <li id="q-ai"><i></i>AI Tools, Accurate Content</li>
+    <li id="q-team"><i></i>Work Across Teams</li>
+    <li id="q-life"><i></i>Lifecycle and Dashboards</li>
+    <li id="q-years"><i></i>3+ Years, Several Projects</li>
+    <li id="q-edit"><i></i>Self-Editing and Review</li>
+    <li id="q-a11y"><i></i>Accessibility and Localization</li>
+    <li id="q-plus" class="plus"><i></i>Plus: Video, Voiceover and GIFs</li>
+  </ol>
+  <div class="tally"><b id="tally">0</b><span>of 11 requirements<br>answered</span></div>
+</aside>
+
 <div id="cap"><p id="capt"></p><span class="site">karandeshmukh.dev</span></div>
 <script>
-// The film calls these: go to a slide, bring a part in, set a caption.
-var current = null;
+// The film calls these. Time moves only when the film moves it, so the counters and the ticks land on its frames.
+var current = null, done = {};
+function $(id) { return document.getElementById(id); }
 function go(id) {
   if (current) { current.classList.remove("on"); current.classList.add("gone"); }
-  current = document.getElementById(id); current.classList.remove("gone"); current.classList.add("on");
+  current = $(id); current.classList.remove("gone"); current.classList.add("on");
 }
-function on(ids) { ids.split(" ").forEach(function (i) { document.getElementById(i).classList.add("on"); }); }
-function cls(id, c) { document.getElementById(id).classList.add(c); }
+function on(ids) { ids.split(" ").forEach(function (i) { $(i).classList.add("on"); }); }
+function cls(ids, c) { ids.split(" ").forEach(function (i) { $(i).classList.add(c); }); }
 function cap(text) {
-  var p = document.getElementById("capt");
+  var p = $("capt");
   if (!p.textContent) { p.textContent = text; return; }
   p.classList.add("out");
   setTimeout(function () { p.textContent = text; p.classList.remove("out"); }, 170);
+}
+// The checklist: the posting's requirements come in one by one, then each is ticked as its evidence appears.
+function list(each) {
+  [].forEach.call(document.querySelectorAll("#reqs li"), function (li, n) { setTimeout(function () { li.classList.add("in"); }, n * (each || 120)); });
+}
+function calm() { [].forEach.call(document.querySelectorAll("#reqs li.now"), function (li) { li.classList.remove("now"); }); }
+function tick(ids) {
+  [].forEach.call(document.querySelectorAll("#reqs li.now"), function (li) { li.classList.remove("now"); });
+  ids.split(" ").forEach(function (i, n) {
+    setTimeout(function () {
+      var li = $(i); li.classList.add("ok", "now");
+      if (i !== "q-plus" && !done[i]) { done[i] = 1; $("tally").textContent = Object.keys(done).length; }
+    }, n * 260);
+  });
+}
+// A number that counts up to its value.
+function count(id, ms) {
+  var b = $(id).querySelector("b"), to = +b.dataset.to, suf = b.dataset.suffix || "", t0 = null;
+  function f(t) {
+    if (t0 === null) t0 = t;
+    var p = Math.min(1, (t - t0) / ms), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    b.textContent = (v >= 1000 ? v.toLocaleString("en-GB") : v) + (p === 1 ? suf : "");
+    if (p < 1) requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+function down(id, from, to, ms) {
+  var b = $(id), n = from, step = ms / (from - to);
+  (function f() { b.textContent = n; if (n > to) { n--; setTimeout(f, step); } else b.classList.add("zero"); })();
 }
 </script>
 </body>

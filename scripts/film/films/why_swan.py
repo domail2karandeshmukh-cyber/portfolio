@@ -1,4 +1,4 @@
-"""Three reasons to hire Karan as Swan's technical writer: a narrated film to send with the application.
+"""Every requirement of Swan's posting, with proof: a narrated film to send with the application.
 
 The film is drawn on a stage of its own (scripts/film/stages/why-swan), made from screenshots of the site's real pages:
 the Swan page, the case study and its Docusaurus how-to. A narrator speaks about Karan in the third person
@@ -84,13 +84,24 @@ def state(f):
 
 
 _scenes = {
-    "intro": scene("intro", 0.7, [(0, "go('intro')"), (0.25, "on('i1')"), (0.7, "on('i2')"), (1.5, "on('i3')")]),
-    "scale": scene("scale", 0.9, [(0, "go('scale')"), (at("scale", "At MongoDB"), "on('t1')"), (at("scale", "supported the migration"), "on('t2')"), (at("scale", "At Magna"), "on('t3')")]),
-    "before": scene("before", 0.7, [(0, "go('before')"), (at("before", "This help-center"), "on('n1')"), (at("before", "delete"), "on('r1'); cls('bcard','zoom')"), (at("before", "For a moment"), "on('n2')")]),
-    "after": scene("after", 0.8, [(0, "go('after')"), (0.5, "on('o1')"), (at("after", "checked against"), "cls('az','zoom'); on('m1')"), (at("after", "an audit"), "on('f1')"), (at("after", "MDX"), "on('f2')"), (at("after", "Vale"), "on('f3')"), (at("after", "a Docusaurus"), "on('f4')"), (at("after", "tested for translation"), "on('f5')")]),
-    "evidence": scene("evidence", 0.9, [(0, "go('evidence')"), (at("evidence", "Each requirement"), "cls('ftab','zoom'); on('h1')"), (at("evidence", "verified professional"), "on('h2')"), (at("evidence", "or an independent"), "on('h3')")]),
-    "new": scene("new", 0.8, [(0, "go('new')"), (0.3, "on('w1')"), (at("new", "He hasn't worked"), "on('w2')"), (at("new", "The nearest"), "on('w3')")]),
-    "card": scene("card", 2.6, [(0, "go('card')"), (0.3, "on('c1')"), (at("card", "karandeshmukh"), "on('c2')"), (at("card", "karandeshmukh") + 0.9, "on('c3')")]),
+    "intro": scene("intro", 0.8, [(0, "go('intro')"), (0.25, "on('i1')"), (0.6, "on('i2')"), (1.3, "on('i3')"), (at("intro", "Here is"), "list(170)")]),
+    "who": scene("who", 0.8, [(0, "go('who')"), (at("who", "more than five years"), "on('w1'); count('w1', 900)"),
+        (at("who", "more than a thousand"), "on('w2'); count('w2', 1400); tick('q-years q-range')"), (at("who", "At MongoDB"), "on('w3'); count('w3', 1200)"),
+        (at("who", "for IT"), "cls('d1 d2 d3', 'lit')"), (at("who", "HR, Marketing"), "cls('d4 d5 d6', 'lit')")]),
+    "tools": scene("tools", 0.8, [(0, "go('tools')"), (at("tools", "help center"), "on('u1')"), (at("tools", "knowledge base and"), "on('u2')"), (at("tools", "ticketing"), "on('u3')"),
+        (at("tools", "a knowledge-base migration"), "on('u4'); tick('q-tools')"), (at("tools", "Confluence"), "on('u5')"), (at("tools", "Document360"), "on('u6')"),
+        (at("tools", "MadCap"), "on('u7')"), (at("tools", "Git and"), "on('u8')"), (at("tools", "Markdown"), "on('u9')")]),
+    "code": scene("code", 0.8, [(0, "go('code')"), (0.3, "on('c1')"), (at("code", "one commit per stage"), "tick('q-git q-mig')"),
+        (at("code", "checked it with Vale"), "on('c2'); down('vn', 7, 0, 1500)"), (at("code", "published it"), "on('c3')")]),
+    "proof": scene("proof", 0.8, [(0, "go('proof')"), (at("proof", "The old article"), "on('r1')"), (at("proof", "protected by a password"), "on('s-bad')"),
+        (at("proof", "He proved it"), "on('s-good'); tick('q-edit q-guides')")]),
+    "ai": scene("ai", 0.8, [(0, "go('ai')"), (at("ai", "At MongoDB"), "tick('q-ai')"), (at("ai", "In his case study"), "cls('apage', 'zoom')")]),
+    "media": scene("media", 0.8, [(0, "go('media')"), (0.3, "on('m1 m2 rec'); cls('ph', 'go')"),
+        (at("media", "product videos"), "on('t1')"), (at("media", "narrated"), "on('t2')"), (at("media", "voiceovers"), "on('t3')"), (at("media", "GIFs"), "on('t4')"),
+        (at("media", "annotated"), "on('t5'); tick('q-plus')"), (at("media", "Snagit"), "on('t6')"), (at("media", "Final Cut"), "on('t7')"), (at("media", "Google Vids"), "on('t8')")]),
+    "process": scene("process", 0.9, [(0, "go('process')")] + [(at("process", "runs content") + i * 0.32, f"cls('l{i + 1}', 'lit')") for i in range(7)]
+        + [(at("process", "archive"), "tick('q-life')"), (at("process", "works with"), "on('q1 q2'); cls('e1 e2 e3', 'lit'); tick('q-team')"), (at("process", "twenty-nine"), "tick('q-a11y')")]),
+    "card": scene("card", 2.8, [(0, "go('card'); calm()"), (0.3, "on('z1')"), (at("card", "karandeshmukh"), "on('z2')"), (at("card", "karandeshmukh") + 0.9, "on('z3')")]),
 }
 
 SCENES = [(f"{i + 1:02d}-{k}", s, a) for i, (k, (s, a)) in enumerate(_scenes.items())]

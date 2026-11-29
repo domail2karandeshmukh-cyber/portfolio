@@ -1,115 +1,117 @@
 1
-00:00:00,400 --> 00:00:01,886
-This is Karan Deshmukh,
+00:00:00,400 --> 00:00:03,790
+Swan's posting asks a lot of its technical
+writer.
 
 2
-00:00:01,936 --> 00:00:06,361
-a technical writer with more than five
-years of documentation work.
+00:00:03,840 --> 00:00:09,138
+Here is Karan Deshmukh's answer to each
+requirement, with proof you can open.
 
 3
-00:00:06,411 --> 00:00:10,418
-Here are three reasons he fits Swan's
-Technical Writer role.
+00:00:10,033 --> 00:00:14,941
+Karan has more than five years of
+documentation work and more than a
 
 4
-00:00:11,233 --> 00:00:13,775
-One: he has done this work at scale.
+00:00:14,991 --> 00:00:17,274
+thousand documents and articles.
 
 5
-00:00:13,825 --> 00:00:15,430
-At MongoDB, he created,
+00:00:17,324 --> 00:00:21,867
+At MongoDB alone, more than five hundred,
+for IT, Security, HR,
 
 6
-00:00:15,480 --> 00:00:20,469
-reviewed or maintained more than five
-hundred knowledge-base articles,
+00:00:21,917 --> 00:00:23,812
+Marketing and Procurement.
 
 7
-00:00:20,519 --> 00:00:25,507
-and supported the migration of Zendesk
-articles into an internal wiki.
+00:00:24,700 --> 00:00:30,192
+Zendesk is home ground: help center,
+knowledge base and ticketing,
 
 8
-00:00:25,557 --> 00:00:31,099
-At Magna, he supported localization
-workflows covering twenty-nine languages.
+00:00:30,242 --> 00:00:33,718
+and a knowledge-base migration at MongoDB.
 
 9
-00:00:32,100 --> 00:00:34,288
-Two: he tests what he writes.
+00:00:33,768 --> 00:00:40,569
+Confluence, Document360, MadCap Flare, Git
+and Markdown: he works in all of them.
 
 10
-00:00:34,338 --> 00:00:39,846
-This help-center article told
-administrators to delete a user's one-time
+00:00:41,467 --> 00:00:45,988
+Docs-as-code: he took a help-center
+article into MDX in Git,
 
 11
-00:00:39,896 --> 00:00:41,004
-password first.
+00:00:46,038 --> 00:00:51,245
+one commit per stage, checked it with Vale
+from seven errors to zero,
 
 12
-00:00:41,054 --> 00:00:44,913
-For a moment, a password alone opened the
-account.
+00:00:51,295 --> 00:00:53,809
+and published it with Docusaurus.
 
 13
-00:00:45,700 --> 00:00:50,829
-His version puts the steps in a safe
-order, checked against Keycloak.
+00:00:54,700 --> 00:00:56,711
+And he tests what he writes.
 
 14
-00:00:50,879 --> 00:00:55,858
-And it's docs-as-code: an audit with
-fourteen findings, MDX in Git,
+00:00:56,761 --> 00:01:01,275
+The old article left an account protected
+by a password alone.
 
 15
-00:00:55,908 --> 00:00:59,085
-Vale checks from seven errors down to
-zero,
+00:01:01,325 --> 00:01:04,661
+He proved it on Keycloak, and fixed the
+steps.
 
 16
-00:00:59,135 --> 00:01:02,588
-and a Docusaurus build tested for
-translation.
+00:01:04,711 --> 00:01:07,434
+In banking, that accuracy is the job.
 
 17
-00:01:03,500 --> 00:01:05,627
-Three: he shows his evidence.
+00:01:08,333 --> 00:01:11,809
+He uses AI tools and keeps the content
+true.
 
 18
-00:01:05,677 --> 00:01:10,205
-Each requirement in the posting is matched
-to his experience,
+00:01:11,859 --> 00:01:16,216
+At MongoDB, a GPT knowledge pack with
+human validation.
 
 19
-00:01:10,255 --> 00:01:15,759
-and every claim is labelled: verified
-professional experience from his CV,
+00:01:16,266 --> 00:01:21,955
+In his case study, his review caught a
+false step an AI draft had kept.
 
 20
-00:01:15,809 --> 00:01:19,186
-or an independent demonstration you can
-open.
+00:01:22,867 --> 00:01:28,542
+He makes the visuals too: product videos,
+narrated walkthroughs, voiceovers,
 
 21
-00:01:20,200 --> 00:01:22,431
-He also says where he'd be new.
+00:01:28,592 --> 00:01:34,243
+GIFs and annotated screenshots, with
+Snagit, Final Cut Pro and Google Vids.
 
 22
-00:01:22,481 --> 00:01:25,374
-He hasn't worked in banking or payments.
+00:01:35,133 --> 00:01:39,265
+He runs content from intake to archive,
+works with engineering,
 
 23
-00:01:25,424 --> 00:01:29,789
-The nearest is identity and access
-documentation at MongoDB,
+00:01:39,315 --> 00:01:44,027
+product and support, and writes source
+ready for twenty-nine languages.
 
 24
-00:01:29,839 --> 00:01:32,856
-where a wrong step is a security problem.
+00:01:45,033 --> 00:01:47,826
+Every requirement, answered.
 
 25
-00:01:33,767 --> 00:01:40,833
-Everything in this film opens in your
-browser, at karandeshmukh.dev/for/swan.
+00:01:47,876 --> 00:01:52,647
+See the evidence at
+karandeshmukh.dev/for/swan.
