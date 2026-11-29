@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="product-version-release-notes" xml:lang="en">
-<title><ph keyref="product">Acme Console</ph> <ph keyref="version">4.2</ph> Release Notes</title>
+<concept id="acme-console-4-2-release-notes" xml:lang="en">
+<title>Acme Console 4.2 Release Notes</title>
 <shortdesc>Released on March 4, 2026.</shortdesc>
 <conbody>
 <section><title>New</title>

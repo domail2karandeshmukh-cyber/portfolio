@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
-<task id="calibrate-the-pressure-sensor-on-rig" xml:lang="en">
-<title>Calibrate the Pressure Sensor on <ph keyref="rig">test rig TR-2</ph></title>
+<task id="calibrate-the-pressure-sensor-on-test-rig-tr-2" xml:lang="en">
+<title>Calibrate the Pressure Sensor on Test Rig TR-2</title>
 <shortdesc>Engineering procedure for the test lab. Run it before each test campaign, and after you replace any sensor. Fictional sample: don’t use it on real equipment.</shortdesc>
 <taskbody>
 <prereq>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
 <reference id="document-information" xml:lang="en">
-<title>Document information</title>
+<title>Document Information</title>
 <shortdesc>A demonstration publication for Karan Deshmukh’s portfolio. The companies, people, addresses and figures in it are examples: these documents aren’t operating instructions or vendor documentation.</shortdesc>
 <refbody>
 <simpletable frame="topbot" relcolwidth="4* 2* 1* 1.4*">
@@ -13,11 +13,11 @@
 <strow><stentry>Shared Drives: Questions and Answers</stentry><stentry></stentry><stentry></stentry><stentry>Template</stentry></strow>
 <strow><stentry>How Single Sign-On Works</stentry><stentry></stentry><stentry></stentry><stentry>Template</stentry></strow>
 <strow><stentry>Grant Temporary Administrator Access</stentry><stentry>SOP-IT-021</stentry><stentry>1.2</stentry><stentry>Approved</stentry></strow>
-<strow><stentry>Calibrate the Pressure Sensor on test rig TR-2</stentry><stentry>EP-TR2-004</stentry><stentry>0.4</stentry><stentry>Draft</stentry></strow>
-<strow><stentry>Monthly Inspection of feed pump B</stentry><stentry>MP-PS104-01</stentry><stentry>0.3</stentry><stentry>In review</stentry></strow>
+<strow><stentry>Calibrate the Pressure Sensor on Test Rig TR-2</stentry><stentry>EP-TR2-004</stentry><stentry>0.4</stentry><stentry>Draft</stentry></strow>
+<strow><stentry>Monthly Inspection of Feed Pump B</stentry><stentry>MP-PS104-01</stentry><stentry>0.3</stentry><stentry>In review</stentry></strow>
 <strow><stentry>Test Report: Seal Leakage on Feed Pump B</stentry><stentry>TR-2026-07</stentry><stentry>1.1</stentry><stentry>Published</stentry></strow>
 <strow><stentry>Read the Inspection Results from the Acme Console API</stentry><stentry>DG-API-002</stentry><stentry>2.1</stentry><stentry>Published</stentry></strow>
-<strow><stentry>Runbook: the readings service Stops Responding</stentry><stentry>RB-READ-003</stentry><stentry>1.5</stentry><stentry>Approved</stentry></strow>
+<strow><stentry>Runbook: The Readings Service Stops Responding</stentry><stentry>RB-READ-003</stentry><stentry>1.5</stentry><stentry>Approved</stentry></strow>
 </simpletable>
 <section><title>Publication</title>
 <p>Publication WORKBENCH-TEMPLATES, 12 documents. Written by Karan Deshmukh. Owner: IT service desk, Test engineering, Maintenance planning, Reliability engineering, Platform team, Site reliability. Published on 2026-11-28 with DITA Open Toolkit from DITA 1.3 source.</p>

@@ -137,6 +137,7 @@ ACCEPT = [
     ("/studio/aerospace/downloads/arf1-", "heading-case", "", "an S1000D publication: data module titles follow the project's business rules, not the house heading style"),
     ("/case-study/help-center-to-docs-as-code/site/", "heading-case", "", "the Docusaurus theme's own 404 page; the demo's headings are checked by its Vale rule"),
     ("", "heading-case", "Signed Is Not Safe", "the title of a paper: titles of works keep the capitalization their authors gave them"),
+    ("", "heading-case", "How to reset 2FA", "the original help-center article, quoted as written and marked as a flaw"),
     ("", "heading-case", "README", "README is the file's conventional name"),
     ("", "heading-case", "Core42 AI Cloud Portal", "product name, kept as the vendor writes it"),
     ("", "heading-case", "DITA Open Toolkit", "product name"),

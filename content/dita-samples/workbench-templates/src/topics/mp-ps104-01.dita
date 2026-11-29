@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
-<task id="monthly-inspection-of-asset" xml:lang="en">
-<title>Monthly Inspection of <ph keyref="asset">feed pump B</ph></title>
+<task id="monthly-inspection-of-feed-pump-b" xml:lang="en">
+<title>Monthly Inspection of Feed Pump B</title>
 <shortdesc>Preventive maintenance procedure. The technician on shift records four readings and closes the work order. Fictional sample written for this portfolio: it isn’t an operating instruction for real equipment.</shortdesc>
 <taskbody>
 <prereq>

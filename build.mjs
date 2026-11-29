@@ -150,6 +150,12 @@ for (const f of reel) {
   await sharp(`content/films/${f.id}.jpg`).resize({ width: 960, height: 540, fit: "contain", background: "#0B0B0C" }).webp({ quality: 80 }).toFile(`${OUT}/films/${f.id}.webp`);
   console.log(`film: ${f.id} (${f.length}) ${f.title}${f.captions ? ", with captions" : ""}`);
 }
+// Films made to be sent with a link rather than shown in the list of films: the film and its poster, at /films/<id>.mp4.
+for (const id of ["for-swan"]) if (existsSync(`content/films/${id}.mp4`)) {
+  await fs.copyFile(`content/films/${id}.mp4`, `${OUT}/films/${id}.mp4`);
+  if (existsSync(`content/films/${id}.jpg`)) await fs.copyFile(`content/films/${id}.jpg`, `${OUT}/films/${id}.jpg`);
+  console.log(`film: ${id}, unlisted`);
+}
 
 // The key figures: the ones in the content file, and one the build works out from the style check.
 const figures = [...C.stats, { n: `${Math.round((100 * guide.figures.passing) / guide.figures.docs)}%`, label: C.style.figure }];
