@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.886
+This is Karan Deshmukh,
+
+2
+00:00:01.936 --> 00:00:06.361
+a technical writer with more than five
+years of documentation work.
+
+3
+00:00:06.411 --> 00:00:10.418
+Here are three reasons he fits Swan's
+Technical Writer role.
+
+4
+00:00:11.233 --> 00:00:13.775
+One: he has done this work at scale.
+
+5
+00:00:13.825 --> 00:00:15.430
+At MongoDB, he created,
+
+6
+00:00:15.480 --> 00:00:20.469
+reviewed or maintained more than five
+hundred knowledge-base articles,
+
+7
+00:00:20.519 --> 00:00:25.507
+and supported the migration of Zendesk
+articles into an internal wiki.
+
+8
+00:00:25.557 --> 00:00:31.099
+At Magna, he supported localization
+workflows covering twenty-nine languages.
+
+9
+00:00:32.100 --> 00:00:34.288
+Two: he tests what he writes.
+
+10
+00:00:34.338 --> 00:00:39.846
+This help-center article told
+administrators to delete a user's one-time
+
+11
+00:00:39.896 --> 00:00:41.004
+password first.
+
+12
+00:00:41.054 --> 00:00:44.913
+For a moment, a password alone opened the
+account.
+
+13
+00:00:45.700 --> 00:00:50.829
+His version puts the steps in a safe
+order, checked against Keycloak.
+
+14
+00:00:50.879 --> 00:00:55.858
+And it's docs-as-code: an audit with
+fourteen findings, MDX in Git,
+
+15
+00:00:55.908 --> 00:00:59.085
+Vale checks from seven errors down to
+zero,
+
+16
+00:00:59.135 --> 00:01:02.588
+and a Docusaurus build tested for
+translation.
+
+17
+00:01:03.500 --> 00:01:05.627
+Three: he shows his evidence.
+
+18
+00:01:05.677 --> 00:01:10.205
+Each requirement in the posting is matched
+to his experience,
+
+19
+00:01:10.255 --> 00:01:15.759
+and every claim is labelled: verified
+professional experience from his CV,
+
+20
+00:01:15.809 --> 00:01:19.186
+or an independent demonstration you can
+open.
+
+21
+00:01:20.200 --> 00:01:22.431
+He also says where he'd be new.
+
+22
+00:01:22.481 --> 00:01:25.374
+He hasn't worked in banking or payments.
+
+23
+00:01:25.424 --> 00:01:29.789
+The nearest is identity and access
+documentation at MongoDB,
+
+24
+00:01:29.839 --> 00:01:32.856
+where a wrong step is a security problem.
+
+25
+00:01:33.767 --> 00:01:40.833
+Everything in this film opens in your
+browser, at karandeshmukh.dev/for/swan.

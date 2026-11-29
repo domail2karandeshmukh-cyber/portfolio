@@ -87,8 +87,8 @@ _scenes = {
     "intro": scene("intro", 0.7, [(0, "go('intro')"), (0.25, "on('i1')"), (0.7, "on('i2')"), (1.5, "on('i3')")]),
     "scale": scene("scale", 0.9, [(0, "go('scale')"), (at("scale", "At MongoDB"), "on('t1')"), (at("scale", "supported the migration"), "on('t2')"), (at("scale", "At Magna"), "on('t3')")]),
     "before": scene("before", 0.7, [(0, "go('before')"), (at("before", "This help-center"), "on('n1')"), (at("before", "delete"), "on('r1'); cls('bcard','zoom')"), (at("before", "For a moment"), "on('n2')")]),
-    "after": scene("after", 0.8, [(0, "go('after')"), (0.5, "on('o1')"), (at("after", "checked against"), "on('m1')"), (at("after", "an audit"), "on('f1')"), (at("after", "MDX"), "on('f2')"), (at("after", "Vale"), "on('f3')"), (at("after", "a Docusaurus"), "on('f4')"), (at("after", "tested for translation"), "on('f5')")]),
-    "evidence": scene("evidence", 0.9, [(0, "go('evidence')"), (0.8, "cls('ftab','zoom')"), (at("evidence", "Each requirement"), "on('h1')"), (at("evidence", "verified professional"), "on('h2')"), (at("evidence", "or an independent"), "on('h3')")]),
+    "after": scene("after", 0.8, [(0, "go('after')"), (0.5, "on('o1')"), (at("after", "checked against"), "cls('az','zoom'); on('m1')"), (at("after", "an audit"), "on('f1')"), (at("after", "MDX"), "on('f2')"), (at("after", "Vale"), "on('f3')"), (at("after", "a Docusaurus"), "on('f4')"), (at("after", "tested for translation"), "on('f5')")]),
+    "evidence": scene("evidence", 0.9, [(0, "go('evidence')"), (at("evidence", "Each requirement"), "cls('ftab','zoom'); on('h1')"), (at("evidence", "verified professional"), "on('h2')"), (at("evidence", "or an independent"), "on('h3')")]),
     "new": scene("new", 0.8, [(0, "go('new')"), (0.3, "on('w1')"), (at("new", "He hasn't worked"), "on('w2')"), (at("new", "The nearest"), "on('w3')")]),
     "card": scene("card", 2.6, [(0, "go('card')"), (0.3, "on('c1')"), (at("card", "karandeshmukh"), "on('c2')"), (at("card", "karandeshmukh") + 0.9, "on('c3')")]),
 }
