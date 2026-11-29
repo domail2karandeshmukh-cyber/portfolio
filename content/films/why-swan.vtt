@@ -1,171 +1,208 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.411
+00:00:00.400 --> 00:00:01.409
 Hello, Swan team!
 
 2
-00:00:01.461 --> 00:00:03.782
+00:00:01.459 --> 00:00:03.776
 You're looking for a technical writer.
 
 3
-00:00:03.832 --> 00:00:08.212
-In the next two minutes, let me show you
+00:00:03.826 --> 00:00:08.137
+In under three minutes, let me show you
 why Karan Deshmukh is the one,
 
 4
-00:00:08.262 --> 00:00:09.947
+00:00:08.187 --> 00:00:09.869
 requirement by requirement.
 
 5
-00:00:10.633 --> 00:00:11.633
+00:00:10.567 --> 00:00:11.567
 Experience?
 
 6
-00:00:11.406 --> 00:00:15.920
+00:00:11.339 --> 00:00:15.854
 More than five years, and over a thousand
 documents and articles.
 
 7
-00:00:15.970 --> 00:00:20.134
+00:00:15.904 --> 00:00:20.067
 Five hundred of them at MongoDB alone, for
 IT, Security, HR,
 
 8
-00:00:20.184 --> 00:00:22.009
+00:00:20.117 --> 00:00:21.943
 Marketing and Procurement.
 
 9
-00:00:22.800 --> 00:00:23.800
+00:00:22.733 --> 00:00:23.733
 Zendesk?
 
 10
-00:00:23.392 --> 00:00:27.709
+00:00:23.325 --> 00:00:27.642
 That's home ground: help center, knowledge
 base, ticketing,
 
 11
-00:00:27.759 --> 00:00:30.003
+00:00:27.692 --> 00:00:29.937
 and a knowledge-base migration.
 
 12
-00:00:30.053 --> 00:00:34.568
+00:00:29.987 --> 00:00:34.501
 Plus Confluence, Document360, MadCap
 Flare, Git and Markdown.
 
 13
-00:00:35.367 --> 00:00:36.367
+00:00:35.300 --> 00:00:36.300
 Docs-as-code?
 
 14
-00:00:36.278 --> 00:00:40.992
+00:00:36.211 --> 00:00:40.926
 He took a help-center article into MDX in
 Git, one commit per stage,
 
 15
-00:00:41.042 --> 00:00:46.508
+00:00:40.976 --> 00:00:46.441
 brought Vale errors from seven down to
 zero, and published it with Docusaurus.
 
 16
-00:00:47.300 --> 00:00:48.300
+00:00:47.233 --> 00:00:48.233
 APIs?
 
 17
-00:00:47.681 --> 00:00:49.001
+00:00:47.614 --> 00:00:48.934
 He digs into them.
 
 18
-00:00:49.051 --> 00:00:52.274
+00:00:48.984 --> 00:00:52.207
 He built a GraphQL API just to document
 it.
 
 19
-00:00:52.324 --> 00:00:57.982
+00:00:52.257 --> 00:00:57.916
 Eleven examples, errors included, run
 against a live server on every build.
 
 20
-00:00:58.032 --> 00:01:01.001
+00:00:57.966 --> 00:01:00.934
 If one answer changes, the build fails.
 
 21
-00:01:02.000 --> 00:01:03.000
+00:01:01.933 --> 00:01:02.933
 Accuracy?
 
 22
-00:01:02.593 --> 00:01:04.123
+00:01:02.526 --> 00:01:04.056
 He tests what he writes.
 
 23
-00:01:04.173 --> 00:01:08.205
+00:01:04.106 --> 00:01:08.139
 The old article left an account protected
 by a password alone.
 
 24
-00:01:08.255 --> 00:01:11.234
+00:01:08.189 --> 00:01:11.168
 He proved it on Keycloak, and fixed the
 steps.
 
 25
-00:01:11.284 --> 00:01:13.062
+00:01:11.218 --> 00:01:12.995
 In banking, that's the job.
 
 26
-00:01:13.867 --> 00:01:14.867
+00:01:13.800 --> 00:01:14.800
 AI tools?
 
 27
-00:01:14.540 --> 00:01:16.285
+00:01:14.473 --> 00:01:16.218
 Yes, with a human check.
 
 28
-00:01:16.335 --> 00:01:20.923
+00:01:16.268 --> 00:01:20.856
 A GPT knowledge pack at MongoDB, validated
 before publication.
 
 29
-00:01:20.973 --> 00:01:26.209
+00:01:20.906 --> 00:01:26.142
 And in his case study, his review caught a
 false step the AI had kept.
 
 30
-00:01:27.000 --> 00:01:28.000
+00:01:26.933 --> 00:01:27.933
 Visuals?
 
 31
-00:01:27.574 --> 00:01:32.550
+00:01:27.508 --> 00:01:32.483
 He makes those too: product videos,
 narrated walkthroughs, voiceovers,
 
 32
-00:01:32.600 --> 00:01:37.984
+00:01:32.533 --> 00:01:37.917
 GIFs and annotated screenshots, with
 Snagit, Final Cut Pro and Google Vids.
 
 33
-00:01:39.700 --> 00:01:43.711
+00:01:39.633 --> 00:01:43.644
 And the whole process: from intake to
 archive, with engineering,
 
 34
-00:01:43.761 --> 00:01:48.202
+00:01:43.694 --> 00:01:48.135
 product and support, in source that's
 ready for twenty-nine languages.
 
 35
-00:01:49.100 --> 00:01:51.137
-Every requirement, answered.
+00:01:49.033 --> 00:01:50.033
+Dashboards?
 
 36
-00:01:51.187 --> 00:01:52.926
-Karan is ready to start.
+00:01:49.782 --> 00:01:53.813
+At Magna, he tracked delivery and review
+status in Power BI.
 
 37
-00:01:52.976 --> 00:01:57.621
+00:01:53.863 --> 00:01:58.575
+And for every page, he plans what to
+measure: searches with no result,
+
+38
+00:01:58.625 --> 00:02:03.047
+“was this helpful?” answers and support
+tickets, each with a fix.
+
+39
+00:02:03.933 --> 00:02:04.933
+Accessibility?
+
+40
+00:02:04.938 --> 00:02:08.837
+Alternative text on every screenshot,
+twelve of twelve.
+
+41
+00:02:08.887 --> 00:02:14.724
+And axe-core checks every page of his site
+against WCAG, on a desktop and a phone.
+
+42
+00:02:14.774 --> 00:02:15.779
+Zero problems.
+
+43
+00:02:16.767 --> 00:02:18.804
+Every requirement, answered.
+
+44
+00:02:18.854 --> 00:02:20.592
+Karan is ready to start.
+
+45
+00:02:20.642 --> 00:02:25.288
 Scan a code for his portfolio, his videos,
 his GIFs and his CV.
 
-38
-00:01:57.671 --> 00:01:58.671
+46
+00:02:25.338 --> 00:02:26.338
 Let's talk!
