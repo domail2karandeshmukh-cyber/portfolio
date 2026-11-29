@@ -69,81 +69,103 @@ zero, and published it with Docusaurus.
 
 16
 00:00:47.300 --> 00:00:48.300
-Accuracy?
+APIs?
 
 17
-00:00:47.893 --> 00:00:49.423
-He tests what he writes.
+00:00:47.681 --> 00:00:49.001
+He digs into them.
 
 18
-00:00:49.473 --> 00:00:53.505
+00:00:49.051 --> 00:00:52.274
+He built a GraphQL API just to document
+it.
+
+19
+00:00:52.324 --> 00:00:57.982
+Eleven examples, errors included, run
+against a live server on every build.
+
+20
+00:00:58.032 --> 00:01:01.001
+If one answer changes, the build fails.
+
+21
+00:01:02.000 --> 00:01:03.000
+Accuracy?
+
+22
+00:01:02.593 --> 00:01:04.123
+He tests what he writes.
+
+23
+00:01:04.173 --> 00:01:08.205
 The old article left an account protected
 by a password alone.
 
-19
-00:00:53.555 --> 00:00:56.534
+24
+00:01:08.255 --> 00:01:11.234
 He proved it on Keycloak, and fixed the
 steps.
 
-20
-00:00:56.584 --> 00:00:58.362
+25
+00:01:11.284 --> 00:01:13.062
 In banking, that's the job.
 
-21
-00:00:59.167 --> 00:01:00.167
+26
+00:01:13.867 --> 00:01:14.867
 AI tools?
 
-22
-00:00:59.840 --> 00:01:01.585
+27
+00:01:14.540 --> 00:01:16.285
 Yes, with a human check.
 
-23
-00:01:01.635 --> 00:01:06.223
+28
+00:01:16.335 --> 00:01:20.923
 A GPT knowledge pack at MongoDB, validated
 before publication.
 
-24
-00:01:06.273 --> 00:01:11.509
+29
+00:01:20.973 --> 00:01:26.209
 And in his case study, his review caught a
 false step the AI had kept.
 
-25
-00:01:12.300 --> 00:01:13.300
+30
+00:01:27.000 --> 00:01:28.000
 Visuals?
 
-26
-00:01:12.874 --> 00:01:17.850
+31
+00:01:27.574 --> 00:01:32.550
 He makes those too: product videos,
 narrated walkthroughs, voiceovers,
 
-27
-00:01:17.900 --> 00:01:23.284
+32
+00:01:32.600 --> 00:01:37.984
 GIFs and annotated screenshots, with
 Snagit, Final Cut Pro and Google Vids.
 
-28
-00:01:25.000 --> 00:01:29.011
+33
+00:01:39.700 --> 00:01:43.711
 And the whole process: from intake to
 archive, with engineering,
 
-29
-00:01:29.061 --> 00:01:33.502
+34
+00:01:43.761 --> 00:01:48.202
 product and support, in source that's
 ready for twenty-nine languages.
 
-30
-00:01:34.400 --> 00:01:36.427
+35
+00:01:49.100 --> 00:01:51.137
 Every requirement, answered.
 
-31
-00:01:36.477 --> 00:01:38.208
+36
+00:01:51.187 --> 00:01:52.926
 Karan is ready to start.
 
-32
-00:01:38.258 --> 00:01:42.585
-Scan a code for the proof, his videos, his
-GIFs and his CV.
+37
+00:01:52.976 --> 00:01:57.621
+Scan a code for his portfolio, his videos,
+his GIFs and his CV.
 
-33
-00:01:42.635 --> 00:01:43.635
+38
+00:01:57.671 --> 00:01:58.671
 Let's talk!

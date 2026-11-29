@@ -179,9 +179,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .gq{position:absolute;left:0;top:6px;width:430px;border-radius:12px;overflow:hidden;background:#141518;box-shadow:0 26px 50px -22px rgba(17,17,17,.5)}
 .gq .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1E1F23;font:600 12px/1 var(--mono);color:#C9CBD1}
 .gq .hd b{background:var(--annot);color:#0B2E16;padding:4px 6px;border-radius:3px;font-weight:700}
-.gq pre{margin:0;padding:12px 16px 10px;font:500 13.5px/1.55 var(--mono);color:#E6E6E3;white-space:pre}
-.gq pre span{display:block;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s}
-.gq pre span.on{opacity:1;transform:none}
+.gq pre{margin:0;padding:11px 16px 9px;font:500 13px/1.5 var(--mono);color:#E6E6E3;white-space:pre}
+.gq pre > span{display:block;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s}
+.gq pre > span.on{opacity:1;transform:none}
 .gq .k{color:#8FB8FF}.gq .s{color:var(--annot)}.gq .n{color:#F4C542}
 .gq .res{border-top:1px solid #2A2B30;background:#0F1012}
 .gq .res .lb{display:block;opacity:1;transform:none;color:#8E9097;font-size:11px;margin-bottom:2px}
@@ -198,9 +198,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .checks .more{opacity:.35}
 .checks .pass{margin-top:10px;padding:9px 11px;border-radius:7px;background:#E8F7EC;color:#0B4F2C;font:650 14px/1.25 var(--sans);display:flex;justify-content:space-between;align-items:baseline}
 .checks .pass b{font:400 30px/1 var(--serif);color:var(--green)}
-.fails{position:absolute;left:452px;top:356px;width:304px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#FBEAE8;border:1px solid #F1C4BE;font:400 14px/1.35 var(--sans);color:#6B1D14}
+.fails{position:absolute;left:452px;top:334px;width:304px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#FBEAE8;border:1px solid #F1C4BE;font:400 14px/1.35 var(--sans);color:#6B1D14}
 .fails b{color:var(--red)}
-.rest{position:absolute;left:0;top:356px;width:430px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#fff;border:1px solid var(--rule);font:400 14px/1.35 var(--sans);color:var(--ink2)}
+.rest{position:absolute;left:0;top:334px;width:430px;box-sizing:border-box;padding:10px 13px;border-radius:9px;background:#fff;border:1px solid var(--rule);font:400 14px/1.35 var(--sans);color:var(--ink2)}
 .rest b{color:var(--ink)}
 .reqs li.plus2{margin-top:0}
 #card .who .place{display:block;color:var(--annot);font-size:15px;margin-top:2px}
@@ -299,7 +299,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
   <h2 class="q" id="q-api">APIs?</h2>
   <div class="body" id="b-api">
     <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">his library API</span></div><pre><span id="g-q1"><span class="k">query</span> FirstPage {</span><span id="g-q2">  documents(<span class="k">first</span>: <span class="n">3</span>) {</span><span id="g-q3">    totalCount</span><span id="g-q4">    edges { node { id title kind } }</span><span id="g-q5">  }</span><span id="g-q6">}</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "documents": {</span><span id="g-r2">  "totalCount": <span class="n">25</span>,</span><span id="g-r3">  "edges": [{ "node": { "id": <span class="s">"cg-threat"</span>,</span><span id="g-r4">      "title": <span class="s">"Threat model"</span>, …</span></pre></div>
-    <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Read the first page</li><li id="g-c2"><i></i>Read the next page</li><li id="g-c3"><i></i>Keep one kind of document</li><li id="g-c4"><i></i>Read one document</li><li id="g-c5"><i></i>Send feedback without a token<em>ERROR</em></li><li id="g-c6"><i></i>Ask for a field that doesn't exist<em>ERROR</em></li><li class="more" id="g-c7"><i></i>and 5 more, errors included</li></ol>
+    <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Read the first page</li><li id="g-c2"><i></i>Read the next page</li><li id="g-c3"><i></i>Keep one kind of document</li><li id="g-c4"><i></i>Read one document</li><li id="g-c5"><i></i>Feedback without a token<em>ERROR</em></li><li id="g-c6"><i></i>A field that doesn't exist<em>ERROR</em></li><li class="more" id="g-c7"><i></i>and 5 more, errors included</li></ol>
       <div class="pass in" id="g4"><span>Answers that match</span><b><span id="gn">0</span> of 11</b></div></div>
     <div class="fails in" id="g3"><b>If one answer changes, the build fails.</b> The guide can't drift from the API.</div>
     <div class="rest in" id="g5"><b>Also: a REST reference</b> from an OpenAPI 3.1 description, with every request and response recorded.</div>
