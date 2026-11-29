@@ -216,6 +216,44 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #process .langs b{display:block;font:400 132px/.85 var(--serif);letter-spacing:-.04em;color:var(--ink)}
 #process .langs p{margin:10px 0 0;font:400 17px/1.45 var(--sans);color:var(--ink2)}
 
+
+/* 9b. dashboards and measurement */
+.pbi{position:absolute;left:0;top:6px;width:280px;box-sizing:border-box;background:var(--night);color:#fff;border-radius:12px;padding:20px 20px 22px}
+.pbi .lb{margin:0;font:500 12px/1 var(--mono);color:var(--annot)}
+.pbi svg{display:block;margin:16px 0 14px}
+.pbi svg rect{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+.pbi.on svg rect{transform:none}
+.pbi.on svg rect:nth-child(2){transition-delay:.12s}.pbi.on svg rect:nth-child(3){transition-delay:.24s}.pbi.on svg rect:nth-child(4){transition-delay:.36s}.pbi.on svg rect:nth-child(5){transition-delay:.48s}
+.pbi b{display:block;font:400 30px/1.05 var(--serif)}
+.pbi p.t{margin:8px 0 0;font:400 15px/1.4 var(--sans);color:#C9CBD1}
+.plan{position:absolute;left:304px;top:6px;width:452px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px 16px 12px;box-sizing:border-box}
+.plan h3{margin:0 0 10px;font:650 15px/1.2 var(--sans);color:var(--ink)}
+.plan .row{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid var(--rule);opacity:.25;transform:translateX(8px);transition:opacity .3s,transform .4s var(--ease)}
+.plan .row.on{opacity:1;transform:none}
+.plan .row b{font:650 14px/1.3 var(--sans);color:var(--ink);grid-row:span 2}
+.plan .row span{font:400 13.5px/1.35 var(--sans);color:var(--ink2)}
+.plan .row span.a{color:var(--green);font-weight:600}
+.plan .note{margin:8px 0 0;font:400 12px/1.3 var(--sans);color:var(--mute)}
+/* 9c. accessibility */
+.altcard{position:absolute;left:0;top:6px;width:420px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,17,17,.08),0 24px 48px -20px rgba(17,17,17,.35)}
+.altcard img{display:block;width:100%;height:190px;object-fit:cover;object-position:0 0}
+.altcard .alt{padding:11px 14px 13px;border-top:1px solid var(--rule);font:400 13.5px/1.45 var(--sans);color:var(--ink2);opacity:0;transition:opacity .4s}
+.altcard .alt.on{opacity:1}
+.altcard .alt code{font:600 12px/1 var(--mono);color:#fff;background:var(--blue);padding:3px 6px;border-radius:3px;margin-right:6px}
+.twelve{position:absolute;left:0;top:360px;width:420px;display:flex;align-items:baseline;gap:12px}
+.twelve b{font:400 64px/1 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.twelve span{font:400 16px/1.35 var(--sans);color:var(--ink2)}
+.axe{position:absolute;left:444px;top:6px;width:312px;box-sizing:border-box;background:var(--night);color:#fff;border-radius:12px;padding:18px 20px 20px}
+.axe .lb{margin:0;font:500 12px/1 var(--mono);color:var(--annot)}
+.axe h3{margin:8px 0 14px;font:400 26px/1.1 var(--serif)}
+.axe .dev{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #26272B;font:400 15px/1.2 var(--sans);color:#C9CBD1}
+.axe .dev svg{flex:none}
+.axe .dev em{margin-left:auto;font-style:normal;font:600 13px/1 var(--mono);color:var(--annot);opacity:0;transition:opacity .3s}
+.axe .dev.on em{opacity:1}
+.axe .zero{display:flex;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #26272B}
+.axe .zero b{font:400 84px/.9 var(--serif);color:var(--annot)}
+.axe .zero span{font:400 16px/1.35 var(--sans);color:#fff}
+
 /* 9. the end */
 #card .cam{display:flex;flex-direction:column;justify-content:center;padding:0 52px}
 #card h2{margin:0;font:400 58px/1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
@@ -254,7 +292,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <section class="slide dark on" id="intro"><div class="cam">
   <p class="k">For Swan's Technical Writer role</p>
   <h1>Hello, Swan Team<span class="hi" id="hi"></span></h1>
-  <p class="sub"><b>Karan Deshmukh, technical writer.</b> Every requirement of your posting, with proof, in two minutes.</p>
+  <p class="sub"><b>Karan Deshmukh, technical writer.</b> Every requirement of your posting, with proof, in under three minutes.</p>
 </div></section>
 
 <section class="slide" id="who"><div class="cam">
@@ -350,6 +388,25 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
     <div class="shot loc in" id="q1"><img src="pseudo.png" alt=""><span class="lab"><b>Translation test</b> A pseudo-locale accents every word and makes it longer. Any plain text left is a string a translator can't reach.</span></div>
     <div class="langs in" id="q2"><b>29</b><p>languages covered by the localization workflows he supported at Magna</p>
       <div class="chips"><span class="chip" id="e1">Engineering</span><span class="chip" id="e2">Product</span><span class="chip" id="e3">Support</span></div></div>
+  </div>
+</div></section>
+
+<section class="slide" id="measure"><div class="cam">
+  <h2 class="q" id="q-measure">Dashboards?</h2>
+  <div class="body" id="b-measure">
+    <div class="pbi in" id="p1"><p class="lb">At Magna</p><svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><rect x="0" y="30" width="16" height="30" rx="2" fill="#2F6BFF"/><rect x="26" y="14" width="16" height="46" rx="2" fill="#6CE975"/><rect x="52" y="22" width="16" height="38" rx="2" fill="#F4C542"/><rect x="78" y="6" width="16" height="54" rx="2" fill="#6CE975"/><rect x="104" y="18" width="16" height="42" rx="2" fill="#2F6BFF"/></svg><b>Power BI</b><p class="t">Dashboards of delivery and review status</p></div>
+    <div class="plan in" id="p2"><h3>For every page: what he would measure, and the fix</h3><div class="row" id="m1"><b>Can readers find it?</b><span>Searches with no result</span><span class="a">Add the missing terms to titles</span></div><div class="row" id="m2"><b>Does it solve the task?</b><span>“Was this helpful?” answers</span><span class="a">Read every “no” and fix the step</span></div><div class="row" id="m3"><b>Does it cut support load?</b><span>Tickets per month, before and after</span><span class="a">A rise flags a page out of date</span></div><div class="row" id="m4"><b>Is it still true?</b><span>Days since the last review</span><span class="a">Review it before the next release</span></div><p class="note">A plan from his case study, with no invented numbers.</p></div>
+  </div>
+</div></section>
+
+<section class="slide" id="access"><div class="cam">
+  <h2 class="q" id="q-access">Accessibility?</h2>
+  <div class="body" id="b-access">
+    <div class="altcard in" id="a1"><img src="alt.jpg" alt=""><p class="alt" id="a2"><code>alt</code>The Users page of the admin console. The search box is outlined in green, and the username alex.morgan is outlined and marked 1.</p></div>
+    <div class="twelve in" id="a3"><b>12 of 12</b><span>screenshots with alternative text<br>in his case study</span></div>
+    <div class="axe in" id="a4"><p class="lb">axe-core, WCAG 2.2 AA</p><h3>Every page of his site</h3>
+      <div class="dev" id="a5"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="1" y="1" width="24" height="15" rx="2" fill="none" stroke="#C9CBD1" stroke-width="2"/><path d="M9 21h8M13 16v5" stroke="#C9CBD1" stroke-width="2"/></svg>On a desktop<em>checked</em></div><div class="dev" id="a6"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="8" y="1" width="11" height="20" rx="2.5" fill="none" stroke="#C9CBD1" stroke-width="2"/><path d="M12 17.5h3" stroke="#C9CBD1" stroke-width="2"/></svg>On a phone<em>checked</em></div>
+      <div class="zero in" id="a7"><b>0</b><span>WCAG problems</span></div></div>
   </div>
 </div></section>
 
