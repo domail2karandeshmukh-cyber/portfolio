@@ -156,11 +156,13 @@ for (const [id, set] of Object.entries(SETS)) {
   console.log(`dita ${id}: ${files.length} files are valid DITA 1.3 (OASIS DTDs from ${path.basename(home)})`);
   const dita = path.join(home, "bin", "dita"), input = `${SRC}/${id}.ditamap`;
   const filters = fs.existsSync(`${SRC}/filters/general.ditaval`) ? [`--filter=${SRC}/filters/general.ditaval`] : [];
+  // The house labels plug-in goes into the toolkit before either output: HTML5 uses its labels too, and a fresh toolkit
+  // (the publishing workflow's) doesn't have it until pdfArgs installs it.
+  const theme = pdfArgs();
   fs.rmSync(`${OUT}/html5`, { recursive: true, force: true });
   const css = [`--args.cssroot=${path.dirname(fileURLToPath(import.meta.url))}`, "--args.css=dita-html5.css", "--args.copycss=yes", "--args.gen.task.lbl=YES"];
   execFileSync(dita, [`--input=${input}`, "--format=html5", `--output=${OUT}/html5`, ...filters, ...css], { stdio: "inherit" });
   const pdfFilter = fs.existsSync(`${SRC}/filters/admin.ditaval`) ? [`--filter=${SRC}/filters/admin.ditaval`] : [];
-  const theme = pdfArgs();
   execFileSync(dita, [`--input=${bookmap}`, "--format=pdf", `--output=${OUT}/pdf`, ...pdfFilter, ...theme], { stdio: "inherit" });
   fs.renameSync(`${OUT}/pdf/${id}-pdf.pdf`, `${OUT}/${id}.pdf`);
   fs.rmSync(`${OUT}/pdf`, { recursive: true, force: true });
