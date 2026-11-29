@@ -186,19 +186,28 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #process .langs p{margin:10px 0 0;font:400 17px/1.45 var(--sans);color:var(--ink2)}
 
 /* 9. the end */
-#card .cam{display:flex;flex-direction:column;justify-content:center;padding:0 60px}
-#card h2{margin:0;font:400 76px/1 var(--serif);letter-spacing:-.025em}
+#card .cam{display:flex;flex-direction:column;justify-content:center;padding:0 52px}
+#card h2{margin:0;font:400 58px/1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
 #card h2 em{font-style:normal;color:var(--annot)}
-#card .ready{margin:18px 0 0;font:400 24px/1.4 var(--sans);color:#C9CBD1}
-#card .url{margin:26px 0 0;align-self:flex-start;font:650 30px/1.2 var(--sans);letter-spacing:-.01em;background:var(--annot);color:#0B2E16;padding:9px 16px 11px;border-radius:4px}
-#card .who{margin:32px 0 0;padding-top:18px;border-top:1px solid #303136;font:400 18px/1.5 var(--sans);color:#B7B9BF}
-#card .who b{display:block;color:#fff;font-size:24px;font-weight:600;margin-bottom:4px}
-#card .who{max-width:440px}
-#card .qr{position:absolute;right:56px;bottom:58px;margin:0;width:176px;background:#fff;border-radius:12px;padding:12px 12px 10px;text-align:center}
-#card .qr img{display:block;width:152px;height:152px}
-#card .qr figcaption{margin-top:8px;font:600 12px/1.2 var(--sans);color:var(--ink)}
-#card .talk{position:absolute;right:56px;top:64px;margin:0;font:400 44px/1 var(--serif);color:var(--annot);transform-origin:100% 50%}
+#card .ready{margin:12px 0 0;font:400 22px/1.4 var(--sans);color:#C9CBD1}
+#card .codes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+#card .code{margin:0;background:#fff;border-radius:12px;padding:10px 10px 11px;text-align:left;color:var(--ink)}
+#card .code img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
+#card .code b{display:block;margin-top:9px;font:650 16px/1.15 var(--sans)}
+#card .code small{display:block;margin-top:3px;font:400 12px/1.25 var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card .code.main{box-shadow:0 0 0 3px var(--annot)}
+#card .reach{display:flex;align-items:center;gap:26px;margin-top:26px;padding-top:20px;border-top:1px solid #303136}
+#card .talk{margin:0;font:400 46px/1 var(--serif);color:var(--annot);white-space:nowrap;transform-origin:0 50%}
 #card .talk.on{animation:nod 1.2s ease-in-out .2s}
+#card .who{margin:0;font:400 17px/1.45 var(--sans);color:#B7B9BF}
+#card .who b{color:#fff;font-weight:600}
+#card .who .tel{display:block;color:#fff;font-weight:600;font-size:19px}
+#card .who .tel:empty{display:none}
+#card .who .mail{display:block}
+#media .yt{position:absolute;left:524px;top:352px;width:232px;box-sizing:border-box;display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:6px}
+#media .yt img{width:88px;height:88px;image-rendering:pixelated}
+#media .yt b{display:block;font:650 15px/1.2 var(--sans);color:var(--ink)}
+#media .yt small{display:block;margin-top:4px;font:400 12px/1.3 var(--sans);color:var(--mute)}
 @keyframes nod{0%,100%{transform:none}40%{transform:scale(1.08) rotate(-2deg)}}
 
 /* The captions: the narration's words, two lines at most. */
@@ -288,6 +297,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
       <span class="chip pop" id="t1">Product Videos</span><span class="chip pop" id="t2">Narrated Walkthroughs</span><span class="chip pop" id="t3">Voiceover</span><span class="chip pop" id="t4">GIFs</span><span class="chip pop" id="t5">Annotated Screenshots</span>
       <span class="chip t pop" id="t6">Snagit</span><span class="chip t pop" id="t7">Final Cut Pro</span><span class="chip t pop" id="t8">Google Vids</span>
     </div>
+    <div class="yt pop" id="yt"><img src="qr-yt.svg" alt=""><span><b>Watch his videos</b><small>Scan for his YouTube playlist</small></span></div>
   </div>
 </div></section>
 
@@ -302,12 +312,16 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 </div></section>
 
 <section class="slide dark" id="card"><div class="cam">
-  <h2 class="in" id="z1">Every Requirement,<br><em>Answered</em></h2>
-  <p class="ready in" id="z4">Karan is ready to start.</p>
-  <p class="url in" id="z2">karandeshmukh.dev/for/swan</p>
-  <p class="who in" id="z3"><b>Karan Deshmukh</b>Technical writer. domail2karandeshmukh@gmail.com</p>
-  <figure class="qr pop" id="z5"><img src="qr.svg" alt=""><figcaption>Scan to open the evidence</figcaption></figure>
-  <p class="talk pop" id="z6">Let's talk</p>
+  <h2 class="in" id="z1">Every Requirement, <em>Answered</em></h2>
+  <p class="ready in" id="z4">Karan is ready to start. Scan for more.</p>
+  <div class="codes">
+    <figure class="code main pop" id="sc1"><img src="qr.svg" alt=""><b>The Evidence</b><small>His page for Swan</small></figure>
+    <figure class="code pop" id="sc2"><img src="qr-yt.svg" alt=""><b>His Videos</b><small>YouTube playlist</small></figure>
+    <figure class="code pop" id="sc3"><img src="qr-gif.svg" alt=""><b>His GIFs</b><small>How-to GIFs on Drive</small></figure>
+    <figure class="code pop" id="sc4"><img src="qr-cv.svg" alt=""><b>His CV</b><small>PDF</small></figure>
+  </div>
+  <div class="reach in" id="z3"><p class="talk" id="z6">Let's talk</p>
+    <p class="who"><b>Karan Deshmukh</b>, technical writer<span class="tel" id="tel"></span><span class="mail">domail2karandeshmukh@gmail.com</span></p></div>
 </div></section>
 
 </div>
@@ -337,6 +351,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 // The film calls these. Time moves only when the film moves it, so every count and tick lands on its frames.
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
+function tel(t) { $("tel").textContent = t; }
 function go(id) {
   if (current) { current.classList.remove("on"); current.classList.add("gone"); }
   current = $(id); current.classList.remove("gone"); current.classList.add("on");

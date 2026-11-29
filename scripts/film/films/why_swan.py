@@ -6,20 +6,23 @@ the Swan page, the case study and its Docusaurus how-to. A narrator speaks about
 name them. The captions are the narration's words, timed as the tool times its caption files, drawn in the picture
 so that the film says everything with the sound off.
 """
-import json, pathlib, shutil, subprocess, sys
+import json, os, pathlib, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from film import cue_text, FPS, LEAD  # noqa: E402
 
-NAME = "why-swan"
+# The copy sent by email shows a phone number. It is given at render time (WHY_SWAN_PHONE) and never kept here: the
+# site's copy, and this repository, show the email address only.
+PHONE = os.environ.get("WHY_SWAN_PHONE", "").strip()
+NAME = "why-swan-email" if PHONE else "why-swan"
 PAGE = "/_film/why-swan/index.html"
 FRAME = (1280, 720, 1.5)
 NARRATION = "why-swan"
 BURN_CAPTIONS = False      # the stage draws its own captions, two lines at most
 TOUCH = False
-DEST = ("content/films", "why-swan")
+DEST = ("../swan/out", "why-swan-email") if PHONE else ("content/films", "why-swan")
 
 # The stage is served with the built site while the film is made. It is not part of the site.
 _stage = ROOT / "public/_film/why-swan"
@@ -92,17 +95,19 @@ _scenes = {
         (at("tools", "a knowledge-base migration"), "on('u4'); tick('r-tools')"), (at("tools", "Confluence"), "on('u5')"), (at("tools", "Document360"), "on('u6')"),
         (at("tools", "MadCap"), "on('u7')"), (at("tools", "Git and"), "on('u8')"), (at("tools", "Markdown"), "on('u9')")]),
     "code": scene("code", 0.7, [(0, "go('code'); ask('code')"), (at("code", "He took"), "commits(4000)"), (at("code", "one commit per stage"), "tick('r-git r-mig')"),
-        (at("code", "brought Vale"), "on('c2'); down('vn', 7, 0, 1600)"), (at("code", "published it"), "on('c3')")]),
+        (at("code", "brought Vale"), "on('c2'); down('vn', 7, 0, 1600)"), (at("code", "published it"), "on('sc3')")]),
     "proof": scene("proof", 0.7, [(0, "go('proof'); ask('proof')"), (at("proof", "The old article"), "on('r1')"), (at("proof", "protected by a password"), "on('s-bad')"),
         (at("proof", "He proved it"), "on('s-good'); tick('r-edit r-guides')")]),
     "ai": scene("ai", 0.7, [(0, "go('ai'); ask('ai')"), (1.0, "on('x1')"), (at("ai", "A GPT knowledge pack"), "on('x4 x5'); tick('r-ai')"),
         (at("ai", "his review caught"), "on('xs x2')"), (at("ai", "the AI had kept"), "on('x3')")]),
-    "media": scene("media", 0.7, [(0, "go('media'); ask('media')"), (1.0, "play(2300); on('tr gs')"),
+    "media": scene("media", 1.6, [(0, "go('media'); ask('media')"), (1.0, "play(2300); on('tr gs')"),
         (at("media", "product videos"), "on('t1')"), (at("media", "narrated"), "on('t2')"), (at("media", "voiceovers"), "on('t3')"), (at("media", "GIFs"), "on('t4')"),
-        (at("media", "annotated"), "on('t5'); tick('r-plus')"), (at("media", "Snagit"), "on('t6')"), (at("media", "Final Cut"), "on('t7')"), (at("media", "Google Vids"), "on('t8')")]),
+        (at("media", "annotated"), "on('t5'); tick('r-plus')"), (at("media", "Snagit"), "on('t6')"), (at("media", "Final Cut"), "on('t7')"), (at("media", "Google Vids"), "on('t8')"), (at("media", "Google Vids") + 0.6, "on('yt')")]),
     "process": scene("process", 0.8, [(0, "go('process'); ask('process')")] + [(at("process", "from intake") + i * 0.3, f"cls('l{i + 1}', 'lit')") for i in range(7)]
         + [(at("process", "archive"), "tick('r-life')"), (at("process", "with engineering"), "on('q1 q2'); cls('e1 e2 e3', 'lit'); tick('r-team')"), (at("process", "twenty-nine"), "tick('r-a11y')")]),
-    "card": scene("card", 3.2, [(0, "go('card'); calm(); cls('rail', 'done')"), (0.3, "on('z1')"), (1.2, "on('z6')"), (at("card", "Karan is ready"), "on('z4')"), (at("card", "See the proof"), "on('z2')"), (at("card", "karandeshmukh") + 0.9, "on('z3')"), (at("card", "karandeshmukh") + 0.5, "on('z5')")]),
+    "card": scene("card", 6.5, [(0, "go('card'); calm(); cls('rail', 'done')" + (f"; tel({json.dumps(PHONE)})" if PHONE else "")), (0.3, "on('z1')"),
+        (at("card", "Karan is ready"), "on('z4')"), (at("card", "the proof"), "on('sc1')"), (at("card", "his videos"), "on('sc2')"),
+        (at("card", "his GIFs"), "on('sc3')"), (at("card", "his CV"), "on('sc4')"), (at("card", "Let's talk") - 0.2, "on('z3 z6')")]),
 }
 
 SCENES = [(f"{i + 1:02d}-{k}", s, a) for i, (k, (s, a)) in enumerate(_scenes.items())]
