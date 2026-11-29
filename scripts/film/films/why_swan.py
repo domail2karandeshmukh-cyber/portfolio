@@ -102,7 +102,7 @@ _scenes = {
         (at("media", "annotated"), "on('t5'); tick('r-plus')"), (at("media", "Snagit"), "on('t6')"), (at("media", "Final Cut"), "on('t7')"), (at("media", "Google Vids"), "on('t8')")]),
     "process": scene("process", 0.8, [(0, "go('process'); ask('process')")] + [(at("process", "from intake") + i * 0.3, f"cls('l{i + 1}', 'lit')") for i in range(7)]
         + [(at("process", "archive"), "tick('r-life')"), (at("process", "with engineering"), "on('q1 q2'); cls('e1 e2 e3', 'lit'); tick('r-team')"), (at("process", "twenty-nine"), "tick('r-a11y')")]),
-    "card": scene("card", 2.8, [(0, "go('card'); calm()"), (0.3, "on('z1')"), (at("card", "Karan is ready"), "on('z4')"), (at("card", "See the proof"), "on('z2')"), (at("card", "karandeshmukh") + 0.9, "on('z3')")]),
+    "card": scene("card", 3.2, [(0, "go('card'); calm(); cls('rail', 'done')"), (0.3, "on('z1')"), (1.2, "on('z6')"), (at("card", "Karan is ready"), "on('z4')"), (at("card", "See the proof"), "on('z2')"), (at("card", "karandeshmukh") + 0.9, "on('z3')"), (at("card", "karandeshmukh") + 0.5, "on('z5')")]),
 }
 
 SCENES = [(f"{i + 1:02d}-{k}", s, a) for i, (k, (s, a)) in enumerate(_scenes.items())]
