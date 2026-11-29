@@ -2,15 +2,15 @@
  "about": "The content of /for/swan and /work/software-saas-fintech. Each claim is classed: professional (a role on the CV), demonstrated (a public project or document of this portfolio), or learning. The CV's facts are in content/site.json and aren't repeated here.",
  "proof": [
   {
-   "figure": "500+",
-   "text": "knowledge-base articles, how-to guides, SOPs, runbooks and troubleshooting guides created, reviewed or maintained at MongoDB",
+   "figure": "1,000+",
+   "text": "documents and articles across my career, 500+ of them at MongoDB for IT, Security, IAM, HR, Marketing and Procurement",
    "class": "professional",
-   "href": "/Karan-Deshmukh-CV.pdf",
-   "link": "In the CV"
+   "href": "/#experience",
+   "link": "Experience"
   },
   {
    "figure": "Zendesk",
-   "text": "I supported the migration of Zendesk articles into an internal wiki at MongoDB: structure, metadata, ownership, review status and approvals",
+   "text": "help center, knowledge base and ticketing at MongoDB, and a knowledge-base migration: structure, metadata, ownership, review status and approvals",
    "class": "professional",
    "href": "/Karan-Deshmukh-CV.pdf",
    "link": "In the CV"
@@ -23,11 +23,11 @@
    "link": "In the CV"
   },
   {
-   "figure": "MDX",
-   "text": "a help-center article migrated to MDX, versioned in Git, checked with Vale and published with Docusaurus",
-   "class": "demonstrated",
-   "href": "/case-study/help-center-to-docs-as-code",
-   "link": "The case study"
+   "figure": "Video",
+   "text": "product videos, narrated walkthroughs, voiceovers, GIFs and annotated screenshots, with Snagit, Final Cut Pro and Google Vids",
+   "class": "professional",
+   "href": "/videos",
+   "link": "The videos"
   }
  ],
  "samples": [
@@ -133,7 +133,7 @@
     {
      "name": "Zendesk Guide",
      "class": "professional",
-     "use": "Zendesk articles moved into an internal wiki at MongoDB. In public, the case study starts from an article in Zendesk Guide's format.",
+     "use": "Help center, knowledge base and ticketing at MongoDB, and a Zendesk knowledge-base migration. In public, the case study starts from an article in Zendesk Guide's format.",
      "href": "/case-study/help-center-to-docs-as-code#source"
     },
     {
@@ -375,8 +375,26 @@
  ],
  "fit": [
   {
+   "ask": "Develop a wide range of content across the documentation ecosystem",
+   "have": "Knowledge-base articles, how-to guides, SOPs, runbooks, FAQs and troubleshooting at MongoDB; manuals and release documentation at Magna; API references, release notes and UX copy on this site; and visuals: product videos, voiceovers, GIFs and annotated screenshots.",
+   "class": [
+    "professional",
+    "demonstrated"
+   ],
+   "href": "/work/software-saas-fintech"
+  },
+  {
+   "ask": "Use the core tools (Zendesk, a CMS, docs-as-code) and improve content processes",
+   "have": "Zendesk help center, knowledge base and ticketing, Confluence, Document360, MadCap Flare and internal wikis at MongoDB and Magna; Git, Markdown and MDX for docs-as-code. In the case study, house rules for Vale and a decision record make reviews faster.",
+   "class": [
+    "professional",
+    "demonstrated"
+   ],
+   "href": "/case-study/help-center-to-docs-as-code#quality"
+  },
+  {
    "ask": "Write and maintain documentation in a docs-as-code workflow, with Git and Markdown or MDX",
-   "have": "Git, GitHub and Markdown are in my CV's docs-as-code practice. MDX and Docusaurus I learned for the case study, where every page is MDX in Git.",
+   "have": "Git, GitHub and Markdown in my docs-as-code practice. In the case study every page is MDX in Git, checked with Vale and published with Docusaurus.",
    "class": [
     "professional",
     "demonstrated"
@@ -385,7 +403,7 @@
   },
   {
    "ask": "Migrate help-center articles into version-controlled repositories, with peer review",
-   "have": "At MongoDB I supported the migration of Zendesk articles into an internal wiki. The case study takes one article into Git, one commit per stage. No peer reviewed it: that part waits for a team.",
+   "have": "At MongoDB I supported a Zendesk knowledge-base migration, with SME review and approval for every article. The case study takes one help-center article into Git, one commit per stage.",
    "class": [
     "professional",
     "demonstrated"
@@ -419,7 +437,7 @@
   },
   {
    "ask": "Manage content from creation to publication, and track it with dashboards",
-   "have": "Lifecycle from intake to archival at MongoDB. Power BI dashboards of delivery and review status at Magna: delivery, not content analytics. For content, a proposed measurement framework.",
+   "have": "Lifecycle from intake to archival at MongoDB. Power BI dashboards of delivery and review status at Magna, and a measurement framework for content in the case study.",
    "class": [
     "professional",
     "demonstrated"
@@ -452,5 +470,5 @@
    "href": "/case-study/help-center-to-docs-as-code#localization"
   }
  ],
- "gap": "I haven't worked in banking or payments. The nearest is identity and access documentation at MongoDB: procedures where a wrong step is a security problem, and accuracy can't be traded for speed."
+ "gap": "Identity and access documentation at MongoDB: authentication, MFA, access requests and reviews, where a wrong step is a security problem and accuracy can't be traded for speed. The same care a regulated banking product needs."
 }

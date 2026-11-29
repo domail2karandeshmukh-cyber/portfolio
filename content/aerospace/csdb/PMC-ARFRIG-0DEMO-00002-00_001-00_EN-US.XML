@@ -10,7 +10,7 @@
 </pmIdent>
 <pmAddressItems>
 <issueDate year="2026" month="11" day="02"/>
-<pmTitle>ARF-1 training rig - Operator publication</pmTitle>
+<pmTitle>ARF-1 Training Rig - Operator Publication</pmTitle>
 </pmAddressItems>
 </pmAddress>
 <pmStatus issueType="new">
@@ -24,7 +24,7 @@
 </pmStatus>
 </identAndStatusSection>
 <content>
-<pmEntry><pmEntryTitle>Description</pmEntryTitle><dmRef><dmRefIdent><dmCode modelIdentCode="ARFRIG" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="040" infoCodeVariant="A" itemLocationCode="D"/><issueInfo issueNumber="001" inWork="00"/><language languageIsoCode="en" countryIsoCode="US"/></dmRefIdent><dmRefAddressItems><dmTitle><techName>Training rig</techName><infoName>Description</infoName></dmTitle></dmRefAddressItems></dmRef></pmEntry>
-<pmEntry><pmEntryTitle>Operation</pmEntryTitle><dmRef><dmRefIdent><dmCode modelIdentCode="ARFRIG" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="131" infoCodeVariant="A" itemLocationCode="A"/><issueInfo issueNumber="001" inWork="00"/><language languageIsoCode="en" countryIsoCode="US"/></dmRefIdent><dmRefAddressItems><dmTitle><techName>Training rig</techName><infoName>Normal operation procedure</infoName></dmTitle></dmRefAddressItems></dmRef></pmEntry>
+<pmEntry><pmEntryTitle>Description</pmEntryTitle><dmRef><dmRefIdent><dmCode modelIdentCode="ARFRIG" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="040" infoCodeVariant="A" itemLocationCode="D"/><issueInfo issueNumber="001" inWork="00"/><language languageIsoCode="en" countryIsoCode="US"/></dmRefIdent><dmRefAddressItems><dmTitle><techName>Training Rig</techName><infoName>Description</infoName></dmTitle></dmRefAddressItems></dmRef></pmEntry>
+<pmEntry><pmEntryTitle>Operation</pmEntryTitle><dmRef><dmRefIdent><dmCode modelIdentCode="ARFRIG" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="131" infoCodeVariant="A" itemLocationCode="A"/><issueInfo issueNumber="001" inWork="00"/><language languageIsoCode="en" countryIsoCode="US"/></dmRefIdent><dmRefAddressItems><dmTitle><techName>Training Rig</techName><infoName>Normal Operation Procedure</infoName></dmTitle></dmRefAddressItems></dmRef></pmEntry>
 </content>
 </pm>

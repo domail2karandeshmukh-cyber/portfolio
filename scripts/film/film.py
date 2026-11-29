@@ -193,7 +193,7 @@ def cue_text(text, width=42):
         if cur: out.append(cur)
         return out
     # An address is spoken as words ("karandeshmukh dot dev slash docs") and written as an address.
-    text = re.sub(r"\b([a-z0-9-]+) dot ([a-z]+)(?: slash ([a-z0-9-]+))?", lambda m: f"{m.group(1)}.{m.group(2)}" + (f"/{m.group(3)}" if m.group(3) else ""), text)
+    text = re.sub(r"\b([a-z0-9-]+) dot ([a-z]+)((?: slash [a-z0-9-]+)*)", lambda m: f"{m.group(1)}.{m.group(2)}" + m.group(3).replace(" slash ", "/"), text)
     cues = []
     for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
         parts = [sentence]

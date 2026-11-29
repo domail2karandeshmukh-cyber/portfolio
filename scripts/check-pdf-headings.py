@@ -14,7 +14,7 @@ import pdfplumber
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "public")
 HERE = pathlib.Path(__file__).resolve().parent.parent
-SKIP = [r"Karan-Deshmukh-CV\.pdf$", r"/aerospace/downloads/arf1-", r"/docs/files/(ai-chainguard|trustnav)-"]
+SKIP = [r"Karan-Deshmukh-CV\.pdf$", r"/docs/files/(ai-chainguard|trustnav)-"]
 
 def heading_lines(pdf_path):
     """The headings of a PDF: whole lines set larger than the body text, or in bold at least as large, standing on their
@@ -56,7 +56,8 @@ pdfs = [p for p in sorted(ROOT.rglob("*.pdf")) if not any(re.search(s, "/" + str
 found = []
 for p in pdfs:
     for n, t in heading_lines(p):
-        if t.endswith(".") or re.search(r"\d+\s?(bar|mm|°C|%|s|ms|KB|MB)\b", t): continue
+        # A sentence or a question (a fault isolation step asks one) is not a heading.
+        if t.endswith((".", "?")) or re.search(r"\d+\s?(bar|mm|°C|%|s|ms|KB|MB)\b", t): continue
         found.append((str(p.relative_to(ROOT)), n, t))
 js = "const S=require(process.argv[1]);let d='';process.stdin.on('data',c=>d+=c).on('end',()=>process.stdout.write(JSON.stringify(JSON.parse(d).map(S.titleCase))))"
 want = json.loads(subprocess.run(["node", "-e", js, str(HERE / "src/style.js")], input=json.dumps([t for _, _, t in found]), capture_output=True, text=True, check=True).stdout)

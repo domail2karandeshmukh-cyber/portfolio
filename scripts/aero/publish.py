@@ -59,7 +59,7 @@ async def main():
             print("publish:", name, ".pdf and .html")
         await page.goto(f"{BASE}/studio/ietm?dm=DMC-ARFRIG-A-00-00-00-00A-941A-D", wait_until="networkidle")
         await page.wait_for_selector("#ie-main .s1k-svg svg")
-        await page.evaluate("() => { document.title = 'ARF-1 training rig - Illustrated parts catalogue (DMC-ARFRIG-A-00-00-00-00A-941A-D) - demonstration data, not maintenance data'; }")
+        await page.evaluate("() => { document.title = 'ARF-1 Training Rig - Illustrated Parts Catalogue (DMC-ARFRIG-A-00-00-00-00A-941A-D) - demonstration data, not maintenance data'; }")
         await page.emulate_media(media="print")
         await page.pdf(path=os.path.join(OUT, "arf1-ipc.pdf"), format="A4", print_background=True, margin={"top": "14mm", "bottom": "16mm", "left": "12mm", "right": "12mm"}, display_header_footer=True, header_template="<span></span>", footer_template=FOOT, tagged=True, outline=True)
         print("publish: arf1-ipc.pdf")

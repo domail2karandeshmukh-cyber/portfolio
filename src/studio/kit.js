@@ -15,6 +15,16 @@
     return out;
   };
   var T = Kit.t;
+  /**
+   * A heading in the tool's own words: T, and on an English page, Title Case (the house style, src/style.js), on the
+   * words before the values go in, so a file name a visitor chose keeps its own case. Other languages keep theirs.
+   */
+  Kit.h = function (text, vars) {
+    var out = Kit.t(text), en = !root.__studioT && /^en\b/i.test((root.document && document.documentElement.lang) || "en");
+    if (en && root.Style && root.Style.titleCase) out = root.Style.titleCase(out);
+    if (vars) Object.keys(vars).forEach(function (k) { out = out.split("{" + k + "}").join(String(vars[k])); });
+    return out;
+  };
 
   /* ---------- Limits on what a visitor can open ---------- */
   Kit.LIMITS = { image: 15 * 1024 * 1024, pixels: 8000, project: 60 * 1024 * 1024, video: 300 * 1024 * 1024, audio: 50 * 1024 * 1024, text: 2 * 1024 * 1024 };
@@ -247,7 +257,7 @@
    */
   Kit.start = function (host, opts) {
     var esc = Kit.esc;
-    host.innerHTML = '<div class="st-start"><div class="st-start-h"><h2>' + esc(opts.title || T("Start")) + "</h2><p>" + esc(opts.lead || T("Open a sample to see what the tool does, start from nothing, or open your own file. A sample's product and data are invented unless the sample names a real product.")) + '</p></div><ul class="st-cards" aria-label="' + esc(T("Samples")) + '"><li class="st-wait">' + esc(T("Loading the samples…")) + "</li></ul>" +
+    host.innerHTML = '<div class="st-start"><div class="st-start-h"><h2>' + esc(Kit.h(opts.title || "Start")) + "</h2><p>" + esc(opts.lead || T("Open a sample to see what the tool does, start from nothing, or open your own file. A sample's product and data are invented unless the sample names a real product.")) + '</p></div><ul class="st-cards" aria-label="' + esc(T("Samples")) + '"><li class="st-wait">' + esc(T("Loading the samples…")) + "</li></ul>" +
       '<div class="st-start-acts">' + (opts.blank ? '<button type="button" class="btn ink sm" data-start="blank">' + esc(opts.blankLabel || T("Start blank")) + "</button>" : "") +
       (opts.files || []).map(function (f) { return '<label class="btn line sm" for="' + f.input + '">' + esc(f.label) + "</label>"; }).join("") + (opts.extra || "") + "</div>" + (opts.note ? '<p class="st-note">' + esc(opts.note) + "</p>" : "") + "</div>";
     var list = host.querySelector(".st-cards");
@@ -295,7 +305,7 @@
   function dialog(o) {
     return new Promise(function (resolve) {
       var dlg = document.createElement("dialog"); dlg.className = "st-ask"; dlg.setAttribute("aria-labelledby", "st-ask-h");
-      dlg.innerHTML = '<form method="dialog"><h2 id="st-ask-h">' + Kit.esc(o.title) + "</h2>" + (o.text ? "<p>" + Kit.esc(o.text) + "</p>" : "") +
+      dlg.innerHTML = '<form method="dialog"><h2 id="st-ask-h">' + Kit.esc(Kit.h(o.title)) + "</h2>" + (o.text ? "<p>" + Kit.esc(o.text) + "</p>" : "") +
         (o.field ? '<label>' + Kit.esc(o.field) + (o.multi ? '<textarea name="v" rows="3" maxlength="' + (o.max || 300) + '">' + Kit.esc(o.value || "") + "</textarea>" : '<input name="v" type="text" maxlength="' + (o.max || 120) + '" value="' + Kit.esc(o.value || "") + '" autocomplete="off">') + "</label>" : "") +
         '<div class="st-ask-acts"><button type="button" class="btn line sm" value="cancel">' + Kit.esc(o.cancel || T("Cancel")) + '</button><button type="submit" class="btn ' + (o.danger ? "danger" : "ink") + ' sm" value="ok">' + Kit.esc(o.ok || T("OK")) + "</button></div></form>";
       document.body.appendChild(dlg);

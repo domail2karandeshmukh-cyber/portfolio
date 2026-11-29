@@ -147,13 +147,13 @@
       "<div><dt>Responsible partner company</dt><dd>" + esc(id.owner) + "</dd></div></dl>" +
       '<p class="ie-tp-warn"><b>Demonstration data.</b> ' + esc(id.distribution) + " Written by Karan Deshmukh as an independent portfolio piece: not work for an employer, a customer or a defence programme.</p></div>";
     if (prev && changed.length) {
-      html += '<h2 id="ie-hl">Highlights of issue ' + esc(id.issue) + "</h2>" + (id.rfu.length ? "<p>" + esc(id.rfu.map(function (r) { return r.text; }).join(" ")) + "</p>" : "") +
+      html += '<h2 id="ie-hl">Highlights of Issue ' + esc(id.issue) + "</h2>" + (id.rfu.length ? "<p>" + esc(id.rfu.map(function (r) { return r.text; }).join(" ")) + "</p>" : "") +
         '<table class="ie-fm">' + head(["Data module", "Code", "Issue", "Reason for update"]) + "<tbody>" + changed.map(function (it) {
           var x = it.item;
           return row([esc(x.id.title), "<code>" + esc(it.code) + "</code>", '<span class="ie-nw">' + esc((before[it.code] ? before[it.code] + " → " : "") + it.issue) + "</span>", esc(x.id.rfu.map(function (r) { return r.text; }).join(" ") || "-")]);
         }).join("") + "</tbody></table>";
     }
-    html += '<h2 id="ie-loedm">List of effective data modules</h2><table class="ie-fm">' + head(["Code", "Title", "Issue", "Date", "Change"]) + "<tbody>" + list.map(function (it) {
+    html += '<h2 id="ie-loedm">List of Effective Data Modules</h2><table class="ie-fm">' + head(["Code", "Title", "Issue", "Date", "Change"]) + "<tbody>" + list.map(function (it) {
       var x = it.item;
       return row(['<code class="ie-nw">' + esc(it.code) + "</code>", esc(x.id.title), esc(it.issue || x.id.issue), '<span class="ie-nw">' + esc(x.id.date) + "</span>", esc(flag(it))]);
     }).join("") + '</tbody></table><p class="ie-fm-key">N: new in this issue of the publication. ' + (prev ? "C: a new issue of the data module since publication issue " + esc(prev.id.issue) + "." : "Issue " + esc(id.issue) + " is the first issue of the publication.") + "</p>" +
@@ -232,7 +232,7 @@
   Kit.wait(S1K.load().then(function (d) {
     db = d;
     var pubs = db.items.filter(function (x) { return x.id.kind === "pm" && db.latest(x.id.code) === x; });
-    $("#ie-pub").innerHTML = pubs.map(function (p) { return '<option value="' + esc(p.id.code) + '">' + esc(p.id.pmTitle.replace("ARF-1 training rig - ", "")) + "</option>"; }).join("");
+    $("#ie-pub").innerHTML = pubs.map(function (p) { return '<option value="' + esc(p.id.code) + '">' + esc(p.id.pmTitle.replace(/^ARF-1 training rig - /i, "")) + "</option>"; }).join("");
     $("#ie-product").innerHTML += db.products.map(function (p, i) { return '<option value="' + i + '">' + esc(p.label) + "</option>"; }).join("");
     var q = new URLSearchParams(location.search), want = q.get("dm"), pub = q.get("pub"), sn = q.get("sn");
     if (sn) db.products.forEach(function (p, i) { if (p.assign["prodattr:serialNumber"] === sn) { product = p; $("#ie-product").value = String(i); } });

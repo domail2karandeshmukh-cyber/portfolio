@@ -13,7 +13,7 @@
 </dmIdent>
 <dmAddressItems>
 <issueDate year="2026" month="11" day="02"/>
-<dmTitle><techName>Fan assembly</techName><infoName>Remove procedure</infoName></dmTitle>
+<dmTitle><techName>Fan Assembly</techName><infoName>Remove Procedure</infoName></dmTitle>
 </dmAddressItems>
 </dmAddress>
 <dmStatus issueType="new">
@@ -37,7 +37,7 @@
 <reqSafety><safetyRqmts><warning><warningAndCautionPara>Disconnect the bench power supply before you touch the fan assembly. The fan blades can turn and cause injury to your fingers.</warningAndCautionPara></warning></safetyRqmts></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-<figure id="fig-0001"><title>Fan assembly - removal and installation</title><graphic infoEntityIdent="ICN-0DEMO-ARF0002-001-01"></graphic></figure>
+<figure id="fig-0001"><title>Fan Assembly - Removal and Installation</title><graphic infoEntityIdent="ICN-0DEMO-ARF0002-001-01"></graphic></figure>
 <proceduralStep id="stp-0001"><para>Open the access panel.</para></proceduralStep>
 <proceduralStep id="stp-0002"><para>Disconnect the connector (11) from the fan assembly (1).</para></proceduralStep>
 <proceduralStep id="stp-0003"><para>Hold the fan assembly (1).</para></proceduralStep>

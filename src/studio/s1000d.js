@@ -25,9 +25,9 @@ var S1K = (function () {
   function pageHref(path) { var m = typeof location !== "undefined" && /^\/([a-z]{2})\/studio(\/|$)/.exec(location.pathname); return m ? "/" + m[1] + path : path; }
   var MAX = 2 * 1024 * 1024, BASE = (typeof window !== "undefined" && window.S1K_BASE) || "/studio/aerospace/csdb/";
   var ISSUE = "S1000D Issue 6", SCHEMA = "http://www.s1000d.org/S1000D_6/xml_schema_flat/";
-  var NAMES = { "022": "Business rules exchange", "00W": "Applicability cross-reference table", "00Q": "Conditions cross-reference table", "00P": "Product cross-reference table",
-    "040": "Description", "131": "Normal operation procedure", "271": "Adjust", "310": "Visual examination", "340": "Function test", "421": "Fault isolation procedure",
-    "520": "Remove procedure", "720": "Install procedure", "941": "Illustrated parts data" };
+  var NAMES = { "022": "Business Rules Exchange", "00W": "Applicability Cross-Reference Table", "00Q": "Conditions Cross-Reference Table", "00P": "Product Cross-Reference Table",
+    "040": "Description", "131": "Normal Operation Procedure", "271": "Adjust", "310": "Visual Examination", "340": "Function Test", "421": "Fault Isolation Procedure",
+    "520": "Remove Procedure", "720": "Install Procedure", "941": "Illustrated Parts Data" };
   var K = function (s) { return s; };     // marks English that is stored as data and translated where it is shown
   /** What each schema is called in the interface (translated where it is shown; the abbreviations stay as they are). */
   var KINDS = { descript: K("Descriptive"), proced: K("Procedural"), fault: K("Fault isolation"), ipd: K("Illustrated parts data"), brex: "BREX", appliccrossreftable: "ACT", condcrossreftable: "CCT", prdcrossreftable: "PCT", pm: K("Publication module") };
@@ -281,7 +281,7 @@ var S1K = (function () {
     if (id.issueType === "changed" && !id.rfu.length) fi.push(F("error", T("A changed module needs a reason for update."), $1(doc, "dmStatus, pmStatus"), T("Add a reasonForUpdate after qualityAssurance.")));
     if (id.issueType === "new" && +id.issue > 1) fi.push(F("warning", T("Issue type is new, but the issue number is {n}.", { n: id.issue }), $1(doc, "dmStatus, pmStatus")));
     if (id.schemaLocation && id.schemaLocation.indexOf(SCHEMA) !== 0) fi.push(F("warning", T("The schema location is not an S1000D Issue 6 schema. This demonstration checks Issue 6."), doc.documentElement));
-    if (id.kind === "dm" && id.infoCode && NAMES[id.infoCode] && id.infoName && id.infoName !== NAMES[id.infoCode]) fi.push(F("warning", T("Information code {code} is usually titled \"{name}\".", { code: id.infoCode, name: NAMES[id.infoCode] }), $1(doc, "infoName")));
+    if (id.kind === "dm" && id.infoCode && NAMES[id.infoCode] && id.infoName && id.infoName.toLowerCase() !== NAMES[id.infoCode].toLowerCase()) fi.push(F("warning", T("Information code {code} is usually titled \"{name}\".", { code: id.infoCode, name: NAMES[id.infoCode] }), $1(doc, "infoName")));
     add("ident", T("Identification and status"), fi, T("The code, issue, language, date and status agree with each other."));
     // References
     var fr = [], R = refs(doc), ids = {};
@@ -470,9 +470,9 @@ var S1K = (function () {
           if (c.nodeName === "noConds") return "<li>" + G("None") + "</li>";
           return "<li>" + esc(text($1(c, "reqCond"))) + ($1(c, "dmRef") ? " " + G("Refer to {ref}.", { ref: dmLink($1(c, "dmRef")) }) : "") + "</li>";
         }).join("");
-        html += "<h4>" + G("Required conditions") + "</h4><ul>" + items + "</ul>";
+        html += "<h4>" + G("Required Conditions") + "</h4><ul>" + items + "</ul>";
       }
-      [["reqSupportEquips", "supportEquipDescr", G("Support equipment")], ["reqSupplies", "supplyDescr", G("Supplies")], ["reqSpares", "spareDescr", G("Spares")]].forEach(function (g) {
+      [["reqSupportEquips", "supportEquipDescr", G("Support Equipment")], ["reqSupplies", "supplyDescr", G("Supplies")], ["reqSpares", "spareDescr", G("Spares")]].forEach(function (g) {
         var sec = $1(pr, g[0]); if (!sec) return;
         var rows = Array.prototype.filter.call(sec.getElementsByTagName(g[1]), function (x) { return !hidden(x); });
         html += "<h4>" + esc(g[2]) + "</h4>";
@@ -481,7 +481,7 @@ var S1K = (function () {
           rows.map(function (x) { return '<tr id="s1k-' + esc(x.getAttribute("id") || "") + '"' + (chg(x) ? ' class="' + chg(x).trim() + '"' : "") + "><td>" + esc(text($1(x, "name"))) + applicTag(x) + "</td><td><code>" + esc(text($1(x, "partNumber"))) + "</code></td><td>" + esc(text($1(x, "reqQuantity"))) + "</td></tr>"; }).join("") + "</tbody></table></div>";
       });
       var safe = $1(pr, "reqSafety");
-      if (safe) html += "<h4>" + G("Safety conditions") + "</h4>" + ($1(safe, "noSafety") ? "<p>" + G("None") + "</p>" : blocks($1(safe, "safetyRqmts") || safe));
+      if (safe) html += "<h4>" + G("Safety Conditions") + "</h4>" + ($1(safe, "noSafety") ? "<p>" + G("None") + "</p>" : blocks($1(safe, "safetyRqmts") || safe));
       return html + "</section>";
     }
     var kind = Array.prototype.filter.call(content.children, function (c) { return c.nodeName !== "referencedApplicGroup" && c.nodeName !== "refs"; })[0];
@@ -489,16 +489,16 @@ var S1K = (function () {
     var html = "";
     if (kind.nodeName === "description") html = blocks(kind);
     else if (kind.nodeName === "procedure") {
-      html = prelim($1(kind, "preliminaryRqmts"), G("Preliminary requirements"));
+      html = prelim($1(kind, "preliminaryRqmts"), G("Preliminary Requirements"));
       html += '<section class="s1k-main"><h3>' + G("Procedure") + "</h3>" + Array.prototype.map.call(main.children, function (c) { return c.nodeName === "figure" ? figure(c) : ""; }).join("") +
         '<ol class="s1k-steps">' + Array.prototype.map.call(main.children, function (c) { return c.nodeName === "proceduralStep" ? step(c) : ""; }).join("") + "</ol></section>";
       var close = $1(kind, "closeRqmts");
-      if (close) html += '<section class="s1k-prelim"><h3>' + G("Requirements after job completion") + "</h3><ul>" + Array.prototype.map.call($1(close, "reqCondGroup").children, function (c) { return "<li>" + (c.nodeName === "noConds" ? G("None") : esc(text($1(c, "reqCond")))) + "</li>"; }).join("") + "</ul></section>";
+      if (close) html += '<section class="s1k-prelim"><h3>' + G("Requirements After Job Completion") + "</h3><ul>" + Array.prototype.map.call($1(close, "reqCondGroup").children, function (c) { return "<li>" + (c.nodeName === "noConds" ? G("None") : esc(text($1(c, "reqCond")))) + "</li>"; }).join("") + "</ul></section>";
     } else if (kind.nodeName === "faultIsolation") {
       var ip = $1(kind, "isolationProcedure");
-      html = prelim($1(ip, "preliminaryRqmts"), G("Preliminary requirements"));
+      html = prelim($1(ip, "preliminaryRqmts"), G("Preliminary Requirements"));
       html += Array.prototype.map.call(iso.children, function (c) { return c.nodeName === "figure" ? figure(c) : ""; }).join("");
-      html += '<section class="s1k-fault' + (opts.interactive ? " s1k-interactive" : "") + '"><h3>' + G("Fault isolation") + "</h3><ol class=\"s1k-isol\">" + Array.prototype.map.call(iso.children, function (c) {
+      html += '<section class="s1k-fault' + (opts.interactive ? " s1k-interactive" : "") + '"><h3>' + G("Fault Isolation") + "</h3><ol class=\"s1k-isol\">" + Array.prototype.map.call(iso.children, function (c) {
         if (c.nodeName === "isolationStep") {
           var yes = $1(c, "yesAnswer"), no = $1(c, "noAnswer");
           return '<li class="s1k-is" id="s1k-' + esc(c.getAttribute("id")) + '" data-step="' + esc(c.getAttribute("id")) + '"><span class="s1k-num">' + c._num + "</span><div>" +
@@ -513,7 +513,7 @@ var S1K = (function () {
     } else if (kind.nodeName === "illustratedPartsCatalog") {
       html = Array.prototype.map.call(kind.children, function (c) { return c.nodeName === "figure" ? figure(c) : ""; }).join("") + partsTable(kind, ids, opts);
     } else if (kind.nodeName === "applicCrossRefTable") {
-      html = "<h3>" + G("Product attributes") + '</h3><div class="s1k-tbl" role="region" tabindex="0" aria-label="' + G("Product attributes") + '"><table><thead><tr><th scope="col">' + G("Identifier") + '</th><th scope="col">' + G("Name") + '</th><th scope="col">' + G("Description") + '</th><th scope="col">' + G("Values") + "</th></tr></thead><tbody>" +
+      html = "<h3>" + G("Product Attributes") + '</h3><div class="s1k-tbl" role="region" tabindex="0" aria-label="' + G("Product Attributes") + '"><table><thead><tr><th scope="col">' + G("Identifier") + '</th><th scope="col">' + G("Name") + '</th><th scope="col">' + G("Description") + '</th><th scope="col">' + G("Values") + "</th></tr></thead><tbody>" +
         Array.prototype.map.call(kind.getElementsByTagName("productAttribute"), function (a) { var v = values(a); return "<tr><td><code>" + esc(a.getAttribute("id")) + "</code></td><td>" + esc(text($1(a, "name"))) + "</td><td>" + esc(text($1(a, "descr"))) + "</td><td>" + esc(v.values.join(", ") || (v.pattern ? G("pattern {p}", { p: v.pattern }) : "")) + "</td></tr>"; }).join("") + "</tbody></table></div>";
     } else if (kind.nodeName === "condCrossRefTable") {
       html = "<h3>" + G("Conditions") + '</h3><div class="s1k-tbl" role="region" tabindex="0" aria-label="' + G("Conditions") + '"><table><thead><tr><th scope="col">' + G("Identifier") + '</th><th scope="col">' + G("Name") + '</th><th scope="col">' + G("Description") + '</th><th scope="col">' + G("Values") + "</th></tr></thead><tbody>" +
@@ -526,9 +526,9 @@ var S1K = (function () {
         Array.prototype.map.call(kind.getElementsByTagName("product"), function (p) { return "<tr><td><code>" + esc(p.getAttribute("id")) + "</code></td>" + cols.map(function (c) { var a = p.querySelector('assign[applicPropertyIdent="' + c + '"]'); return "<td>" + esc(a ? a.getAttribute("applicPropertyValue") : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     } else if (kind.nodeName === "brex") {
       html = blocks($1(kind, "commonInfo") || doc.createElement("x"));
-      html += "<h3>" + G("Structure object rules") + '</h3><div class="s1k-tbl" role="region" tabindex="0" aria-label="' + G("Structure object rules") + '"><table><thead><tr><th scope="col">' + G("Object path (XPath)") + '</th><th scope="col">' + G("Flag") + '</th><th scope="col">' + G("Rule") + '</th><th scope="col">' + G("Allowed values") + "</th></tr></thead><tbody>" +
+      html += "<h3>" + G("Structure Object Rules") + '</h3><div class="s1k-tbl" role="region" tabindex="0" aria-label="' + G("Structure Object Rules") + '"><table><thead><tr><th scope="col">' + G("Object path (XPath)") + '</th><th scope="col">' + G("Flag") + '</th><th scope="col">' + G("Rule") + '</th><th scope="col">' + G("Allowed values") + "</th></tr></thead><tbody>" +
         Array.prototype.map.call(kind.getElementsByTagName("structureObjectRule"), function (r) { var op = $1(r, "objectPath"), f = op.getAttribute("allowedObjectFlag"); return "<tr><td><code>" + esc(op.textContent.trim()) + "</code></td><td>" + esc(f === "0" ? G("must not exist") : f === "1" ? G("must exist") : G("may exist")) + "</td><td>" + esc(text($1(r, "objectUse"))) + "</td><td>" + esc(Array.prototype.map.call(r.getElementsByTagName("objectValue"), function (v) { return v.getAttribute("valueAllowed"); }).join(", ")) + "</td></tr>"; }).join("") + "</tbody></table></div>";
-      html += "<h3>" + G("Standard numbering system") + "</h3><ul>" + Array.prototype.map.call(kind.querySelectorAll("snsSystem"), function (s) { return "<li><code>" + esc(text($1(s, "snsCode"))) + "</code> " + esc(text($1(s, "snsTitle"))) + "</li>"; }).join("") + "</ul>";
+      html += "<h3>" + G("Standard Numbering System") + "</h3><ul>" + Array.prototype.map.call(kind.querySelectorAll("snsSystem"), function (s) { return "<li><code>" + esc(text($1(s, "snsCode"))) + "</code> " + esc(text($1(s, "snsTitle"))) + "</li>"; }).join("") + "</ul>";
     } else if (root.nodeName === "pm") {
       html = '<ol class="s1k-toc">' + Array.prototype.map.call(content.children, function e(pe) {
         if (pe.nodeName !== "pmEntry") return "";

@@ -14,7 +14,7 @@
 </dmIdent>
 <dmAddressItems>
 <issueDate year="2026" month="11" day="16"/>
-<dmTitle><techName>Fan assembly</techName><infoName>Remove procedure</infoName></dmTitle>
+<dmTitle><techName>Fan Assembly</techName><infoName>Remove Procedure</infoName></dmTitle>
 </dmAddressItems>
 </dmAddress>
 <dmStatus issueType="changed">
@@ -45,7 +45,7 @@
 <reqSafety><safetyRqmts><warning><warningAndCautionPara>Disconnect the bench power supply before you touch the fan assembly. The fan blades can turn and cause injury to your fingers.</warningAndCautionPara></warning></safetyRqmts></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-<figure id="fig-0001" applicRefId="app-pre-m01" changeType="modify" changeMark="1" reasonForUpdateRefIds="rfu-0001"><title>Fan assembly - removal and installation (before Modification M01)</title><graphic infoEntityIdent="ICN-0DEMO-ARF0002-001-01"></graphic></figure><figure id="fig-0002" applicRefId="app-post-m01" changeType="add" changeMark="1" reasonForUpdateRefIds="rfu-0001"><title>Fan assembly - removal and installation (after Modification M01)</title><graphic infoEntityIdent="ICN-0DEMO-ARF0005-001-01"></graphic></figure>
+<figure id="fig-0001" applicRefId="app-pre-m01" changeType="modify" changeMark="1" reasonForUpdateRefIds="rfu-0001"><title>Fan Assembly - Removal and Installation (Before Modification M01)</title><graphic infoEntityIdent="ICN-0DEMO-ARF0002-001-01"></graphic></figure><figure id="fig-0002" applicRefId="app-post-m01" changeType="add" changeMark="1" reasonForUpdateRefIds="rfu-0001"><title>Fan Assembly - Removal and Installation (After Modification M01)</title><graphic infoEntityIdent="ICN-0DEMO-ARF0005-001-01"></graphic></figure>
 <proceduralStep id="stp-0001"><para>Open the access panel.</para></proceduralStep>
 <proceduralStep id="stp-0002"><para>Disconnect the connector (11) from the fan assembly (1).</para></proceduralStep>
 <proceduralStep id="stp-0003"><para>Hold the fan assembly (1).</para></proceduralStep>

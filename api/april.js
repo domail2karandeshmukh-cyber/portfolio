@@ -356,6 +356,8 @@ module.exports = async (req, res) => {
       if (isBest(out.model)) said.set(key, out);
     }
     if (probe) return res.status(200).json({ voice: out.model, ms: out.ms, bytes: Buffer.from(out.audio, "base64").length, text: piece.text, tried });
+    // ?as=json: the recording in JSON, for a client that can carry text only (a fetch through a share link).
+    if ((req.query || {}).as === "json") return res.status(200).json({ file: Narration.file(narrate, piece), voice: out.model, best: isBest(out.model), audio: out.audio });
     res.setHeader("content-type", "audio/mpeg");
     res.setHeader("cache-control", isBest(out.model) ? "public, max-age=86400, s-maxage=2592000" : "public, max-age=300, s-maxage=600");
     res.setHeader("x-voice-model", out.model);

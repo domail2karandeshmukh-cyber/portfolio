@@ -15,7 +15,7 @@ TOUCH = False
 DEST = ("content/films", "for-swan")
 
 LAST_CARD = (
-    '<h2>Selected work for the Technical Writer role at Swan.</h2>'
+    '<h2>Selected Work for the Technical Writer Role at Swan</h2>'
     '<p class="url">karandeshmukh.dev/for/swan</p>'
     '<p class="who"><b>Karan Deshmukh</b>Technical writer, with more than five years of documentation work.</p>'
 )

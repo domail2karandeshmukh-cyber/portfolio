@@ -134,7 +134,6 @@ ACCEPT = [
     ("/docs/kc1/build-guide/", "", "", "published unchanged from the team's repository; house rules not applied to teammates' text"),
     ("/docs/novatech-sentinel/release-notes/", "terms", "", "published unchanged from the team's repository"),
     ("/docs/kc1/readme/", "heading-case", "", "published unchanged from the team's repository"),
-    ("/studio/aerospace/downloads/arf1-", "heading-case", "", "an S1000D publication: data module titles follow the project's business rules, not the house heading style"),
     ("/case-study/help-center-to-docs-as-code/site/", "heading-case", "", "the Docusaurus theme's own 404 page; the demo's headings are checked by its Vale rule"),
     ("", "heading-case", "Signed Is Not Safe", "the title of a paper: titles of works keep the capitalization their authors gave them"),
     ("", "heading-case", "How to reset 2FA", "the original help-center article, quoted as written and marked as a flaw"),
