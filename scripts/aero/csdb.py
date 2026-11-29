@@ -63,19 +63,19 @@ FAULT = code(sys_="20", ic="421", ilc="A")
 IPD = code(ic="941")
 
 TITLES = {
-    "022": ("ARF-1 training rig", "Business rules exchange"),
-    "00W": ("ARF-1 training rig", "Applicability cross-reference table"),
-    "00Q": ("ARF-1 training rig", "Conditions cross-reference table"),
-    "00P": ("ARF-1 training rig", "Product cross-reference table"),
-    "040": ("Training rig", "Description"),
-    "131": ("Training rig", "Normal operation procedure"),
-    "520": ("Fan assembly", "Remove procedure"),
-    "720": ("Fan assembly", "Install procedure"),
-    "310": ("Air filter", "Visual examination"),
-    "271": ("Fan speed", "Adjust"),
-    "340": ("Fan assembly", "Function test"),
-    "421": ("Fan does not run", "Fault isolation procedure"),
-    "941": ("Training rig", "Illustrated parts data"),
+    "022": ("ARF-1 Training Rig", "Business Rules Exchange"),
+    "00W": ("ARF-1 Training Rig", "Applicability Cross-Reference Table"),
+    "00Q": ("ARF-1 Training Rig", "Conditions Cross-Reference Table"),
+    "00P": ("ARF-1 Training Rig", "Product Cross-Reference Table"),
+    "040": ("Training Rig", "Description"),
+    "131": ("Training Rig", "Normal Operation Procedure"),
+    "520": ("Fan Assembly", "Remove Procedure"),
+    "720": ("Fan Assembly", "Install Procedure"),
+    "310": ("Air Filter", "Visual Examination"),
+    "271": ("Fan Speed", "Adjust"),
+    "340": ("Fan Assembly", "Function Test"),
+    "421": ("Fan Does Not Run", "Fault Isolation Procedure"),
+    "941": ("Training Rig", "Illustrated Parts Data"),
 }
 SCHEMAS = {"022": "brex", "00W": "appliccrossreftable", "00Q": "condcrossreftable", "00P": "prdcrossreftable", "040": "descript",
            "131": "proced", "520": "proced", "720": "proced", "310": "proced", "271": "proced", "340": "proced", "421": "fault", "941": "ipd"}
@@ -364,9 +364,9 @@ def description(issue):
 <para>Students use the rig to practice removal, installation, examination, adjustment and fault isolation tasks. The rig does not represent a specific aircraft.</para>
 </levelledPara>
 <levelledPara id="par-0002">
-<title>Main components</title>
+<title>Main Components</title>
 <para>Refer to {iref("fig-0001", "irtt01")} for the location of the components.</para>
-{figure("fig-0001", "Training rig - general view", ICN["general"])}
+{figure("fig-0001", "Training Rig - General View", ICN["general"])}
 <para>The rig has these main components:<randomList>
 <listItem><para>The frame and the access panel</para></listItem>
 <listItem><para>The fan assembly</para></listItem>
@@ -376,17 +376,17 @@ def description(issue):
 </randomList></para>
 </levelledPara>
 <levelledPara id="par-0003"{ch("modify") if two else ""}>
-<title>Fan assembly</title>
+<title>Fan Assembly</title>
 <para>The fan assembly pulls air through the air filter. Then it pushes the air through the outlet duct and the airflow indicator.</para>
 {fan}
 </levelledPara>
 <levelledPara id="par-0004">
-<title>Air filter</title>
+<title>Air Filter</title>
 <para>The filter element is in the filter housing. A clamp holds the cover of the filter housing.</para>
 <para>A differential pressure indicator is on the filter housing. When the filter element is blocked, the indicator shows a red band.</para>
 </levelledPara>
 <levelledPara id="par-0005">
-<title>Control box</title>
+<title>Control Box</title>
 <para>The control box supplies electrical power to the fan assembly. It has these controls and indicators:<randomList>
 <listItem><para>Power switch S1</para></listItem>
 <listItem><para>Circuit breaker CB1</para></listItem>
@@ -398,10 +398,10 @@ def description(issue):
 <para>An adjustment potentiometer R2 inside the control box sets the maximum fan speed.</para>
 </levelledPara>
 <levelledPara id="par-0006">
-<title>Technical data</title>
+<title>Technical Data</title>
 <para>The values in {iref("tab-0001", "irtt02")} are training values for this fictional rig. Do not use them for other equipment.</para>
 <table id="tab-0001">
-<title>Training rig - technical data</title>
+<title>Training Rig - Technical Data</title>
 <tgroup cols="2">
 <colspec colname="col1"/><colspec colname="col2"/>
 <thead><row><entry><para>Item</para></entry><entry><para>Value</para></entry></row></thead>
@@ -449,10 +449,10 @@ def operation():
 <reqSafety><safetyRqmts>{WARN_POWER.replace("Disconnect the bench power supply before you touch the fan assembly.", "Keep the access panel closed when the fan operates.")}</safetyRqmts></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-<proceduralStep id="stp-0100"><title>Start the rig</title><para>Do the steps that follow.</para>
+<proceduralStep id="stp-0100"><title>Start the Rig</title><para>Do the steps that follow.</para>
 {start}
 </proceduralStep>
-<proceduralStep id="stp-0200"><title>Stop the rig</title><para>Do the steps that follow.</para>
+<proceduralStep id="stp-0200"><title>Stop the Rig</title><para>Do the steps that follow.</para>
 {stop}
 </proceduralStep>
 </mainProcedure>
@@ -466,9 +466,9 @@ def operation():
 
 def remove(issue):
     two = issue == "002"
-    figs = (figure("fig-0001", "Fan assembly - removal and installation (before Modification M01)", ICN["fan-screws"], attrs=f' applicRefId="app-pre-m01"{ch("modify")}')
-            + figure("fig-0002", "Fan assembly - removal and installation (after Modification M01)", ICN["fan-latches"], attrs=f' applicRefId="app-post-m01"{ch("add")}')
-            if two else figure("fig-0001", "Fan assembly - removal and installation", ICN["fan-screws"]))
+    figs = (figure("fig-0001", "Fan Assembly - Removal and Installation (Before Modification M01)", ICN["fan-screws"], attrs=f' applicRefId="app-pre-m01"{ch("modify")}')
+            + figure("fig-0002", "Fan Assembly - Removal and Installation (After Modification M01)", ICN["fan-latches"], attrs=f' applicRefId="app-post-m01"{ch("add")}')
+            if two else figure("fig-0001", "Fan Assembly - Removal and Installation", ICN["fan-screws"]))
     fixing = ([{"t": f"Remove the four screws (2) and the four washers (3). Refer to {iref('fig-0001', 'irtt01')}.", "a": ' applicRefId="app-pre-m01"' + ch("modify")},
                {"t": f"Open the two latches (4). Refer to {iref('fig-0002', 'irtt01')}.", "a": ' applicRefId="app-post-m01"' + ch("add"), "id": "stp-0007"}]
               if two else [f"Remove the four screws (2) and the four washers (3). Refer to {iref('fig-0001', 'irtt01')}."])
@@ -507,9 +507,9 @@ def remove(issue):
 
 def install(issue):
     two = issue == "002"
-    figs = (figure("fig-0001", "Fan assembly - removal and installation (before Modification M01)", ICN["fan-screws"], attrs=f' applicRefId="app-pre-m01"{ch("modify")}')
-            + figure("fig-0002", "Fan assembly - removal and installation (after Modification M01)", ICN["fan-latches"], attrs=f' applicRefId="app-post-m01"{ch("add")}')
-            if two else figure("fig-0001", "Fan assembly - removal and installation", ICN["fan-screws"]))
+    figs = (figure("fig-0001", "Fan Assembly - Removal and Installation (Before Modification M01)", ICN["fan-screws"], attrs=f' applicRefId="app-pre-m01"{ch("modify")}')
+            + figure("fig-0002", "Fan Assembly - Removal and Installation (After Modification M01)", ICN["fan-latches"], attrs=f' applicRefId="app-post-m01"{ch("add")}')
+            if two else figure("fig-0001", "Fan Assembly - Removal and Installation", ICN["fan-screws"]))
     pre = ' applicRefId="app-pre-m01"' + ch("modify") if two else ""
     fixing = [
         {"t": f"Install the four washers (3) and the four screws (2). Refer to {iref('fig-0001', 'irtt01')}.", "a": pre},
@@ -558,7 +558,7 @@ def install(issue):
 
 
 def filter_exam():
-    table = """<table id="tab-0001"><title>Filter element - results of the examination</title>
+    table = """<table id="tab-0001"><title>Filter Element - Results of the Examination</title>
 <tgroup cols="2"><colspec colname="col1"/><colspec colname="col2"/>
 <thead><row><entry><para>Condition of the filter element</para></entry><entry><para>Action</para></entry></row></thead>
 <tbody>
@@ -589,7 +589,7 @@ def filter_exam():
 <reqSafety><noSafety/></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-{figure("fig-0001", "Air filter - examination", ICN["filter"])}
+{figure("fig-0001", "Air Filter - Examination", ICN["filter"])}
 {body}
 </mainProcedure>
 <closeRqmts><reqCondGroup><noConds/></reqCondGroup></closeRqmts>
@@ -628,7 +628,7 @@ def adjust():
 <reqSafety><safetyRqmts>{CAUTION_ESD}</safetyRqmts></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-{figure("fig-0001", "Control box - test points and adjustment potentiometer", ICN["control"])}
+{figure("fig-0001", "Control Box - Test Points and Adjustment Potentiometer", ICN["control"])}
 {body}
 </mainProcedure>
 <closeRqmts><reqCondGroup><noConds/></reqCondGroup></closeRqmts>
@@ -638,7 +638,7 @@ def adjust():
 
 
 def function_test():
-    table = """<table id="tab-0001"><title>Fan assembly - function test results</title>
+    table = """<table id="tab-0001"><title>Fan Assembly - Function Test Results</title>
 <tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/><colspec colname="col3"/>
 <thead><row><entry><para>Speed control R1</para></entry><entry><para>Airflow indicator</para></entry><entry><para>FAN FAULT lamp DS2</para></entry></row></thead>
 <tbody>
@@ -710,7 +710,7 @@ def fault():
 <reqSafety><safetyRqmts>{WARN_POWER}</safetyRqmts></reqSafety>
 </preliminaryRqmts>
 <isolationMainProcedure>
-{figure("fig-0001", "Control box - controls and indicators", ICN["control"])}
+{figure("fig-0001", "Control Box - Controls and Indicators", ICN["control"])}
 {body}
 </isolationMainProcedure>
 <closeRqmts><reqCondGroup><noConds/></reqCondGroup></closeRqmts>
@@ -771,7 +771,7 @@ def ipd(issue):
     content = f"""<content>
 {applic}
 <illustratedPartsCatalog>
-<figure id="fig-0001"><title>Training rig</title><graphic infoEntityIdent="{icn}">{hot}</graphic></figure>
+<figure id="fig-0001"><title>Training Rig</title><graphic infoEntityIdent="{icn}">{hot}</graphic></figure>
 {chr(10).join(csn)}
 </illustratedPartsCatalog>
 </content>"""
@@ -826,18 +826,18 @@ def pm(number, issue, title, entries, date):
 
 def maintenance_pm(issue):
     i = "002" if issue == "002" else "001"
-    return pm("00001", issue, "ARF-1 training rig - Maintenance publication", [
+    return pm("00001", issue, "ARF-1 Training Rig - Maintenance Publication", [
         ("Description", [(DESCR, i)]),
-        ("Fan assembly", [(REMOVE, i), (INSTALL, i), (ADJUST, "001"), (TEST, "001")]),
-        ("Air filter", [(FILTER, "001")]),
-        ("Fault isolation", [(FAULT, "001")]),
-        ("Illustrated parts data", [(IPD, i)]),
+        ("Fan Assembly", [(REMOVE, i), (INSTALL, i), (ADJUST, "001"), (TEST, "001")]),
+        ("Air Filter", [(FILTER, "001")]),
+        ("Fault Isolation", [(FAULT, "001")]),
+        ("Illustrated Parts Data", [(IPD, i)]),
     ], D2 if issue == "002" else D1)
 
 
 def operator_pm(issue):
     i = "002" if issue == "002" else "001"
-    return pm("00002", issue, "ARF-1 training rig - Operator publication", [
+    return pm("00002", issue, "ARF-1 Training Rig - Operator Publication", [
         ("Description", [(DESCR, i)]),
         ("Operation", [(OPER, "001")]),
     ], D2 if issue == "002" else D1)

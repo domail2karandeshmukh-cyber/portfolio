@@ -126,7 +126,7 @@
       pos[key] = { x: x, y: y, w: w };
       boxes += '<a href="' + esc(href) + '"' + (href.charAt(0) === "#" ? ' data-file="' + esc(href.slice(1)) + '"' : "") + '><g class="cg ' + cls + '"><rect x="' + x + '" y="' + (y - 16) + '" width="' + w + '" height="32" rx="5"/><text x="' + (x + 8) + '" y="' + (y - 2) + '"' + (id ? S1K.langAttr(id) : "") + ">" + esc(label) + '</text><text class="cg-sub" x="' + (x + 8) + '" y="' + (y + 11) + '">' + esc(sub) + "</text></g></a>";
     }
-    pms.forEach(function (x, i) { box(x.id.code, 10, top + 20 + i * 70, 210, x.id.pmTitle.replace("ARF-1 training rig - ", ""), x.id.code.replace("PMC-", ""), "cg-pm", "#" + x.file, x.id); });
+    pms.forEach(function (x, i) { box(x.id.code, 10, top + 20 + i * 70, 210, x.id.pmTitle.replace(/^ARF-1 training rig - /i, ""), x.id.code.replace("PMC-", ""), "cg-pm", "#" + x.file, x.id); });
     rules.forEach(function (x, i) { box(x.id.code, 10, top + 220 + i * rowH, 210, x.id.infoName, x.id.code.replace(/^DMC-ARFRIG-A-/, ""), "cg-rule", "#" + x.file, x.id); });
     dms.forEach(function (x, i) { box(x.id.code, 330, top + i * rowH, 300, x.id.title, x.id.code.replace(/^DMC-ARFRIG-A-/, "") + " · " + T("issue {n}", { n: x.id.issue }), "cg-dm", "#" + x.file, x.id); });
     icns.forEach(function (n, i) { box(n, 740, top + i * rowH, 250, n.replace("ICN-0DEMO-", ""), T("illustration"), "cg-icn", S1K.icnUrl(n)); });

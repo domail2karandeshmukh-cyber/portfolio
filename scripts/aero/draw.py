@@ -273,7 +273,7 @@ def general():
         callout(v, (600, 7, 212), (740, 190), "Frame"),
     ]
     body += "".join(calls)
-    return svg("ICN-0DEMO-ARF0001-001-01", "ARF-1 training rig - general view",
+    return svg("ICN-0DEMO-ARF0001-001-01", "ARF-1 Training Rig - General View",
                "Isometric view of the fictional training rig: the air filter on the left, the fan assembly in the middle, the outlet duct with the airflow indicator, and the control box at the front right, on a base plate with a rear frame.", body, "Access panel not shown. Fictional training rig.")
 
 
@@ -373,7 +373,7 @@ def parts(issue):
             else "Item 12: transparent panel (classroom variant) or metal panel (workshop variant).")
     desc = ("Exploded view of the fictional training rig for the parts list. Item numbers: 1 fan assembly, 2 screws, 3 washers, "
             + ("4 latches, 5 latch brackets, " if post else "") + "6 filter housing, 7 filter element, 8 clamp, 9 differential pressure indicator, 10 control box, 11 connector, 12 access panel.")
-    return svg(ICN["ipd-2" if post else "ipd-1"], "Training rig - parts catalogue view" + (" (issue 2, with Modification M01 parts)" if post else ""), desc, body, note)
+    return svg(ICN["ipd-2" if post else "ipd-1"], "Training Rig - Parts Catalogue View" + (" (Issue 2, with Modification M01 Parts)" if post else ""), desc, body, note)
 
 
 def control_front():

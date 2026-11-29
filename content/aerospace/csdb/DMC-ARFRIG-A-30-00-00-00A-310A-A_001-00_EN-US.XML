@@ -13,7 +13,7 @@
 </dmIdent>
 <dmAddressItems>
 <issueDate year="2026" month="11" day="02"/>
-<dmTitle><techName>Air filter</techName><infoName>Visual examination</infoName></dmTitle>
+<dmTitle><techName>Air Filter</techName><infoName>Visual Examination</infoName></dmTitle>
 </dmAddressItems>
 </dmAddress>
 <dmStatus issueType="new">
@@ -37,13 +37,13 @@
 <reqSafety><noSafety/></reqSafety>
 </preliminaryRqmts>
 <mainProcedure>
-<figure id="fig-0001"><title>Air filter - examination</title><graphic infoEntityIdent="ICN-0DEMO-ARF0003-001-01"></graphic></figure>
+<figure id="fig-0001"><title>Air Filter - Examination</title><graphic infoEntityIdent="ICN-0DEMO-ARF0003-001-01"></graphic></figure>
 <proceduralStep id="stp-0001"><para>Look at the differential pressure indicator (9). Refer to <internalRef internalRefId="fig-0001" internalRefTargetType="irtt01"/>.</para></proceduralStep>
 <proceduralStep id="stp-0002"><note><notePara>The red band shows that the filter element is blocked.</notePara></note><para>If the indicator shows a red band, record the result.</para></proceduralStep>
 <proceduralStep id="stp-0003"><para>Release the clamp (8).</para></proceduralStep>
 <proceduralStep id="stp-0004"><para>Remove the cover of the filter housing (6).</para></proceduralStep>
 <proceduralStep id="stp-0005"><para>Remove the filter element (7).</para></proceduralStep>
-<proceduralStep id="stp-0006"><para>Examine the filter element (7) for damage and contamination. Refer to <internalRef internalRefId="tab-0001" internalRefTargetType="irtt02"/>.</para><table id="tab-0001"><title>Filter element - results of the examination</title>
+<proceduralStep id="stp-0006"><para>Examine the filter element (7) for damage and contamination. Refer to <internalRef internalRefId="tab-0001" internalRefTargetType="irtt02"/>.</para><table id="tab-0001"><title>Filter Element - Results of the Examination</title>
 <tgroup cols="2"><colspec colname="col1"/><colspec colname="col2"/>
 <thead><row><entry><para>Condition of the filter element</para></entry><entry><para>Action</para></entry></row></thead>
 <tbody>
