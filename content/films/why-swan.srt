@@ -1,117 +1,143 @@
 1
-00:00:00,400 --> 00:00:03,790
-Swan's posting asks a lot of its technical
-writer.
+00:00:00,400 --> 00:00:01,411
+Hello, Swan team!
 
 2
-00:00:03,840 --> 00:00:09,138
-Here is Karan Deshmukh's answer to each
-requirement, with proof you can open.
+00:00:01,461 --> 00:00:03,782
+You're looking for a technical writer.
 
 3
-00:00:10,033 --> 00:00:14,941
-Karan has more than five years of
-documentation work and more than a
+00:00:03,832 --> 00:00:08,212
+In the next two minutes, let me show you
+why Karan Deshmukh is the one,
 
 4
-00:00:14,991 --> 00:00:17,274
-thousand documents and articles.
+00:00:08,262 --> 00:00:09,947
+requirement by requirement.
 
 5
-00:00:17,324 --> 00:00:21,867
-At MongoDB alone, more than five hundred,
-for IT, Security, HR,
+00:00:10,633 --> 00:00:11,633
+Experience?
 
 6
-00:00:21,917 --> 00:00:23,812
-Marketing and Procurement.
+00:00:11,406 --> 00:00:15,920
+More than five years, and over a thousand
+documents and articles.
 
 7
-00:00:24,700 --> 00:00:30,192
-Zendesk is home ground: help center,
-knowledge base and ticketing,
+00:00:15,970 --> 00:00:20,134
+Five hundred of them at MongoDB alone, for
+IT, Security, HR,
 
 8
-00:00:30,242 --> 00:00:33,718
-and a knowledge-base migration at MongoDB.
+00:00:20,184 --> 00:00:22,009
+Marketing and Procurement.
 
 9
-00:00:33,768 --> 00:00:40,569
-Confluence, Document360, MadCap Flare, Git
-and Markdown: he works in all of them.
+00:00:22,800 --> 00:00:23,800
+Zendesk?
 
 10
-00:00:41,467 --> 00:00:45,988
-Docs-as-code: he took a help-center
-article into MDX in Git,
+00:00:23,392 --> 00:00:27,709
+That's home ground: help center, knowledge
+base, ticketing,
 
 11
-00:00:46,038 --> 00:00:51,245
-one commit per stage, checked it with Vale
-from seven errors to zero,
+00:00:27,759 --> 00:00:30,003
+and a knowledge-base migration.
 
 12
-00:00:51,295 --> 00:00:53,809
-and published it with Docusaurus.
+00:00:30,053 --> 00:00:34,568
+Plus Confluence, Document360, MadCap
+Flare, Git and Markdown.
 
 13
-00:00:54,700 --> 00:00:56,711
-And he tests what he writes.
+00:00:35,367 --> 00:00:36,367
+Docs-as-code?
 
 14
-00:00:56,761 --> 00:01:01,275
+00:00:36,278 --> 00:00:40,992
+He took a help-center article into MDX in
+Git, one commit per stage,
+
+15
+00:00:41,042 --> 00:00:46,508
+brought Vale errors from seven down to
+zero, and published it with Docusaurus.
+
+16
+00:00:47,300 --> 00:00:48,300
+Accuracy?
+
+17
+00:00:47,893 --> 00:00:49,423
+He tests what he writes.
+
+18
+00:00:49,473 --> 00:00:53,505
 The old article left an account protected
 by a password alone.
 
-15
-00:01:01,325 --> 00:01:04,661
+19
+00:00:53,555 --> 00:00:56,534
 He proved it on Keycloak, and fixed the
 steps.
 
-16
-00:01:04,711 --> 00:01:07,434
-In banking, that accuracy is the job.
-
-17
-00:01:08,333 --> 00:01:11,809
-He uses AI tools and keeps the content
-true.
-
-18
-00:01:11,859 --> 00:01:16,216
-At MongoDB, a GPT knowledge pack with
-human validation.
-
-19
-00:01:16,266 --> 00:01:21,955
-In his case study, his review caught a
-false step an AI draft had kept.
-
 20
-00:01:22,867 --> 00:01:28,542
-He makes the visuals too: product videos,
-narrated walkthroughs, voiceovers,
+00:00:56,584 --> 00:00:58,362
+In banking, that's the job.
 
 21
-00:01:28,592 --> 00:01:34,243
+00:00:59,167 --> 00:01:00,167
+AI tools?
+
+22
+00:00:59,840 --> 00:01:01,585
+Yes, with a human check.
+
+23
+00:01:01,635 --> 00:01:06,223
+A GPT knowledge pack at MongoDB, validated
+before publication.
+
+24
+00:01:06,273 --> 00:01:11,509
+And in his case study, his review caught a
+false step the AI had kept.
+
+25
+00:01:12,300 --> 00:01:13,300
+Visuals?
+
+26
+00:01:12,874 --> 00:01:17,850
+He makes those too: product videos,
+narrated walkthroughs, voiceovers,
+
+27
+00:01:17,900 --> 00:01:23,284
 GIFs and annotated screenshots, with
 Snagit, Final Cut Pro and Google Vids.
 
-22
-00:01:35,133 --> 00:01:39,265
-He runs content from intake to archive,
-works with engineering,
+28
+00:01:24,100 --> 00:01:28,111
+And the whole process: from intake to
+archive, with engineering,
 
-23
-00:01:39,315 --> 00:01:44,027
-product and support, and writes source
+29
+00:01:28,161 --> 00:01:32,602
+product and support, in source that's
 ready for twenty-nine languages.
 
-24
-00:01:45,033 --> 00:01:47,826
+30
+00:01:33,500 --> 00:01:35,976
 Every requirement, answered.
 
-25
-00:01:47,876 --> 00:01:52,647
-See the evidence at
+31
+00:01:36,026 --> 00:01:38,140
+Karan is ready to start.
+
+32
+00:01:38,190 --> 00:01:42,159
+See the proof at
 karandeshmukh.dev/for/swan.
