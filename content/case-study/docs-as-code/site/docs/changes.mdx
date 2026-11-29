@@ -10,12 +10,16 @@ last_review: 2026-11-28
 
 # Changes
 
+## 1.4 (2026-11-29) {#1-4}
+
+- **Changed:** every title and heading, and every link that names a page by its title, to Title Case, the house style.
+
 ## 1.3 (2026-11-28) {#1-3}
 
 - **Added:** sign the user out before anything else, in the console (**Sessions** > **Logout all sessions**) and in the REST commands.
   A test showed why: an open session went straight to **Mobile Authenticator Setup**, without the password.
 - **Added:** what to do when the user has more than one **Otp** row, what the procedure doesn't reset, and the realm setup it assumes.
-- **Changed:** the title, to *Reset a user's OTP credential*, which says exactly what the page resets.
+- **Changed:** the title, to *Reset a User's OTP Credential*, which says exactly what the page resets.
 
 ## 1.2 (2026-11-28) {#1-2}
 
@@ -27,7 +31,7 @@ last_review: 2026-11-28
 
 ## 1.1 (2026-11-27) {#1-1}
 
-- **Added:** [Reset many users with the admin REST API](./how-to/reset-otp.mdx#rest-api).
+- **Added:** [Reset Many Users with the Admin REST API](./how-to/reset-otp.mdx#rest-api).
   After a change to the OTP policy, every user needs a reset, and the console does one at a time.
   Every command ran as written against Keycloak 26.8.2.
 - **Added:** a warning that a `PUT` of a user's required actions replaces the whole list.
