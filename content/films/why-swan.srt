@@ -136,74 +136,74 @@ false step the AI had kept.
 Visuals?
 
 32
-00:01:30,926 --> 00:01:35,629
+00:01:30,924 --> 00:01:34,773
 I make those too: product videos, narrated
-walkthroughs, voiceovers,
+walkthroughs,
 
 33
-00:01:35,679 --> 00:01:39,753
-GIFs like this one, and annotated
-screenshots, with Snagit,
+00:01:34,823 --> 00:01:40,413
+voiceovers and annotated screenshots, with
+Snagit, Final Cut Pro and Google Vids.
 
 34
-00:01:39,803 --> 00:01:41,900
-Final Cut Pro and Google Vids.
+00:01:40,463 --> 00:01:42,135
+And GIFs, like this one.
 
 35
-00:01:44,600 --> 00:01:50,391
-And the whole lifecycle: intake, draft,
-review, approval, publish and archive,
+00:01:48,433 --> 00:01:54,072
+And the whole lifecycle: request, plan,
+draft, review, approve, publish,
 
 36
-00:01:50,441 --> 00:01:53,886
-working with engineering, product and
-support.
+00:01:54,122 --> 00:01:59,495
+maintain and archive, working with
+engineering, product and support.
 
 37
-00:01:54,900 --> 00:01:55,900
+00:02:00,600 --> 00:02:01,600
 Performance?
 
 38
-00:01:55,738 --> 00:02:00,016
+00:02:01,438 --> 00:02:05,716
 For every page, I plan what to track:
 searches with no result,
 
 39
-00:02:00,066 --> 00:02:04,604
+00:02:05,766 --> 00:02:10,304
 “was this helpful?” answers and support
 tickets, each with a fix.
 
 40
-00:02:05,600 --> 00:02:07,817
+00:02:11,300 --> 00:02:13,517
 Accessibility and localization?
 
 41
-00:02:07,867 --> 00:02:10,523
+00:02:13,567 --> 00:02:16,223
 Alternative text on every screenshot.
 
 42
-00:02:10,573 --> 00:02:16,373
+00:02:16,273 --> 00:02:22,073
 Axe-core on every page of my site, on a
 desktop and a phone: zero WCAG problems.
 
 43
-00:02:16,423 --> 00:02:21,469
+00:02:22,123 --> 00:02:27,169
 And a pseudo-locale test catches any
 string a translator can't reach.
 
 44
-00:02:22,467 --> 00:02:24,526
+00:02:28,167 --> 00:02:30,226
 Every requirement, answered.
 
 45
-00:02:24,576 --> 00:02:25,958
+00:02:30,276 --> 00:02:31,658
 I'm ready to start.
 
 46
-00:02:26,008 --> 00:02:30,404
+00:02:31,708 --> 00:02:36,104
 Scan a code for my portfolio, my videos,
 my GIFs and my CV.
 
 47
-00:02:30,454 --> 00:02:31,454
+00:02:36,154 --> 00:02:37,154
 Let's talk!
