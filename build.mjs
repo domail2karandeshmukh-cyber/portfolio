@@ -451,7 +451,7 @@ await fs.writeFile(`${OUT}/case-study/reset-mfa.md`, cs.source);
     text: [{ id: "dac", title: "From a help-center article to docs-as-code", text: "Case study: a Zendesk-style help-center article about resetting a Keycloak user's one-time password, audited, migrated to MDX and Docusaurus, linted with Vale, pseudo-localized and revised with a tested REST API method." }] });
   await library.extra({ path: "/for/swan", title: "Technical documentation for the Technical Writer role at Swan",
     description: `${S.name}, technical writer: help-center migration, docs-as-code, editorial review, localization. Selected work for the Technical Writer opportunity at Swan.`,
-    trail: [["Portfolio", "/"], ["Technical Writer application"]], body: swanBody(W, E, S), robots: noindex });
+    trail: [["Portfolio", "/"], ["Technical Writer application"]], body: swanBody(W, E, S), robots: noindex, ogimage: "/og-swan.png" });
   await library.extra({ path: "/work/software-saas-fintech", title: "Software, SaaS and fintech documentation",
     description: "Help centers, docs-as-code, API references, release communication and translation-ready source: technical documentation for software product teams.",
     trail: [["Portfolio", "/"], ["Software and SaaS documentation"]], body: evergreenBody(W, E, S), kind: "Overview", shelf: "Case studies",
@@ -575,6 +575,8 @@ await fs.writeFile(
 );
 
 await socialCard({ S, OUT });
+// The Swan page's own link preview: the film's promise, with no company logo.
+await socialCard({ S, OUT, file: "og-swan.png", label: "For the Technical Writer role at Swan", lines: ["Every Requirement,", "with Proof"], sub: `${S.role}  |  ${host(S.url)}/for/swan` });
 await cv({ C, OUT });
 
 // The industry pages, the downloads center and the videos page: written last, when every file they list exists.
