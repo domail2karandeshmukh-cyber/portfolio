@@ -37,7 +37,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style", "code", "pre", "kbd", "samp", "svg"): self._skip += 1
-        if tag == "title": self._in, self._buf = "title", []
+        if tag == "title" and not self._skip: self._in, self._buf = "title", []  # an SVG's <title> names the drawing, not the page
         elif re.fullmatch(r"h[1-6]", tag): self._in, self._buf, self._show = tag, [], []
         elif tag == "img": self.imgs.append(a)
     def handle_endtag(self, tag):
