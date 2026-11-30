@@ -477,6 +477,20 @@ await fs.writeFile(`${OUT}/case-study/reset-mfa.md`, cs.source);
   }
 }
 
+// The Brindlemark sandbox documentation (lib/banking.mjs): eight pages about a fictional embedded-banking API. Its
+// examples are sent to a fresh sandbox first, and the build stops if one answer differs from the one the pages show, or
+// if the webhook code they show stops working (scripts/banking-examples.mjs).
+const banking = await (async () => {
+  const { runExamples } = await import("./scripts/banking-examples.mjs");
+  const run = await runExamples();
+  const bad = run.checks.filter((c) => !c.ok);
+  if (run.failed.length || bad.length) throw new Error(`The Brindlemark sandbox pages no longer match the sandbox: ${[...run.failed, ...bad.map((c) => c.name)].join("; ")}. Run node scripts/banking-examples.mjs --record after checking the change.`);
+  const { bankingPages, URLS } = await import("./lib/banking.mjs");
+  for (const page of bankingPages({ book: run.book, checks: run.checks })) await library.extra(page);
+  console.log(`banking: ${run.count} examples match the sandbox, ${run.checks.length} checks of the webhook code pass, ${URLS.length} pages`);
+  return { urls: URLS };
+})();
+
 // A page for choosing April's voice by ear. It is not linked from the site and asks not to be indexed.
 await fs.mkdir(`${OUT}/voices`, { recursive: true });
 await fs.copyFile("src/voices.html", `${OUT}/voices/index.html`);
@@ -561,14 +575,14 @@ for (const loc of locales) {
 }
 
 // doc.js and style.js are the document model and the style checker. The build uses them, and so does the workbench in a browser.
-for (const f of ["site.css", "app.js", "nav.js", "hubs.js", "fields.js", "favicon.svg", "doc.js", "style.js", "workbench.css", "workbench.js", "work.css", "work.js"]) await fs.copyFile(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["site.css", "app.js", "nav.js", "hubs.js", "fields.js", "favicon.svg", "doc.js", "style.js", "workbench.css", "workbench.js", "work.css", "work.js", "banking.css"]) await fs.copyFile(`src/${f}`, `${OUT}/${f}`);
 // The rewrite desk's sample messages, each with the draft recorded for it, so a sample needs no model.
 const Desk = createRequire(import.meta.url)("./api/_desk.js");
 await fs.writeFile(`${OUT}/desk.json`, JSON.stringify({ messages: Desk.MESSAGES.map((m) => ({ id: m.id, text: m.text, draft: Desk.recorded(m) || undefined })) }));
 for (const m of Desk.MESSAGES) console.log(`desk: sample "${m.id}" ${m.record ? (Desk.recorded(m) ? `has a draft on file (grade ${Desk.grade(Desk.recorded(m))})` : "HAS A RECORD THAT NO LONGER MAKES A DRAFT") : "has no draft on file, so it goes to the model"}`);
 await fs.writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${S.url}/sitemap.xml\n`);
 const studio = await buildStudio({ S, C, OUT, pmenu: common.pmenu, nav: navEn, templates: starts });
-const urls = [...locales.map((l) => l.path), "/recruiters", "/contact", "/message-to-document", "/documentation-lifecycle", "/case-study/help-center-to-docs-as-code", "/work/software-saas-fintech", "/work/graphql-api", "/work/ux-writing", "/work/partner-notice", ...library.urls, "/style", "/workbench", ...studio.urls, "/industries", "/downloads", "/videos", ...["software", "api-documentation", "enterprise-it", "cybersecurity", "ai-data-science", "aerospace", "industrial-engineering"].map((i) => `/industries/${i}`), "/standards", ...["editorial", "screenshots", "illustration", "publishing", "video", "design", "benchmark"].map((s) => `/standards/${s}`)];
+const urls = [...locales.map((l) => l.path), "/recruiters", "/contact", "/message-to-document", "/documentation-lifecycle", "/case-study/help-center-to-docs-as-code", "/work/software-saas-fintech", "/work/graphql-api", "/work/ux-writing", "/work/partner-notice", ...banking.urls, ...library.urls, "/style", "/workbench", ...studio.urls, "/industries", "/downloads", "/videos", ...["software", "api-documentation", "enterprise-it", "cybersecurity", "ai-data-science", "banking-fintech", "aerospace", "industrial-engineering"].map((i) => `/industries/${i}`), "/standards", ...["editorial", "screenshots", "illustration", "publishing", "video", "design", "benchmark"].map((s) => `/standards/${s}`)];
 await fs.writeFile(
   `${OUT}/sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${S.url}${u}</loc></url>`).join("")}</urlset>\n`

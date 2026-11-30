@@ -64,7 +64,7 @@ export async function runExamples({ record = false } = {}) {
   const api = createApi({ clientId: book.client.id, clientSecret: book.client.secret, webhookSecret: book.webhookSecret, webhookUrl: `http://127.0.0.1:${endpointPort}/webhooks`, clock, random: repeatable("brindlemark-examples") });
   const server = http.createServer(api.handle);
   const base = `http://127.0.0.1:${await listen(server)}`;
-  const differ = [];
+  const differ = [], posted = {};
   let token = "";
   try {
     for (const ex of book.examples) {
@@ -93,6 +93,13 @@ export async function runExamples({ record = false } = {}) {
       else if (JSON.stringify(got) !== JSON.stringify(ex.response)) differ.push(ex.id);
     }
     await new Promise((r) => setImmediate(r)); // the receiver handles an event just after it answers
+    const ev = book.examples.find((e) => e.id === "event-delivery")?.response?.body?.data?.webhookEvent;
+    if (ev) {
+      const headers = Object.fromEntries(ev.deliveries[0].headers.map((h) => [h.name, h.value]));
+      const post = (body) => fetch(`http://127.0.0.1:${endpointPort}/webhooks`, { method: "POST", headers, body }).then((r) => r.status);
+      posted.changed = await post(ev.payload.replace("BOOKED", "BOOKEE"));
+      posted.replayed = await post(ev.payload);
+    }
   } finally { server.close(); endpoint.close(); }
   if (record) await fs.writeFile(FILE, JSON.stringify(book, null, 1) + "\n");
 
@@ -109,18 +116,20 @@ export async function runExamples({ record = false } = {}) {
     check("The recorded delivery passes verifyWebhook 30 seconds after it was sent.", verify({}).ok);
     check("The same delivery with one character of the body changed fails: the signature doesn't match.", verify({ rawBody: ev.payload.replace("BOOKED", "BOOKEE") }).reason === "The signature doesn't match.");
     check("The same delivery checked with another secret fails.", verify({ secret: "another-secret" }).reason === "The signature doesn't match.");
-    check(`The same delivery received ${TOLERANCE_SECONDS + 1} seconds after it was sent fails: it is outside the tolerance window.`, verify({ now: at + (TOLERANCE_SECONDS + 1) * 1000 }).reason === "The timestamp is outside the tolerance window.");
-    check("A signature with a hexadecimal digit missing fails before any comparison.", verify({ signature: h["Brindlemark-Signature"].slice(0, -1) }).reason === "The signature header is missing or malformed.");
+    check(`The same delivery received ${TOLERANCE_SECONDS + 1} seconds after it was sent fails: it is outside the tolerance window.`, verify({ now: at + (TOLERANCE_SECONDS + 1) * 1000 }).reason === "The timestamp is outside the window.");
+    check("A signature with a hexadecimal digit missing fails before any comparison.", verify({ signature: h["Brindlemark-Signature"].slice(0, -1) }).reason === "The signature is missing or malformed.");
   } else check("The examples include the recorded delivery of event-delivery.", false);
   const ids = handled.map((e) => e.id);
   const events = Math.max(0, ...book.examples.flatMap((e) => JSON.stringify(e.response?.body ?? "").match(/evt_\d{4}/g) || []).map((x) => Number(x.slice(4))));
-  check("The receiver handled every event once, though one was sent twice after a failure and one was sent again on request.", ids.length === new Set(ids).size && ids.length === events);
-  check("The receiver's endpoint failed once, as the retry example asks, and the sandbox tried again.", failed === 1 && JSON.stringify(byId["retry-events"]?.response?.body ?? "").includes('"RETRY"'));
+  check(`The example endpoint handled each of the ${events} events once: one reached it only on its retry, and one reached it again on request and wasn't handled twice.`, ids.length === new Set(ids).size && ids.length === events);
+  check("The endpoint failed once, as the retry example asks, and the sandbox tried again.", failed === 1 && JSON.stringify(byId["retry-events"]?.response?.body ?? "").includes('"RETRY"'));
+  check("The recorded delivery with one character of its body changed, posted to the example endpoint, is refused with HTTP 400.", posted.changed === 400);
+  check("The same delivery posted again, unchanged, over an hour after it was sent is refused with HTTP 400: a replay outside the window.", posted.replayed === 400);
   check(`The retry came ${RETRY_DELAYS[0]} seconds after the failed delivery.`, (() => {
     const d = byId["retry-events"]?.response?.body?.data?.webhookEvents?.[0]?.deliveries || [];
     return d.length === 2 && Date.parse(d[1].sentAt) - Date.parse(d[0].sentAt) === RETRY_DELAYS[0] * 1000;
   })());
-  check(`An access token stops working ${TOKEN_SECONDS} seconds after it is issued.`, byId["expired-token"]?.response?.status === 401);
+  check(`An access token stops working ${TOKEN_SECONDS.toLocaleString("en-US")} seconds after it is issued.`, byId["expired-token"]?.response?.status === 401);
   return { count: book.examples.length, failed: differ, checks, book };
 }
 
