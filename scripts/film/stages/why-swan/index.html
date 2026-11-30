@@ -150,15 +150,12 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .mdb{position:absolute;left:0;top:388px;display:flex;gap:9px}
 
 /* 7. visuals: a player with the real Keycloak tutorial, its tracks and a GIF strip */
-.player{position:absolute;left:0;top:0;width:500px;border-radius:12px;overflow:hidden;background:var(--night);box-shadow:0 26px 50px -22px rgba(17,17,17,.5)}
-.player .scr{position:relative;width:500px;height:281px}
+.player{position:absolute;left:20px;top:0;width:460px;border-radius:16px 16px 3px 3px;overflow:hidden;background:var(--night);border:9px solid #1E1F23;border-bottom-width:11px}
+.lapbase{position:absolute;left:-12px;top:333px;width:524px;height:13px;border-radius:2px 2px 12px 12px;background:linear-gradient(#D9DADE,#A9ACB3);box-shadow:0 22px 36px -16px rgba(17,17,17,.45)}
+.lapbase::before{content:"";position:absolute;left:50%;top:0;width:80px;height:5px;margin-left:-40px;border-radius:0 0 6px 6px;background:#9497A0}
+.player .scr{position:relative;width:460px;height:259px}
 .player .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .player .scr img.on{opacity:1}
-.player .gif{position:absolute;inset:0;z-index:1;background:#FDF9F2;opacity:0;transition:opacity .3s}
-.player .gif.on{opacity:1}
-.player .gif img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-.player .gif img.on{visibility:visible}
-.player .rec.g{background:var(--blue)}
 .player .rec{position:absolute;right:12px;top:30px;z-index:2;font:600 12px/1 var(--sans);color:#fff;background:var(--red);padding:6px 9px;border-radius:4px}
 .player .ctl{display:flex;align-items:center;gap:10px;padding:9px 12px}
 .player .ctl i{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -166,7 +163,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .player .ctl .pb span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--annot);transition:width 9s linear}
 .player .ctl .pb.go span{width:100%}
 .player .ctl small{font:500 11px/1 var(--mono);color:#8E9097}
-.tracks{position:absolute;left:0;top:338px;width:500px;display:grid;gap:5px;background:#1A1B1E;border-radius:10px;padding:10px 12px}
+.tracks{position:absolute;left:0;top:366px;width:500px;display:grid;gap:5px;background:#1A1B1E;border-radius:10px;padding:10px 12px}
 .tracks div{position:relative;height:16px;border-radius:3px;background:#26272B;overflow:hidden}
 .tracks div span{position:absolute;top:0;bottom:0;border-radius:3px}
 .tracks .v span{background:#4C7DF0}
@@ -222,6 +219,8 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #process .page dt{color:var(--mute)}#process .page dd{margin:0;color:var(--ink)}
 #process .st{display:inline-block;font:650 14px/1 var(--sans);padding:6px 10px;border-radius:99px;background:#ECECE8;color:var(--ink2);transition:background .3s,color .3s,transform .35s cubic-bezier(.2,1.8,.4,1)}
 #process .st.bump{transform:scale(1.12)}
+#process .ver{font-weight:650;display:inline-block;transition:transform .35s cubic-bezier(.2,1.8,.4,1)}
+#process .ver.bump{transform:scale(1.25);color:var(--green)}
 #process .st.live{background:var(--green);color:#fff}
 #process .st.old{background:var(--ink);color:#fff}
 #process .teams{position:absolute;left:478px;top:78px;width:278px}
@@ -294,7 +293,12 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #card .who .tel{display:block;color:#fff;font-weight:600;font-size:19px}
 #card .who .tel:empty{display:none}
 #card .who .mail{display:block}
-#media .yt{position:absolute;left:524px;top:352px;width:232px;box-sizing:border-box;display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:6px}
+.gbig{position:absolute;left:0;top:0;width:756px;height:378px;z-index:3;border-radius:14px;overflow:hidden;background:#FDF9F2;box-shadow:0 0 0 1px rgba(17,17,17,.08),0 30px 60px -24px rgba(17,17,17,.5);opacity:0;transform:scale(.6);transform-origin:20% 30%;transition:opacity .35s,transform .6s var(--ease)}
+.gbig.on{opacity:1;transform:none}
+.gbig img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.gbig img.on{visibility:visible}
+.gbig .gl{position:absolute;left:14px;top:14px;z-index:2;font:650 13px/1 var(--sans);color:#fff;background:var(--blue);padding:7px 10px;border-radius:5px}
+#media .yt{z-index:4;position:absolute;left:524px;top:352px;width:232px;box-sizing:border-box;display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:6px}
 #media .yt img{width:88px;height:88px;image-rendering:pixelated}
 #media .yt b{display:block;font:650 15px/1.2 var(--sans);color:var(--ink)}
 #media .yt small{display:block;margin-top:4px;font:400 12px/1.3 var(--sans);color:var(--mute)}
@@ -391,13 +395,15 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <section class="slide" id="media"><div class="cam">
   <h2 class="q" id="q-media">Visuals?</h2>
   <div class="body" id="b-media">
-    <div class="player"><div class="scr"><span class="rec">REC</span><img id="f1" class="on" src="kc-50.jpg" alt=""><img id="f2" src="kc-75.jpg" alt=""><img id="f3" src="kc-100.jpg" alt=""><img id="f4" src="kc-125.jpg" alt=""><div class="gif" id="gif"><img id="gf0" src="gif-00.jpg" alt=""><img id="gf1" src="gif-01.jpg" alt=""><img id="gf2" src="gif-02.jpg" alt=""><img id="gf3" src="gif-03.jpg" alt=""><img id="gf4" src="gif-04.jpg" alt=""><img id="gf5" src="gif-05.jpg" alt=""><img id="gf6" src="gif-06.jpg" alt=""><img id="gf7" src="gif-07.jpg" alt=""><img id="gf8" src="gif-08.jpg" alt=""><img id="gf9" src="gif-09.jpg" alt=""><img id="gf10" src="gif-10.jpg" alt=""><img id="gf11" src="gif-11.jpg" alt=""><img id="gf12" src="gif-12.jpg" alt=""><img id="gf13" src="gif-13.jpg" alt=""><img id="gf14" src="gif-14.jpg" alt=""><img id="gf15" src="gif-15.jpg" alt=""><img id="gf16" src="gif-16.jpg" alt=""><img id="gf17" src="gif-17.jpg" alt=""><img id="gf18" src="gif-18.jpg" alt=""><img id="gf19" src="gif-19.jpg" alt=""><img id="gf20" src="gif-20.jpg" alt=""><img id="gf21" src="gif-21.jpg" alt=""><img id="gf22" src="gif-22.jpg" alt=""><img id="gf23" src="gif-23.jpg" alt=""><img id="gf24" src="gif-24.jpg" alt=""><img id="gf25" src="gif-25.jpg" alt=""><img id="gf26" src="gif-26.jpg" alt=""><img id="gf27" src="gif-27.jpg" alt=""><img id="gf28" src="gif-28.jpg" alt=""><img id="gf29" src="gif-29.jpg" alt=""><img id="gf30" src="gif-30.jpg" alt=""><img id="gf31" src="gif-31.jpg" alt=""><img id="gf32" src="gif-32.jpg" alt=""><img id="gf33" src="gif-33.jpg" alt=""><img id="gf34" src="gif-34.jpg" alt=""><img id="gf35" src="gif-35.jpg" alt=""></div></div>
+    <div class="player"><div class="scr"><span class="rec">REC</span><img id="f1" class="on" src="kc-50.jpg" alt=""><img id="f2" src="kc-75.jpg" alt=""><img id="f3" src="kc-100.jpg" alt=""><img id="f4" src="kc-125.jpg" alt=""></div>
       <div class="ctl"><i></i><div class="pb" id="pb"><span></span></div><small id="ptitle">Reset a User's OTP Credential</small></div></div>
+    <div class="lapbase"></div>
     <div class="tracks in" id="tr"><div class="v"><label>Video</label><span style="left:0;width:30%"></span><span style="left:32%;width:26%"></span><span style="left:60%;width:40%"></span></div><div class="a"><label>Voiceover</label><span style="left:3%;width:40%"></span><span style="left:46%;width:44%"></span></div><div class="c"><label>Captions</label><span style="left:3%;width:18%"></span><span style="left:24%;width:20%"></span><span style="left:47%;width:22%"></span><span style="left:72%;width:20%"></span></div></div>
     <div class="list">
       <span class="chip pop" id="t1">Product Videos</span><span class="chip pop" id="t2">Narrated Walkthroughs</span><span class="chip pop" id="t3">Voiceover</span><span class="chip pop" id="t4">GIFs</span><span class="chip pop" id="t5">Annotated Screenshots</span>
       <span class="chip t pop" id="t6">Snagit</span><span class="chip t pop" id="t7">Final Cut Pro</span><span class="chip t pop" id="t8">Google Vids</span>
     </div>
+    <div class="gbig" id="gbig"><span class="gl">One of my how-to GIFs</span><img id="gb0" src="gb-00.jpg" alt=""><img id="gb1" src="gb-01.jpg" alt=""><img id="gb2" src="gb-02.jpg" alt=""><img id="gb3" src="gb-03.jpg" alt=""><img id="gb4" src="gb-04.jpg" alt=""><img id="gb5" src="gb-05.jpg" alt=""><img id="gb6" src="gb-06.jpg" alt=""><img id="gb7" src="gb-07.jpg" alt=""><img id="gb8" src="gb-08.jpg" alt=""><img id="gb9" src="gb-09.jpg" alt=""><img id="gb10" src="gb-10.jpg" alt=""><img id="gb11" src="gb-11.jpg" alt=""><img id="gb12" src="gb-12.jpg" alt=""><img id="gb13" src="gb-13.jpg" alt=""><img id="gb14" src="gb-14.jpg" alt=""><img id="gb15" src="gb-15.jpg" alt=""><img id="gb16" src="gb-16.jpg" alt=""><img id="gb17" src="gb-17.jpg" alt=""><img id="gb18" src="gb-18.jpg" alt=""><img id="gb19" src="gb-19.jpg" alt=""><img id="gb20" src="gb-20.jpg" alt=""><img id="gb21" src="gb-21.jpg" alt=""><img id="gb22" src="gb-22.jpg" alt=""><img id="gb23" src="gb-23.jpg" alt=""><img id="gb24" src="gb-24.jpg" alt=""><img id="gb25" src="gb-25.jpg" alt=""><img id="gb26" src="gb-26.jpg" alt=""><img id="gb27" src="gb-27.jpg" alt=""><img id="gb28" src="gb-28.jpg" alt=""><img id="gb29" src="gb-29.jpg" alt=""><img id="gb30" src="gb-30.jpg" alt=""><img id="gb31" src="gb-31.jpg" alt=""><img id="gb32" src="gb-32.jpg" alt=""><img id="gb33" src="gb-33.jpg" alt=""><img id="gb34" src="gb-34.jpg" alt=""><img id="gb35" src="gb-35.jpg" alt=""><img id="gb36" src="gb-36.jpg" alt=""><img id="gb37" src="gb-37.jpg" alt=""><img id="gb38" src="gb-38.jpg" alt=""><img id="gb39" src="gb-39.jpg" alt=""><img id="gb40" src="gb-40.jpg" alt=""><img id="gb41" src="gb-41.jpg" alt=""><img id="gb42" src="gb-42.jpg" alt=""><img id="gb43" src="gb-43.jpg" alt=""><img id="gb44" src="gb-44.jpg" alt=""><img id="gb45" src="gb-45.jpg" alt=""><img id="gb46" src="gb-46.jpg" alt=""><img id="gb47" src="gb-47.jpg" alt=""><img id="gb48" src="gb-48.jpg" alt=""><img id="gb49" src="gb-49.jpg" alt=""><img id="gb50" src="gb-50.jpg" alt=""><img id="gb51" src="gb-51.jpg" alt=""><img id="gb52" src="gb-52.jpg" alt=""><img id="gb53" src="gb-53.jpg" alt=""><img id="gb54" src="gb-54.jpg" alt=""><img id="gb55" src="gb-55.jpg" alt=""><img id="gb56" src="gb-56.jpg" alt=""><img id="gb57" src="gb-57.jpg" alt=""><img id="gb58" src="gb-58.jpg" alt=""><img id="gb59" src="gb-59.jpg" alt=""><img id="gb60" src="gb-60.jpg" alt=""><img id="gb61" src="gb-61.jpg" alt=""><img id="gb62" src="gb-62.jpg" alt=""><img id="gb63" src="gb-63.jpg" alt=""><img id="gb64" src="gb-64.jpg" alt=""><img id="gb65" src="gb-65.jpg" alt=""><img id="gb66" src="gb-66.jpg" alt=""><img id="gb67" src="gb-67.jpg" alt=""><img id="gb68" src="gb-68.jpg" alt=""><img id="gb69" src="gb-69.jpg" alt=""><img id="gb70" src="gb-70.jpg" alt=""><img id="gb71" src="gb-71.jpg" alt=""><img id="gb72" src="gb-72.jpg" alt=""><img id="gb73" src="gb-73.jpg" alt=""></div>
     <div class="yt pop" id="yt"><img src="qr-yt.svg" alt=""><span><b>Watch my videos</b><small>Scan for my YouTube playlist</small></span></div>
   </div>
 </div></section>
@@ -405,9 +411,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <section class="slide" id="process"><div class="cam">
   <h2 class="q" id="q-process">The Whole Lifecycle?</h2>
   <div class="body" id="b-process">
-    <div class="life"><span id="l1">Intake</span><span id="l2">Draft</span><span id="l3">Self-Edit</span><span id="l4">SME Review</span><span id="l5">Approval</span><span id="l6">Publish</span><span id="l7">Archive</span></div>
+    <div class="life"><span id="l1">Request</span><span id="l2">Plan</span><span id="l3">Draft</span><span id="l4">Review</span><span id="l5">Approve</span><span id="l6">Publish</span><span id="l7">Maintain</span><span id="l8">Archive</span></div>
     <div class="page in" id="q1"><p class="pk">One page, from request to retirement</p><h3>Reset a User's OTP Credential</h3>
-      <dl><dt>Owner</dt><dd>Karan Deshmukh</dd><dt>Version</dt><dd>1.2</dd><dt>Status</dt><dd><b class="st" id="st">Requested</b></dd></dl></div>
+      <dl><dt>Owner</dt><dd>Karan Deshmukh</dd><dt>Version</dt><dd><b class="ver" id="ver">1.0</b></dd><dt>Status</dt><dd><b class="st" id="st">Requested</b></dd></dl></div>
     <div class="teams in" id="q2"><p class="pk">Working with</p><div class="chips"><span class="chip" id="e1">Engineering</span><span class="chip" id="e2">Product</span><span class="chip" id="e3">Support</span></div></div>
   </div>
 </div></section>
@@ -472,11 +478,12 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 // The film calls these. Time moves only when the film moves it, so every count and tick lands on its frames.
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
-function gif(ms) {
-  on("gif"); $("ptitle").textContent = "Share a File with an Expiration Date"; var r = document.querySelector(".player .rec"); r.textContent = "GIF"; r.classList.add("g");
-  for (var k = 0; k < 36; k++) (function (k) { setTimeout(function () { if (k) $("gf" + (k - 1)).classList.remove("on"); $("gf" + k).classList.add("on"); }, k * ms); })(k);
-}
+function ver(t) { var e = $("ver"); e.textContent = t; e.classList.add("bump"); setTimeout(function () { e.classList.remove("bump"); }, 400); }
 function status(t, c) { var e = $("st"); e.textContent = t; e.className = "st bump" + (c ? " " + c : ""); setTimeout(function () { e.classList.remove("bump"); }, 300); }
+function gifbig(ms) {
+  on("gbig"); off("tr"); document.querySelector(".lapbase").style.transition = "opacity .3s"; document.querySelector(".lapbase").style.opacity = 0;
+  for (var k = 0; k < 74; k++) (function (k) { setTimeout(function () { if (k) $("gb" + (k - 1)).classList.remove("on"); $("gb" + k).classList.add("on"); }, 250 + k * ms); })(k);
+}
 function seq(ids, gap) { ids.split(" ").forEach(function (i, n) { setTimeout(function () { on(i); }, n * gap); }); }
 function up(id, to, ms) { var b = $(id), n = 0, step = ms / to; (function f() { b.textContent = n; if (n < to) { n++; setTimeout(f, step); } })(); }
 function greet(name) { document.querySelector("#intro h1").innerHTML = "Hello, " + name + "<br>and the Swan Team" + '<span class="hi" id="hi"></span>'; document.querySelector("#intro h1").style.fontSize = "84px"; }
