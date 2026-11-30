@@ -22,7 +22,7 @@ DOCS.flagship = { title: "A maintenance procedure, start to finish", href: "/stu
 DOCS.aerospace = { title: "Aerospace technical publications", href: "/studio/aerospace" };
 // Version 10: the pages that help a visitor find the work for their field, the files, the films and the standards.
 const INDUSTRIES = (() => { try { return require("../content/industries.json").industries; } catch (e) { return []; } })();
-const IND_NAMES = { software: "Software and SaaS", "enterprise-it": "Enterprise IT", cybersecurity: "Cybersecurity", "ai-data-science": "AI and data science", aerospace: "Aerospace", "industrial-engineering": "Industrial engineering" };
+const IND_NAMES = { software: "Software and SaaS", "api-documentation": "API documentation", "enterprise-it": "Enterprise IT", cybersecurity: "Cybersecurity", "ai-data-science": "AI and data science", aerospace: "Aerospace", "industrial-engineering": "Industrial engineering", "banking-fintech": "Banking and FinTech" };
 IND_NAMES["api-documentation"] = IND_NAMES["api-documentation"] || "API documentation";
 INDUSTRIES.forEach((i) => { DOCS["industry-" + i.id] = { title: IND_NAMES[i.id] || i.id, href: "/industries/" + i.id }; });
 // Version 10.1: the two case studies, and the tutorial film of a real product.
