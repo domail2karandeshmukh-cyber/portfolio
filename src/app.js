@@ -38,7 +38,8 @@
   }
 
   /* A button that copies the email address, and says so where the visitor is looking and to a screen reader. */
-  $$("[data-copy]").forEach(function (b) {
+  $$("[data-copy]").forEach(copier);
+  function copier(b) {
     var label = b.querySelector("span"), was = label ? label.textContent : "";
     b.addEventListener("click", function () {
       var text = b.getAttribute("data-copy");
@@ -57,7 +58,44 @@
         t.remove(); done(ok);
       }
     });
+  }
+
+  /* A mailto link does nothing on a computer where no email program is set up. If the page still has the focus a
+     moment after one is followed, a note gives the address to copy and Gmail's compose page instead. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var left = false, away = function () { left = true; };
+    addEventListener("blur", away);
+    document.addEventListener("visibilitychange", away);
+    setTimeout(function () {
+      removeEventListener("blur", away);
+      document.removeEventListener("visibilitychange", away);
+      if (!left && document.visibilityState === "visible" && document.hasFocus()) mailHelp(a);
+    }, 1800);
   });
+  function mailHelp(a) {
+    var m = /^mailto:([^?]+)(?:\?(.*))?$/i.exec(a.getAttribute("href") || "");
+    if (!m) return;
+    var to = decodeURIComponent(m[1]), su = "";
+    (m[2] || "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0].toLowerCase() === "subject") su = decodeURIComponent(p[1] || ""); });
+    var old = $(".mail-help"); if (old) old.remove();
+    var box = document.createElement("div"), gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + (su ? "&su=" + encodeURIComponent(su) : "");
+    box.className = "mail-help";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", I.mailHelp || "Email help");
+    box.innerHTML = '<p aria-live="polite"></p><div class="mail-help-act"><button class="btn sm" type="button" data-copy="' + esc(to) + '"><span>' + esc(I.mailCopy || "Copy the address") + '</span></button>' +
+      '<a class="btn sm" href="' + esc(gmail) + '" target="_blank" rel="noopener">' + esc(I.mailGmail || "Write in Gmail") + '</a></div>' +
+      '<button class="mail-help-x" type="button" aria-label="' + esc(I.close || "Close") + '">&times;</button>';
+    document.body.appendChild(box);
+    copier($("[data-copy]", box));
+    function shut() { box.remove(); document.removeEventListener("keydown", esc1); a.focus(); }
+    function esc1(e) { if (e.key === "Escape") shut(); }
+    $(".mail-help-x", box).addEventListener("click", shut);
+    document.addEventListener("keydown", esc1);
+    // Filled once it is in the page, so a screen reader announces it.
+    setTimeout(function () { $("p", box).innerHTML = esc(I.mailNone || "No email program opened?") + " <b translate=\"no\">" + esc(to) + "</b>"; }, 60);
+  }
 
   /* The featured documents are dealt onto the desk when they come into view */
   var deck = $(".docs.feature");

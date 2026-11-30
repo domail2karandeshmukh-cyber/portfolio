@@ -215,7 +215,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 /* 9. how I work: one ticket across the board */
 #process .ex{position:absolute;right:0;top:-46px;margin:0;font:500 12px/1 var(--mono);color:var(--mute)}
 .board{position:absolute;left:0;top:0;width:756px;height:182px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.board .col{background:#ECECE8;border-radius:9px;padding:9px 9px 0}
+.board .col{background:#ECECE8;border-radius:9px;padding:9px 9px 0;transition:background .25s}
 .board .col b{display:flex;justify-content:space-between;font:650 13px/1 var(--sans);color:var(--ink2)}
 .board .col b em{font-style:normal;font-weight:500;color:var(--mute)}
 .board .col.here{background:#E3F5E6}
@@ -378,9 +378,9 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <section class="slide" id="api"><div class="cam">
   <h2 class="q" id="q-api">APIs?</h2>
   <div class="body" id="b-api">
-    <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">my library API</span></div><pre><span id="g-q1"><span class="k">query</span> FirstPage {</span><span id="g-q2">  documents(<span class="k">first</span>: <span class="n">3</span>) {</span><span id="g-q3">    totalCount</span><span id="g-q4">    edges { node { id title kind } }</span><span id="g-q5">  }</span><span id="g-q6">}</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "documents": {</span><span id="g-r2">  "totalCount": <span class="n">25</span>,</span><span id="g-r3">  "edges": [{ "node": { "id": <span class="s">"cg-threat"</span>,</span><span id="g-r4">      "title": <span class="s">"Threat model"</span>, …</span></pre></div>
-    <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Read the first page</li><li id="g-c2"><i></i>Read the next page</li><li id="g-c3"><i></i>Keep one kind of document</li><li id="g-c4"><i></i>Read one document</li><li id="g-c5"><i></i>Feedback without a token<em>ERROR</em></li><li id="g-c6"><i></i>A field that doesn't exist<em>ERROR</em></li><li class="more" id="g-c7"><i></i>and 5 more, errors included</li></ol>
-      <div class="pass in" id="g4"><span>Answers that match</span><b><span id="gn">0</span> of 11</b></div></div>
+    <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">Brindlemark sandbox, fictional</span></div><pre><span id="g-q1"><span class="k">mutation</span> Transfer($input: …) {</span><span id="g-q2">  initiateCreditTransfer(<span class="k">input</span>: $input) {</span><span id="g-q3">    … <span class="k">on</span> InitiateCreditTransferSuccess {</span><span id="g-q4">      payment { id status scheme }</span><span id="g-q5">    }</span><span id="g-q6">    … <span class="k">on</span> Problem { message } } }</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "initiateCreditTransfer": {</span><span id="g-r2">  "payment": { "id": <span class="s">"pay_0001"</span>,</span><span id="g-r3">    "status": <span class="s">"INITIATED"</span>,</span><span id="g-r4">    "scheme": <span class="s">"SCT"</span>, …</span></pre></div>
+    <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Get an access token</li><li id="g-c2"><i></i>Onboard a company</li><li id="g-c3"><i></i>Send a SEPA credit transfer</li><li id="g-c4"><i></i>Same transfer, same key: one payment</li><li id="g-c5"><i></i>Same key, new amount<em>ERROR</em></li><li id="g-c6"><i></i>Verify a webhook signature</li><li class="more" id="g-c7"><i></i>and 31 more, errors included</li></ol>
+      <div class="pass in" id="g4"><span>Answers that match</span><b><span id="gn">0</span> of 36</b></div></div>
     <div class="fails in" id="g3"><b>If one answer changes, the build fails.</b> The guide can't drift from the API.</div>
     <div class="rest in" id="g5"><b>Also: a REST reference</b> from an OpenAPI 3.1 description, with every request and response recorded.</div>
   </div>
@@ -401,7 +401,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
     <div class="diff">
       <div class="hd"><span>The case study: an AI draft, and the review</span><b>Keycloak 26.8.2</b></div>
       <div class="row t-ai in" id="x1"><span class="tag">AI draft</span><span class="line"><s id="xs">5. The user will be prompted to configure 2FA again the next time they log in.</s></span></div>
-      <div class="row t-no in" id="x2"><span class="tag">False</span><span class="why">On the server, <b>the user signed in with the password alone.</b> Recorded in evidence.json.</span></div>
+      <div class="row t-no in" id="x2"><span class="tag">False</span><span class="why">On the server, <b>the user signed in with the password alone.</b> The test run is recorded.</span></div>
       <div class="row t-ok in" id="x3"><span class="tag">Fixed</span><span class="why"><b>Add Configure OTP in Required user actions, then Save,</b> with a caution that says why.</span></div>
     </div>
     <div class="mdb"><span class="chip pop" id="x4">GPT knowledge pack, MongoDB</span><span class="chip pop" id="x6">Prompts and sources</span><span class="chip pop" id="x5">Human validation</span></div>
@@ -500,6 +500,8 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
 function ver(t) { var e = $("ver"); e.textContent = t; e.classList.add("bump"); setTimeout(function () { e.classList.remove("bump"); }, 400); }
+/* The whole lifecycle in one pass: each column lights in turn, left to right. The ticket does not move. */
+function lifecycle() { var c = document.querySelectorAll(".board .col"); [].forEach.call(c, function (e, i) { setTimeout(function () { e.classList.add("here"); }, i * 260); setTimeout(function () { e.classList.remove("here"); }, i * 260 + 520); }); }
 function col(n) { var c = document.querySelectorAll(".board .col"), w = (756 - 4 * 9) / 5 + 9; [].forEach.call(c, function (e, i) { e.classList.toggle("here", i === n); }); $("tk").style.transform = "translateX(" + (n * w) + "px)"; }
 function status(t, c) { var e = $("st"); e.textContent = t; e.className = "st bump" + (c ? " " + c : ""); setTimeout(function () { e.classList.remove("bump"); }, 300); }
 function gifbig(ms) {

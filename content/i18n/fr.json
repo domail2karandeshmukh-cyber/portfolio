@@ -543,6 +543,10 @@
   "More than five years of documentation work, most recently as a technical writer at MongoDB and Magna International. I turn what engineers know into steps a reader can follow, and I test every step on the real product.": "Plus de cinq ans de travail de documentation, dont les plus récents comme rédacteur technique chez MongoDB et Magna International. Je transforme ce que savent les ingénieurs en étapes que le lecteur peut suivre, et je teste chaque étape sur le vrai produit.",
   "Questions to Settle Before Publishing": "Questions à régler avant de publier",
   "Supported a Zendesk knowledge-base migration, aligning information structure, metadata, ownership, review status, approvals, and discoverability.": "Appui à une migration de base de connaissances Zendesk : structure de l'information, métadonnées, responsables, état de relecture, approbations et facilité de recherche.",
-  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 et MadCap Flare pour les bases de connaissances ; Git, GitHub et Markdown pour le docs-as-code ; Glean et l'ingénierie de prompts pour la connaissance assistée par IA ; Snagit, Final Cut Pro et Google Vids pour la vidéo, la voix off et les GIF."
+  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 et MadCap Flare pour les bases de connaissances ; Git, GitHub et Markdown pour le docs-as-code ; Glean et l'ingénierie de prompts pour la connaissance assistée par IA ; Snagit, Final Cut Pro et Google Vids pour la vidéo, la voix off et les GIF.",
+  "Email help": "Aide pour l'e-mail",
+  "No email program opened? Write to": "Aucune messagerie ne s'est ouverte ? Écrivez à",
+  "Copy the address": "Copier l'adresse",
+  "Write in Gmail": "Écrire dans Gmail"
  }
 }

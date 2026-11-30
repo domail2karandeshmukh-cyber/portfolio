@@ -543,6 +543,10 @@
   "More than five years of documentation work, most recently as a technical writer at MongoDB and Magna International. I turn what engineers know into steps a reader can follow, and I test every step on the real product.": "पाँच साल से अधिक का दस्तावेज़ीकरण का काम, हाल में MongoDB और Magna International में तकनीकी लेखक के रूप में। मैं इंजीनियरों की जानकारी को ऐसे चरणों में बदलता हूँ जिन्हें पाठक अपना सके, और हर चरण को असली उत्पाद पर परखता हूँ।",
   "Questions to Settle Before Publishing": "प्रकाशित करने से पहले तय करने लायक सवाल",
   "Supported a Zendesk knowledge-base migration, aligning information structure, metadata, ownership, review status, approvals, and discoverability.": "Zendesk नॉलेज बेस के माइग्रेशन में सहयोग किया, और जानकारी की संरचना, मेटाडेटा, स्वामित्व, रिव्यू की स्थिति, मंज़ूरियों और खोजने में आसानी का तालमेल बिठाया।",
-  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "नॉलेज बेस के लिए Zendesk Guide, Confluence, Document360 और MadCap Flare; docs-as-code के लिए Git, GitHub और Markdown; AI की मदद वाले नॉलेज काम के लिए Glean और प्रॉम्प्ट इंजीनियरिंग; वीडियो, वॉइसओवर और GIF के लिए Snagit, Final Cut Pro और Google Vids।"
+  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "नॉलेज बेस के लिए Zendesk Guide, Confluence, Document360 और MadCap Flare; docs-as-code के लिए Git, GitHub और Markdown; AI की मदद वाले नॉलेज काम के लिए Glean और प्रॉम्प्ट इंजीनियरिंग; वीडियो, वॉइसओवर और GIF के लिए Snagit, Final Cut Pro और Google Vids।",
+  "Email help": "ईमेल सहायता",
+  "No email program opened? Write to": "कोई ईमेल प्रोग्राम नहीं खुला? यहाँ लिखें:",
+  "Copy the address": "पता कॉपी करें",
+  "Write in Gmail": "Gmail में लिखें"
  }
 }

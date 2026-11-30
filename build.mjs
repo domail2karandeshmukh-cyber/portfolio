@@ -338,6 +338,8 @@ ${ind.films.length ? `<h3>Watch</h3><ul>${ind.films.filter((id) => films[id]).ma
 // feedback on the portfolio. Mail goes from the visitor's own mail program; the privacy page says what the site keeps.
 {
   const mail = (subject) => `mailto:${S.email}?subject=${encodeURIComponent(subject)}`;
+  // Gmail's compose page: for a visitor whose computer has no email program set up, where a mailto link does nothing.
+  const gmail = (subject) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(S.email)}&su=${encodeURIComponent(subject)}`;
   const I = (n) => icon(n, { size: 20 });
   const body = `<article class="cpage">
 <header class="cp-head">
@@ -364,10 +366,12 @@ ${ind.films.length ? `<h3>Watch</h3><ul>${ind.films.filter((id) => films[id]).ma
 <h2 class="cp-h" id="cp-av-h">Availability</h2>
 <p><span class="dot" aria-hidden="true"></span>${esc(S.availability)}</p>
 </section>
-<section class="cp-row" aria-labelledby="cp-fb-h">
+<section class="cp-row" id="feedback" aria-labelledby="cp-fb-h">
 <h2 class="cp-h" id="cp-fb-h">Portfolio feedback</h2>
-<p>Report an issue, suggest an improvement or ask about the Documentation Studio.</p>
-<p><a class="btn line sm" href="${mail("Portfolio feedback")}">${icon("message-square-text", { size: 18 })}<span>Send feedback</span></a></p>
+<div>
+<p>Report an issue, suggest an improvement or ask about the Documentation Studio. Write from your email program, or from Gmail in the browser.</p>
+<p class="cp-fb"><a class="btn line sm" href="${mail("Portfolio feedback")}">${icon("mail", { size: 18 })}<span>Email program</span></a><a class="btn line sm" href="${gmail("Portfolio feedback")}" target="_blank" rel="noopener">${icon("message-square-text", { size: 18 })}<span>Gmail</span></a><button class="copy-mail" type="button" data-copy="${esc(S.email)}">${icon("copy", { size: 17 })}<span>Copy the address</span></button></p>
+</div>
 </section>
 </article>`;
   await library.extra({ path: "/contact", title: "Contact", description: `How to reach ${S.name}, technical documentation specialist in ${S.location}: email, LinkedIn, CV and availability.`,
