@@ -150,60 +150,69 @@ Snagit, Final Cut Pro and Google Vids.
 And GIFs, like this one.
 
 35
-00:01:48,433 --> 00:01:54,072
-And the whole lifecycle: request, plan,
-draft, review, approve, publish,
+00:01:48,433 --> 00:01:52,560
+And how I work: a page starts as a Jira
+ticket with acceptance criteria.
 
 36
-00:01:54,122 --> 00:01:59,495
-maintain and archive, working with
-engineering, product and support.
+00:01:52,610 --> 00:01:56,446
+I gather the facts from engineering and
+product, draft in a branch,
 
 37
-00:02:00,600 --> 00:02:01,600
-Performance?
+00:01:56,496 --> 00:01:57,839
+and open a pull request.
 
 38
-00:02:01,438 --> 00:02:05,716
+00:01:57,889 --> 00:02:02,761
+Once the review approves it, it ships with
+a release note, and I keep it up to date.
+
+39
+00:02:04,067 --> 00:02:05,067
+Performance?
+
+40
+00:02:04,904 --> 00:02:09,183
 For every page, I plan what to track:
 searches with no result,
 
-39
-00:02:05,766 --> 00:02:10,304
+41
+00:02:09,233 --> 00:02:13,771
 “was this helpful?” answers and support
 tickets, each with a fix.
 
-40
-00:02:11,300 --> 00:02:13,517
+42
+00:02:14,767 --> 00:02:16,984
 Accessibility and localization?
 
-41
-00:02:13,567 --> 00:02:16,223
+43
+00:02:17,034 --> 00:02:19,689
 Alternative text on every screenshot.
 
-42
-00:02:16,273 --> 00:02:22,073
+44
+00:02:19,739 --> 00:02:25,540
 Axe-core on every page of my site, on a
 desktop and a phone: zero WCAG problems.
 
-43
-00:02:22,123 --> 00:02:27,169
+45
+00:02:25,590 --> 00:02:30,636
 And a pseudo-locale test catches any
 string a translator can't reach.
 
-44
-00:02:28,167 --> 00:02:30,226
+46
+00:02:31,633 --> 00:02:33,693
 Every requirement, answered.
 
-45
-00:02:30,276 --> 00:02:31,658
+47
+00:02:33,743 --> 00:02:35,125
 I'm ready to start.
 
-46
-00:02:31,708 --> 00:02:36,104
+48
+00:02:35,175 --> 00:02:39,570
 Scan a code for my portfolio, my videos,
 my GIFs and my CV.
 
-47
-00:02:36,154 --> 00:02:37,154
+49
+00:02:39,620 --> 00:02:40,620
 Let's talk!
