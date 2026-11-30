@@ -1,5 +1,5 @@
 {
-  "_": "The seven industry pages (/industries/<id>). Each names what a recruiter in that field reads first, the real project documentation, the working demonstrations, the conventions followed, the films and the files. lib/hubs.mjs builds them, and the field explorer on the home page (its \"preview\" is the picture shown there). An item is a library card (\"doc\": id), or has its own title, address and text. Say where the work comes from: professional work is on the CV; projects are academic or personal; Studio scenarios use example companies, and the pages say so.",
+  "_": "The eight industry pages (/industries/<id>). Each names what a recruiter in that field reads first, the real project documentation, the working demonstrations, the conventions followed, the films and the files. lib/hubs.mjs builds them, and the field explorer on the home page (its \"preview\" is the picture shown there). An item is a library card (\"doc\": id), or has its own title, address and text. Say where the work comes from: professional work is on the CV; projects are academic or personal; Studio scenarios use example companies, and the pages say so.",
   "industries": [
     {
       "id": "software",
@@ -48,6 +48,7 @@
       ],
       "projects": [
         { "title": "The library API: a GraphQL guide", "url": "/work/graphql-api", "kind": "API guide", "text": "Queries, variables, cursor pagination, a mutation and two kinds of errors, with every example tested on each build." },
+        { "title": "The Brindlemark sandbox API", "url": "/work/banking-api", "kind": "API documentation set, fictional sandbox", "text": "Eight pages for a fictional embedded-banking GraphQL API: OAuth 2.0, payment accounts, SEPA transfers, idempotency and signed webhooks, every example recorded on each build." },
         { "doc": "kc1-readme" }, { "doc": "kc1-build" }, { "doc": "kc1-model-card" }
       ],
       "demos": [
@@ -138,6 +139,33 @@
       ],
       "films": ["rewrite-desk"],
       "files": ["/docs/files/ai-chainguard-paper.pdf", "/docs/files/ai-chainguard-final-report.pdf", "/docs/files/trustnav-technical-report.pdf"]
+    },
+    {
+      "id": "banking-fintech",
+      "preview": { "from": "content/work/img/sample-banking.webp", "src": "/work/img/sample-banking.webp", "w": 1280, "h": 800 },
+      "intro": "Documentation for embedded-banking and payment APIs: how a platform onboards a company, opens a payment account, sends a SEPA credit transfer exactly once and handles signed webhooks, with the EU rules that shape the wording.",
+      "basis": "An independent demonstration with fictional data: the Brindlemark sandbox, an embedded-banking API I built in 2026 to document it. It isn't affiliated with or endorsed by Swan or any bank, and it isn't legal advice. I haven't worked in banking; my professional experience is in IT, security and SaaS documentation, listed under Experience.",
+      "start": [
+        { "title": "Quickstart: From an Access Token to a Booked Transfer", "url": "/work/banking-api/quickstart", "kind": "Tutorial, fictional sandbox", "why": "Nine steps from a token to a booked SEPA transfer and its webhook events, each answer recorded from the sandbox on every build." },
+        { "title": "Payments", "url": "/work/banking-api/payments", "kind": "Explanation and how-to guide", "why": "SCT and SCT Inst compared from the official texts, the payment lifecycle as a state diagram, idempotency keys and IBAN checks." },
+        { "title": "Webhooks", "url": "/work/banking-api/webhooks", "kind": "How-to guide", "why": "Signature verification with a tolerance window and a constant-time comparison, retries and duplicate deliveries, with code the build runs against the sandbox." }
+      ],
+      "projects": [],
+      "demos": [
+        { "title": "The Brindlemark Sandbox API", "url": "/work/banking-api", "kind": "Overview, fictional sandbox", "text": "What the sandbox simulates, how to run it, and how every example is tested on each build." },
+        { "title": "Authentication", "url": "/work/banking-api/authentication", "kind": "How-to guide and reference", "text": "The OAuth 2.0 client credentials grant, Bearer tokens, expiry and the token errors." },
+        { "title": "Errors and Troubleshooting", "url": "/work/banking-api/errors", "kind": "Reference", "text": "HTTP statuses, GraphQL errors, fourteen typed problems and a troubleshooting table." },
+        { "title": "Compliance Context for Writers", "url": "/work/banking-api/compliance-context", "kind": "Explanation", "text": "Customer due diligence, PSD2 strong customer authentication, Verification of Payee, DORA and the GDPR, each fact linked to its official source." }
+      ],
+      "standards": [
+        ["OAuth 2.0 client credentials", "Server-to-server tokens, their expiry and the token errors.", "/work/banking-api/authentication"],
+        ["ISO 13616 (IBAN)", "The form, the length by country and the modulo-97 check digits of a creditor's IBAN.", "/work/banking-api/payments#check-the-iban-before-you-send"],
+        ["SEPA Credit Transfer and SEPA Instant Credit Transfer", "The two schemes compared from PSD2, the Instant Payments Regulation and the European Payments Council.", "/work/banking-api/payments#choose-a-scheme-sct-or-sct-inst"],
+        ["EU rules for payment documentation", "Customer due diligence, strong customer authentication, Verification of Payee, DORA and the GDPR, each fact linked to its official source.", "/work/banking-api/compliance-context"],
+        ["Diátaxis", "A tutorial, how-to guides, references and explanations: one job for each page.", "/work/banking-api#the-documentation"]
+      ],
+      "films": [],
+      "files": []
     },
     {
       "id": "aerospace",
