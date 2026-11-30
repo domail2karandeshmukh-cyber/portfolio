@@ -93,6 +93,15 @@
  .sample-card.lead{grid-column:1 / -1;grid-template-columns:1.2fr 1fr;align-items:center;padding:var(--s5)}
 }
 @media (min-width:1100px){.samples:not(:has(.lead)){grid-template-columns:repeat(3,1fr)}}
+/* Four samples. With a lead: from 1100 px the other three share the row under it; with two columns the last one takes
+   a row of its own, laid out like the lead. Without a lead: two rows of two. */
+@media (min-width:1100px){
+ .samples:has(> .lead):has(> .sample-card:nth-child(4):last-child){grid-template-columns:repeat(3,1fr)}
+ .samples:not(:has(.lead)):has(> .sample-card:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:760px) and (max-width:1099px){
+ .samples:has(> .lead) > .sample-card:last-child:nth-child(even){grid-column:1 / -1;grid-template-columns:1.2fr 1fr;align-items:center}
+}
 
 /* ---------- Tabs (workflow, diffs): a list without scripts ---------- */
 .tab-list{display:flex;gap:var(--s2);overflow-x:auto;padding:2px 2px var(--s3);scrollbar-width:thin}
@@ -307,3 +316,10 @@ html:not(.js) .flow-panel+.flow-panel{margin-top:var(--s3)}
    home page, no animated corrections. */
 .w-lbl{text-align:left;margin:0 0 22px}
 .w-h1{font:600 clamp(2.6rem,1.5rem + 3.4vw,4.6rem)/.98 var(--display);letter-spacing:-.03em;margin:0 0 24px;max-width:17ch;color:#111}
+
+/* The Swan page: where everything is, under the first screen */
+.w-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.w-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule,#DDDDD9);border-radius:999px;color:inherit;text-decoration:none;font-weight:600;background:#fff}
+.w-jump a:hover{border-color:currentColor}
+.w-jump a:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+.w-film,#work,#workflow,#fit,#contact{scroll-margin-top:80px}

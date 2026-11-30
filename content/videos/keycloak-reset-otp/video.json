@@ -1,10 +1,10 @@
 {
  "title": "Reset a User's OTP Credential in Keycloak",
- "seconds": 166.7,
- "narrated": false,
+ "seconds": 149.37,
+ "narrated": true,
  "keycloak": "26.8.2",
  "recorded": "2026-11-28",
- "about": "A real task in Keycloak 26.8.2, filmed in the browser in the tested order: find the user, sign them out, require a new authenticator, delete the lost one, the user's own setup, and the check. Captioned, without a voice.",
+ "about": "A real task in Keycloak 26.8.2, filmed in the browser in the tested order: find the user, sign them out, require a new authenticator, delete the lost one, the user's own setup, and the check.",
  "where": "Recorded on Keycloak 26.8.2, open-source software, with a test realm and test users",
  "sections": [
   {

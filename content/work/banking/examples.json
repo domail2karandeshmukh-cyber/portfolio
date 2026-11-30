@@ -1,0 +1,1238 @@
+{
+ "about": "Every example of the Brindlemark sandbox documentation (/work/banking-api), in the order they are sent to one fresh sandbox. scripts/banking-examples.mjs sends each one and compares the answer with `response`; the build fails if one differs, or if the code the Webhooks page shows stops working. Run it with --record to rewrite the responses after a deliberate change. Every company, account and IBAN here is fictional; the creditor IBANs are well-known documentation examples.",
+ "base": "http://localhost:4100",
+ "clockStart": "2026-12-01T09:00:00Z",
+ "client": {
+  "id": "sandbox-demo",
+  "secret": "sandbox-demo-secret"
+ },
+ "webhookSecret": "sandbox-webhook-secret",
+ "examples": [
+  {
+   "id": "token",
+   "title": "Get an access token",
+   "http": {
+    "method": "POST",
+    "path": "/oauth/token",
+    "form": {
+     "grant_type": "client_credentials",
+     "client_id": "sandbox-demo",
+     "client_secret": "sandbox-demo-secret"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "cache-control": "no-store",
+     "pragma": "no-cache"
+    },
+    "body": {
+     "access_token": "sbx_LZgZ9TMrtTuMJBwuFgG9Y6f5a4lzQlmK",
+     "token_type": "Bearer",
+     "expires_in": 3600
+    }
+   }
+  },
+  {
+   "id": "token-basic",
+   "title": "Get an access token with HTTP Basic authentication",
+   "http": {
+    "method": "POST",
+    "path": "/oauth/token",
+    "basic": [
+     "sandbox-demo",
+     "sandbox-demo-secret"
+    ],
+    "form": {
+     "grant_type": "client_credentials"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "cache-control": "no-store",
+     "pragma": "no-cache"
+    },
+    "body": {
+     "access_token": "sbx_1ap9P0U0X4DCbEgMcpGpcBjQV4eT77E2",
+     "token_type": "Bearer",
+     "expires_in": 3600
+    }
+   }
+  },
+  {
+   "id": "token-wrong-secret",
+   "title": "Ask for a token with a wrong secret",
+   "http": {
+    "method": "POST",
+    "path": "/oauth/token",
+    "form": {
+     "grant_type": "client_credentials",
+     "client_id": "sandbox-demo",
+     "client_secret": "not-the-secret"
+    }
+   },
+   "response": {
+    "status": 401,
+    "headers": {
+     "www-authenticate": "Basic realm=\"Brindlemark sandbox\"",
+     "cache-control": "no-store",
+     "pragma": "no-cache"
+    },
+    "body": {
+     "error": "invalid_client",
+     "error_description": "The client ID or the client secret is wrong."
+    }
+   }
+  },
+  {
+   "id": "token-wrong-grant",
+   "title": "Ask for a token with another grant type",
+   "http": {
+    "method": "POST",
+    "path": "/oauth/token",
+    "form": {
+     "grant_type": "password",
+     "client_id": "sandbox-demo",
+     "client_secret": "sandbox-demo-secret"
+    }
+   },
+   "response": {
+    "status": 400,
+    "headers": {
+     "cache-control": "no-store",
+     "pragma": "no-cache"
+    },
+    "body": {
+     "error": "unsupported_grant_type",
+     "error_description": "This server accepts only grant_type=client_credentials."
+    }
+   }
+  },
+  {
+   "id": "no-token",
+   "title": "Send a query without a token",
+   "auth": "none",
+   "query": "query Holder {\n  accountHolder(id: \"ah_0001\") { id }\n}",
+   "response": {
+    "status": 401,
+    "headers": {
+     "www-authenticate": "Bearer realm=\"Brindlemark sandbox\""
+    },
+    "body": {
+     "errors": [
+      {
+       "message": "Send an access token: Authorization: Bearer <token>. Get one from POST /oauth/token.",
+       "extensions": {
+        "code": "UNAUTHENTICATED"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "onboard",
+   "title": "Onboard a company",
+   "query": "mutation Onboard($input: OnboardCompanyInput!) {\n  onboardCompany(input: $input) {\n    __typename\n    ... on OnboardCompanySuccess {\n      accountHolder { id legalName verificationStatus createdAt }\n    }\n    ... on Problem { message }\n    ... on InvalidFieldProblem { field }\n  }\n}",
+   "variables": {
+    "input": {
+     "legalName": "Example Bakery SAS",
+     "registrationNumber": "SANDBOX-0042",
+     "country": "FR"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "onboardCompany": {
+       "__typename": "OnboardCompanySuccess",
+       "accountHolder": {
+        "id": "ah_0001",
+        "legalName": "Example Bakery SAS",
+        "verificationStatus": "PENDING",
+        "createdAt": "2026-12-01T09:00:06Z"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "open-too-early",
+   "title": "Open an account before the verification ends",
+   "query": "mutation OpenAccount($input: OpenAccountInput!) {\n  openAccount(input: $input) {\n    __typename\n    ... on OpenAccountSuccess {\n      account {\n        id name iban\n        availableBalance { value currency }\n      }\n    }\n    ... on Problem { message }\n    ... on AccountHolderNotVerifiedProblem { verificationStatus }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountHolderId": "ah_0001",
+     "name": "Main account"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "openAccount": {
+       "__typename": "AccountHolderNotVerifiedProblem",
+       "message": "The account holder's verification is PENDING. An account opens only once it is VERIFIED.",
+       "verificationStatus": "PENDING"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Simulate a successful verification",
+   "query": "mutation Verify($input: SandboxSetVerificationStatusInput!) {\n  sandboxSetVerificationStatus(input: $input) {\n    __typename\n    ... on SandboxSetVerificationStatusSuccess {\n      accountHolder { id verificationStatus }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountHolderId": "ah_0001",
+     "status": "VERIFIED"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxSetVerificationStatus": {
+       "__typename": "SandboxSetVerificationStatusSuccess",
+       "accountHolder": {
+        "id": "ah_0001",
+        "verificationStatus": "VERIFIED"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "open-account",
+   "title": "Open a payment account",
+   "query": "mutation OpenAccount($input: OpenAccountInput!) {\n  openAccount(input: $input) {\n    __typename\n    ... on OpenAccountSuccess {\n      account {\n        id name iban\n        availableBalance { value currency }\n      }\n    }\n    ... on Problem { message }\n    ... on AccountHolderNotVerifiedProblem { verificationStatus }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountHolderId": "ah_0001",
+     "name": "Main account"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "openAccount": {
+       "__typename": "OpenAccountSuccess",
+       "account": {
+        "id": "acc_0001",
+        "name": "Main account",
+        "iban": "ZZ86BRDL000000000001",
+        "availableBalance": {
+         "value": "0.00",
+         "currency": "EUR"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "credit",
+   "title": "Add sandbox money to the account",
+   "query": "mutation Credit($input: SandboxCreditAccountInput!) {\n  sandboxCreditAccount(input: $input) {\n    __typename\n    ... on SandboxCreditAccountSuccess {\n      account {\n        availableBalance { value currency }\n        bookedBalance { value currency }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "amount": {
+      "value": "5000.00",
+      "currency": "EUR"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxCreditAccount": {
+       "__typename": "SandboxCreditAccountSuccess",
+       "account": {
+        "availableBalance": {
+         "value": "5000.00",
+         "currency": "EUR"
+        },
+        "bookedBalance": {
+         "value": "5000.00",
+         "currency": "EUR"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer",
+   "title": "Send a SEPA credit transfer",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment {\n        id status scheme\n        amount { value currency }\n        creditor { name iban }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "1250.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "reference": "Invoice 2026-118",
+     "idempotencyKey": "5b0e2d8c-3f41-4a7e-9c62-1d8f7a3b9e10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InitiateCreditTransferSuccess",
+       "payment": {
+        "id": "pay_0001",
+        "status": "INITIATED",
+        "scheme": "SCT",
+        "amount": {
+         "value": "1250.00",
+         "currency": "EUR"
+        },
+        "creditor": {
+         "name": "Example Flour Mill GmbH",
+         "iban": "DE89370400440532013000"
+        },
+        "account": {
+         "availableBalance": {
+          "value": "3750.00"
+         },
+         "bookedBalance": {
+          "value": "5000.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-again",
+   "title": "Send the same transfer again, with the same key",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment {\n        id status scheme\n        amount { value currency }\n        creditor { name iban }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "1250.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "reference": "Invoice 2026-118",
+     "idempotencyKey": "5b0e2d8c-3f41-4a7e-9c62-1d8f7a3b9e10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InitiateCreditTransferSuccess",
+       "payment": {
+        "id": "pay_0001",
+        "status": "INITIATED",
+        "scheme": "SCT",
+        "amount": {
+         "value": "1250.00",
+         "currency": "EUR"
+        },
+        "creditor": {
+         "name": "Example Flour Mill GmbH",
+         "iban": "DE89370400440532013000"
+        },
+        "account": {
+         "availableBalance": {
+          "value": "3750.00"
+         },
+         "bookedBalance": {
+          "value": "5000.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-key-reused",
+   "title": "Use the same key for a different transfer",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on IdempotencyKeyReusedProblem { idempotencyKey paymentId }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "1300.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "reference": "Invoice 2026-118",
+     "idempotencyKey": "5b0e2d8c-3f41-4a7e-9c62-1d8f7a3b9e10"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "IdempotencyKeyReusedProblem",
+       "message": "This idempotency key was used for a payment with a different input. Use a new key for a new payment.",
+       "idempotencyKey": "5b0e2d8c-3f41-4a7e-9c62-1d8f7a3b9e10",
+       "paymentId": "pay_0001"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "settle",
+   "title": "Settle the transfer in the sandbox",
+   "query": "mutation Settle($input: SandboxSettlePaymentInput!) {\n  sandboxSettlePayment(input: $input) {\n    __typename\n    ... on SandboxSettlePaymentSuccess {\n      payment {\n        id status rejectionReason\n        statusHistory { status at }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n    ... on PaymentAlreadySettledProblem { status }\n  }\n}",
+   "variables": {
+    "input": {
+     "paymentId": "pay_0001",
+     "outcome": "BOOKED"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxSettlePayment": {
+       "__typename": "SandboxSettlePaymentSuccess",
+       "payment": {
+        "id": "pay_0001",
+        "status": "BOOKED",
+        "rejectionReason": null,
+        "statusHistory": [
+         {
+          "status": "INITIATED",
+          "at": "2026-12-01T09:00:11Z"
+         },
+         {
+          "status": "PENDING",
+          "at": "2026-12-01T09:00:14Z"
+         },
+         {
+          "status": "BOOKED",
+          "at": "2026-12-01T09:00:14Z"
+         }
+        ],
+        "account": {
+         "availableBalance": {
+          "value": "3750.00"
+         },
+         "bookedBalance": {
+          "value": "3750.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "payment-events",
+   "title": "Read the payment's webhook events",
+   "query": "query Events($resourceId: ID!) {\n  webhookEvents(resourceId: $resourceId) {\n    id type createdAt payload\n    deliveries { attempt reason sentAt responseStatus }\n  }\n}",
+   "variables": {
+    "resourceId": "pay_0001"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "webhookEvents": [
+       {
+        "id": "evt_0003",
+        "type": "payment.status_changed",
+        "createdAt": "2026-12-01T09:00:11Z",
+        "payload": "{\"id\":\"evt_0003\",\"type\":\"payment.status_changed\",\"createdAt\":\"2026-12-01T09:00:11Z\",\"data\":{\"paymentId\":\"pay_0001\",\"previousStatus\":null,\"status\":\"INITIATED\"}}",
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:11Z",
+          "responseStatus": 200
+         }
+        ]
+       },
+       {
+        "id": "evt_0004",
+        "type": "payment.status_changed",
+        "createdAt": "2026-12-01T09:00:14Z",
+        "payload": "{\"id\":\"evt_0004\",\"type\":\"payment.status_changed\",\"createdAt\":\"2026-12-01T09:00:14Z\",\"data\":{\"paymentId\":\"pay_0001\",\"previousStatus\":\"INITIATED\",\"status\":\"PENDING\"}}",
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:14Z",
+          "responseStatus": 200
+         }
+        ]
+       },
+       {
+        "id": "evt_0005",
+        "type": "payment.status_changed",
+        "createdAt": "2026-12-01T09:00:14Z",
+        "payload": "{\"id\":\"evt_0005\",\"type\":\"payment.status_changed\",\"createdAt\":\"2026-12-01T09:00:14Z\",\"data\":{\"paymentId\":\"pay_0001\",\"previousStatus\":\"PENDING\",\"status\":\"BOOKED\"}}",
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:14Z",
+          "responseStatus": 200
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "event-delivery",
+   "title": "Read one event and the headers it was sent with",
+   "query": "query Event($id: ID!) {\n  webhookEvent(id: $id) {\n    id payload\n    deliveries {\n      attempt reason sentAt responseStatus\n      headers { name value }\n    }\n  }\n}",
+   "variables": {
+    "id": "evt_0005"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "webhookEvent": {
+       "id": "evt_0005",
+       "payload": "{\"id\":\"evt_0005\",\"type\":\"payment.status_changed\",\"createdAt\":\"2026-12-01T09:00:14Z\",\"data\":{\"paymentId\":\"pay_0001\",\"previousStatus\":\"PENDING\",\"status\":\"BOOKED\"}}",
+       "deliveries": [
+        {
+         "attempt": 1,
+         "reason": "FIRST",
+         "sentAt": "2026-12-01T09:00:14Z",
+         "responseStatus": 200,
+         "headers": [
+          {
+           "name": "Content-Type",
+           "value": "application/json"
+          },
+          {
+           "name": "Brindlemark-Event-Id",
+           "value": "evt_0005"
+          },
+          {
+           "name": "Brindlemark-Timestamp",
+           "value": "1796115614"
+          },
+          {
+           "name": "Brindlemark-Signature",
+           "value": "v1=3e0671e516d6beaad4ae9837d9adba86386e01026a5e5e8b925d811ca9a45e8d"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-instant",
+   "title": "Send an instant transfer",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment {\n        id status scheme\n        amount { value currency }\n        creditor { name iban }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT_INST",
+     "amount": {
+      "value": "300.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Packaging SARL",
+      "iban": "FR76 3000 6000 0112 3456 7890 189"
+     },
+     "reference": "Order 7731",
+     "idempotencyKey": "0c7f9a12-6e3b-4d58-8f21-b4a9e5d3c701"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InitiateCreditTransferSuccess",
+       "payment": {
+        "id": "pay_0002",
+        "status": "INITIATED",
+        "scheme": "SCT_INST",
+        "amount": {
+         "value": "300.00",
+         "currency": "EUR"
+        },
+        "creditor": {
+         "name": "Example Packaging SARL",
+         "iban": "FR7630006000011234567890189"
+        },
+        "account": {
+         "availableBalance": {
+          "value": "3450.00"
+         },
+         "bookedBalance": {
+          "value": "3750.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "settle-rejected",
+   "title": "Settle a transfer as rejected",
+   "query": "mutation Settle($input: SandboxSettlePaymentInput!) {\n  sandboxSettlePayment(input: $input) {\n    __typename\n    ... on SandboxSettlePaymentSuccess {\n      payment {\n        id status rejectionReason\n        statusHistory { status at }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n    ... on PaymentAlreadySettledProblem { status }\n  }\n}",
+   "variables": {
+    "input": {
+     "paymentId": "pay_0002",
+     "outcome": "REJECTED",
+     "rejectionReason": "The creditor's payment service provider refused the transfer."
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxSettlePayment": {
+       "__typename": "SandboxSettlePaymentSuccess",
+       "payment": {
+        "id": "pay_0002",
+        "status": "REJECTED",
+        "rejectionReason": "The creditor's payment service provider refused the transfer.",
+        "statusHistory": [
+         {
+          "status": "INITIATED",
+          "at": "2026-12-01T09:00:17Z"
+         },
+         {
+          "status": "PENDING",
+          "at": "2026-12-01T09:00:18Z"
+         },
+         {
+          "status": "REJECTED",
+          "at": "2026-12-01T09:00:18Z"
+         }
+        ],
+        "account": {
+         "availableBalance": {
+          "value": "3750.00"
+         },
+         "bookedBalance": {
+          "value": "3750.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "settle-again",
+   "title": "Settle a payment that is already booked",
+   "query": "mutation Settle($input: SandboxSettlePaymentInput!) {\n  sandboxSettlePayment(input: $input) {\n    __typename\n    ... on SandboxSettlePaymentSuccess {\n      payment {\n        id status rejectionReason\n        statusHistory { status at }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n    ... on PaymentAlreadySettledProblem { status }\n  }\n}",
+   "variables": {
+    "input": {
+     "paymentId": "pay_0001",
+     "outcome": "REJECTED"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxSettlePayment": {
+       "__typename": "PaymentAlreadySettledProblem",
+       "message": "The payment is already BOOKED. That status is final.",
+       "status": "BOOKED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-insufficient",
+   "title": "Send more than the available balance",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on InsufficientFundsProblem {\n      availableBalance { value }\n      requestedAmount { value }\n    }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "10000.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "idempotencyKey": "7e3a5c19-2b84-4f06-a1d7-93c0e6b2f458"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InsufficientFundsProblem",
+       "message": "The available balance is lower than the amount.",
+       "availableBalance": {
+        "value": "3750.00"
+       },
+       "requestedAmount": {
+        "value": "10000.00"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-checksum",
+   "title": "Send to an IBAN with wrong check digits",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on InvalidIbanProblem { iban reason }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "80.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 01"
+     },
+     "idempotencyKey": "c41f0b6e-95d2-4a3c-8e17-5f2b9d0a6c83"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InvalidIbanProblem",
+       "message": "The creditor's IBAN has check digits that don't match the rest of it.",
+       "iban": "DE89370400440532013001",
+       "reason": "CHECKSUM"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-sandbox-iban",
+   "title": "Send to a sandbox IBAN",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on InvalidIbanProblem { iban reason }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "80.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Bakery SAS",
+      "iban": "ZZ86BRDL000000000001"
+     },
+     "idempotencyKey": "a9d27e40-1c6f-4b85-b3e2-7f04c8d15a96"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InvalidIbanProblem",
+       "message": "The creditor's IBAN is from a country the sandbox doesn't send transfers to.",
+       "iban": "ZZ86BRDL000000000001",
+       "reason": "COUNTRY"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-currency",
+   "title": "Send a transfer in US dollars",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on UnsupportedCurrencyProblem { currency supportedCurrencies }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "80.00",
+      "currency": "USD"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "idempotencyKey": "e2b6f8a1-47c3-4d90-9a5e-0c1d3f7b2e64"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "UnsupportedCurrencyProblem",
+       "message": "SEPA transfers are in euros. Send the amount in EUR.",
+       "currency": "USD",
+       "supportedCurrencies": [
+        "EUR"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "transfer-zero",
+   "title": "Send a transfer of zero euros",
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment { id status }\n    }\n    ... on Problem { message }\n    ... on InvalidAmountProblem { value }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "0.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "idempotencyKey": "3d8c1f5a-6e02-4b97-8c4d-a1f9e7b3c520"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InvalidAmountProblem",
+       "message": "The amount must be above zero, with at most two decimals: 1250.50.",
+       "value": "0.00"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "retry-trigger",
+   "title": "Send a transfer while the endpoint is down",
+   "receiverFails": 1,
+   "query": "mutation Transfer($input: InitiateCreditTransferInput!) {\n  initiateCreditTransfer(input: $input) {\n    __typename\n    ... on InitiateCreditTransferSuccess {\n      payment {\n        id status scheme\n        amount { value currency }\n        creditor { name iban }\n        account {\n          availableBalance { value }\n          bookedBalance { value }\n        }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountId": "acc_0001",
+     "scheme": "SCT",
+     "amount": {
+      "value": "100.00",
+      "currency": "EUR"
+     },
+     "creditor": {
+      "name": "Example Flour Mill GmbH",
+      "iban": "DE89 3704 0044 0532 0130 00"
+     },
+     "reference": "Invoice 2026-121",
+     "idempotencyKey": "f05b9c27-8d1e-4a63-b4f0-2e7c6a9d1b38"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "initiateCreditTransfer": {
+       "__typename": "InitiateCreditTransferSuccess",
+       "payment": {
+        "id": "pay_0003",
+        "status": "INITIATED",
+        "scheme": "SCT",
+        "amount": {
+         "value": "100.00",
+         "currency": "EUR"
+        },
+        "creditor": {
+         "name": "Example Flour Mill GmbH",
+         "iban": "DE89370400440532013000"
+        },
+        "account": {
+         "availableBalance": {
+          "value": "3650.00"
+         },
+         "bookedBalance": {
+          "value": "3750.00"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "retry-scheduled",
+   "title": "Read the event after the failed delivery",
+   "query": "query Event($resourceId: ID!) {\n  webhookEvents(resourceId: $resourceId) {\n    id nextRetryAt\n    deliveries { attempt reason sentAt responseStatus }\n  }\n}",
+   "variables": {
+    "resourceId": "pay_0003"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "webhookEvents": [
+       {
+        "id": "evt_0009",
+        "nextRetryAt": "2026-12-01T09:00:35Z",
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:25Z",
+          "responseStatus": 500
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "retry-events",
+   "title": "Read the event after the retry",
+   "advance": 9,
+   "query": "query Event($resourceId: ID!) {\n  webhookEvents(resourceId: $resourceId) {\n    id nextRetryAt\n    deliveries {\n      attempt reason sentAt responseStatus\n      headers { name value }\n    }\n  }\n}",
+   "variables": {
+    "resourceId": "pay_0003"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "webhookEvents": [
+       {
+        "id": "evt_0009",
+        "nextRetryAt": null,
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:25Z",
+          "responseStatus": 500,
+          "headers": [
+           {
+            "name": "Content-Type",
+            "value": "application/json"
+           },
+           {
+            "name": "Brindlemark-Event-Id",
+            "value": "evt_0009"
+           },
+           {
+            "name": "Brindlemark-Timestamp",
+            "value": "1796115625"
+           },
+           {
+            "name": "Brindlemark-Signature",
+            "value": "v1=6c9517ec5aa218c1a5f86bc3fe3d3d112b1c5b3e36578e049c98632910a22a43"
+           }
+          ]
+         },
+         {
+          "attempt": 2,
+          "reason": "RETRY",
+          "sentAt": "2026-12-01T09:00:35Z",
+          "responseStatus": 200,
+          "headers": [
+           {
+            "name": "Content-Type",
+            "value": "application/json"
+           },
+           {
+            "name": "Brindlemark-Event-Id",
+            "value": "evt_0009"
+           },
+           {
+            "name": "Brindlemark-Timestamp",
+            "value": "1796115635"
+           },
+           {
+            "name": "Brindlemark-Signature",
+            "value": "v1=8e68c0d267a4a913e0df936262b49476babe9d0e5c036555354f93245b048ab5"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "resend",
+   "title": "Send an event again",
+   "query": "mutation Resend($input: SandboxResendWebhookEventInput!) {\n  sandboxResendWebhookEvent(input: $input) {\n    __typename\n    ... on SandboxResendWebhookEventSuccess {\n      event {\n        id\n        deliveries { attempt reason sentAt responseStatus }\n      }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "eventId": "evt_0005"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxResendWebhookEvent": {
+       "__typename": "SandboxResendWebhookEventSuccess",
+       "event": {
+        "id": "evt_0005",
+        "deliveries": [
+         {
+          "attempt": 1,
+          "reason": "FIRST",
+          "sentAt": "2026-12-01T09:00:14Z",
+          "responseStatus": 200
+         },
+         {
+          "attempt": 2,
+          "reason": "RESEND",
+          "sentAt": "2026-12-01T09:00:36Z",
+          "responseStatus": 200
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "verify-again",
+   "title": "Set the verification of an account holder that is already verified",
+   "query": "mutation Verify($input: SandboxSetVerificationStatusInput!) {\n  sandboxSetVerificationStatus(input: $input) {\n    __typename\n    ... on SandboxSetVerificationStatusSuccess {\n      accountHolder { id verificationStatus }\n    }\n    ... on Problem { message }\n  }\n}",
+   "variables": {
+    "input": {
+     "accountHolderId": "ah_0001",
+     "status": "REFUSED",
+     "reason": "Documents expired."
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "sandboxSetVerificationStatus": {
+       "__typename": "VerificationAlreadyDecidedProblem",
+       "message": "The verification already ended in VERIFIED. A result is final."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "onboard-invalid",
+   "title": "Onboard a company with a country name instead of a code",
+   "query": "mutation Onboard($input: OnboardCompanyInput!) {\n  onboardCompany(input: $input) {\n    __typename\n    ... on OnboardCompanySuccess {\n      accountHolder { id legalName verificationStatus createdAt }\n    }\n    ... on Problem { message }\n    ... on InvalidFieldProblem { field }\n  }\n}",
+   "variables": {
+    "input": {
+     "legalName": "Example Bakery SAS",
+     "registrationNumber": "SANDBOX-0042",
+     "country": "France"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "onboardCompany": {
+       "__typename": "InvalidFieldProblem",
+       "message": "country must be a two-letter ISO 3166 code in capitals, such as FR.",
+       "field": "country"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "payment-not-found",
+   "title": "Read a payment that doesn't exist",
+   "query": "query Payment($id: ID!) {\n  payment(id: $id) { id status }\n}",
+   "variables": {
+    "id": "pay_9999"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "payment": null
+     }
+    }
+   }
+  },
+  {
+   "id": "unknown-field",
+   "title": "Ask for a field that doesn't exist",
+   "query": "query Payment($id: ID!) {\n  payment(id: $id) { id status fee }\n}",
+   "variables": {
+    "id": "pay_0001"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "errors": [
+      {
+       "message": "Cannot query field \"fee\" on type \"Payment\".",
+       "locations": [
+        {
+         "line": 2,
+         "column": 32
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "too-many-events",
+   "title": "Ask for more events than a page holds",
+   "query": "query Events {\n  webhookEvents(first: 500) { id }\n}",
+   "response": {
+    "status": 200,
+    "body": {
+     "errors": [
+      {
+       "message": "`first` must be between 1 and 100.",
+       "locations": [
+        {
+         "line": 2,
+         "column": 3
+        }
+       ],
+       "path": [
+        "webhookEvents"
+       ],
+       "extensions": {
+        "code": "BAD_USER_INPUT",
+        "argument": "first"
+       }
+      }
+     ],
+     "data": null
+    }
+   }
+  },
+  {
+   "id": "bad-json",
+   "title": "Send a body that isn't JSON",
+   "http": {
+    "method": "POST",
+    "path": "/graphql",
+    "headers": {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer {token}"
+    },
+    "body": "{query: payment}"
+   },
+   "response": {
+    "status": 400,
+    "body": {
+     "errors": [
+      {
+       "message": "The request body isn't valid JSON."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "wrong-method",
+   "title": "Send a GET request",
+   "http": {
+    "method": "GET",
+    "path": "/graphql",
+    "headers": {
+     "Authorization": "Bearer {token}"
+    }
+   },
+   "response": {
+    "status": 405,
+    "headers": {
+     "allow": "POST"
+    },
+    "body": {
+     "errors": [
+      {
+       "message": "Send a POST request."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "expired-token",
+   "title": "Use a token after it expired",
+   "advance": 3600,
+   "query": "query Payment($id: ID!) {\n  payment(id: $id) { id status }\n}",
+   "variables": {
+    "id": "pay_0001"
+   },
+   "response": {
+    "status": 401,
+    "headers": {
+     "www-authenticate": "Bearer realm=\"Brindlemark sandbox\", error=\"invalid_token\", error_description=\"The access token expired\""
+    },
+    "body": {
+     "errors": [
+      {
+       "message": "The access token expired at 2026-12-01T10:00:02Z. Get a new one from POST /oauth/token.",
+       "extensions": {
+        "code": "UNAUTHENTICATED"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

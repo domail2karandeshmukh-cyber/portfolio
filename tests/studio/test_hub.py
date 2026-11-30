@@ -66,9 +66,9 @@ with sync_playwright() as p:
     # the fields on the home page: a tile for each industry and one for the Studio, each a link with its icon and its name
     pg.goto(BASE + "/", wait_until="load"); pg.wait_for_timeout(300)
     tiles = pg.eval_on_selector_all(".fields-grid a.field", "as => as.map(a => [a.getAttribute('href'), !!a.querySelector('svg.ic'), (a.querySelector('b') || {}).textContent || ''])")
-    check("home: eight field tiles, each a link with an icon and a name", len(tiles) == 8 and all(t[1] and t[2].strip() for t in tiles), tiles)
-    want = ["/industries/" + i for i in ["software", "api-documentation", "enterprise-it", "cybersecurity", "ai-data-science", "aerospace", "industrial-engineering"]] + ["/studio"]
-    check("home: the tiles lead to the seven industry pages and the Studio", [t[0] for t in tiles] == want, [t[0] for t in tiles])
+    check("home: nine field tiles, each a link with an icon and a name", len(tiles) == 9 and all(t[1] and t[2].strip() for t in tiles), tiles)
+    want = ["/industries/" + i for i in ["software", "api-documentation", "enterprise-it", "cybersecurity", "ai-data-science", "banking-fintech", "aerospace", "industrial-engineering"]] + ["/studio"]
+    check("home: the tiles lead to the eight industry pages and the Studio", [t[0] for t in tiles] == want, [t[0] for t in tiles])
     dead = [t[0] for t in tiles if not pg.request.get(BASE + t[0]).ok]
     check("home: every tile's page answers", not dead, dead)
     # the library's facets

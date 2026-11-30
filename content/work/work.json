@@ -66,6 +66,18 @@
    "audience": "Developers",
    "did": "Documented a FastAPI service from its OpenAPI description and from requests I sent and recorded.",
    "skill": "REST and OpenAPI documentation"
+  },
+  {
+   "title": "The Brindlemark sandbox API",
+   "href": "/work/banking-api",
+   "img": "/work/img/sample-banking.webp",
+   "alt": "The overview of the Brindlemark sandbox API documentation: the notice that it is fictional, the set's eight pages and the first section",
+   "kind": "API documentation set",
+   "class": "demonstrated",
+   "helps": "A developer at a platform goes from an access token to a booked SEPA transfer and its signed webhooks, in a fictional embedded-banking sandbox, with every answer recorded on each build.",
+   "audience": "Developers integrating an embedded-banking API",
+   "did": "Built the sandbox and wrote its eight pages: a tutorial, how-to guides, references, and a compliance context with every fact sourced.",
+   "skill": "GraphQL API documentation, webhooks, Diátaxis"
   }
  ],
  "workflow": [
