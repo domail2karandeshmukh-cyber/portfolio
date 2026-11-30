@@ -543,6 +543,10 @@
   "More than five years of documentation work, most recently as a technical writer at MongoDB and Magna International. I turn what engineers know into steps a reader can follow, and I test every step on the real product.": "Más de cinco años de trabajo en documentación, los más recientes como redactor técnico en MongoDB y Magna International. Convierto lo que saben los ingenieros en pasos que el lector puede seguir, y pruebo cada paso en el producto real.",
   "Questions to Settle Before Publishing": "Preguntas por resolver antes de publicar",
   "Supported a Zendesk knowledge-base migration, aligning information structure, metadata, ownership, review status, approvals, and discoverability.": "Apoyé una migración de la base de conocimiento de Zendesk, alineando la estructura de la información, los metadatos, la responsabilidad, el estado de revisión, las aprobaciones y la facilidad de localización.",
-  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 y MadCap Flare para bases de conocimiento; Git, GitHub y Markdown para docs-as-code; Glean e ingeniería de prompts para el conocimiento asistido por IA; Snagit, Final Cut Pro y Google Vids para vídeo, locución y GIF."
+  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 y MadCap Flare para bases de conocimiento; Git, GitHub y Markdown para docs-as-code; Glean e ingeniería de prompts para el conocimiento asistido por IA; Snagit, Final Cut Pro y Google Vids para vídeo, locución y GIF.",
+  "Email help": "Ayuda con el correo",
+  "No email program opened? Write to": "¿No se abrió ningún programa de correo? Escriba a",
+  "Copy the address": "Copiar la dirección",
+  "Write in Gmail": "Escribir en Gmail"
  }
 }

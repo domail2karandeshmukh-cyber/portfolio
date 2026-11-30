@@ -543,6 +543,10 @@
   "More than five years of documentation work, most recently as a technical writer at MongoDB and Magna International. I turn what engineers know into steps a reader can follow, and I test every step on the real product.": "Mehr als fünf Jahre Dokumentationsarbeit, zuletzt als technischer Redakteur bei MongoDB und Magna International. Ich mache aus dem Wissen von Ingenieuren Schritte, denen Leser folgen können, und teste jeden Schritt am echten Produkt.",
   "Questions to Settle Before Publishing": "Fragen, die vor der Veröffentlichung zu klären sind",
   "Supported a Zendesk knowledge-base migration, aligning information structure, metadata, ownership, review status, approvals, and discoverability.": "Eine Migration der Zendesk-Wissensdatenbank unterstützt: Informationsstruktur, Metadaten, Zuständigkeiten, Prüfstatus, Freigaben und Auffindbarkeit abgestimmt.",
-  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 und MadCap Flare für Wissensdatenbanken; Git, GitHub und Markdown für Docs-as-Code; Glean und Prompt Engineering für KI-gestütztes Wissen; Snagit, Final Cut Pro und Google Vids für Video, Voiceover und GIFs."
+  "Zendesk Guide, Confluence, Document360, and MadCap Flare for knowledge bases; Git, GitHub, and Markdown for docs-as-code; Glean and prompt engineering for AI-assisted knowledge; Snagit, Final Cut Pro, and Google Vids for video, voiceover, and GIFs.": "Zendesk Guide, Confluence, Document360 und MadCap Flare für Wissensdatenbanken; Git, GitHub und Markdown für Docs-as-Code; Glean und Prompt Engineering für KI-gestütztes Wissen; Snagit, Final Cut Pro und Google Vids für Video, Voiceover und GIFs.",
+  "Email help": "Hilfe zur E-Mail",
+  "No email program opened? Write to": "Kein E-Mail-Programm geöffnet? Schreiben Sie an",
+  "Copy the address": "Adresse kopieren",
+  "Write in Gmail": "In Gmail schreiben"
  }
 }
