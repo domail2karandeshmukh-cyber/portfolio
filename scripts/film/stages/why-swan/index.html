@@ -72,6 +72,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 #intro h1{margin:0;font:400 96px/.96 var(--serif);letter-spacing:-.03em}
 #intro p.sub{margin:28px 0 0;font:400 22px/1.45 var(--sans);color:#C9CBD1;max-width:28em}
 #intro p.sub b{color:#fff;font-weight:600}
+#intro p.voice{margin:18px 0 0;font:500 13px/1 var(--mono);color:#8E9097}
 #intro .hi{display:inline-block;width:.55em;height:.55em;margin-left:.12em;border-radius:50%;background:var(--annot);vertical-align:.08em;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.8,.4,1)}
 #intro .hi.on{transform:scale(1)}
 
@@ -153,6 +154,11 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .player .scr{position:relative;width:500px;height:281px}
 .player .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .player .scr img.on{opacity:1}
+.player .gif{position:absolute;inset:0;z-index:1;background:#FDF9F2;opacity:0;transition:opacity .3s}
+.player .gif.on{opacity:1}
+.player .gif img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.player .gif img.on{visibility:visible}
+.player .rec.g{background:var(--blue)}
 .player .rec{position:absolute;right:12px;top:30px;z-index:2;font:600 12px/1 var(--sans);color:#fff;background:var(--red);padding:6px 9px;border-radius:4px}
 .player .ctl{display:flex;align-items:center;gap:10px;padding:9px 12px}
 .player .ctl i{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -209,7 +215,17 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .life{display:flex;gap:7px}
 .life span{flex:1;text-align:center;font:500 14px/1.2 var(--sans);padding:12px 4px;border-radius:6px;background:#fff;border:1px solid var(--rule);color:var(--mute);transition:background .3s,color .3s,border-color .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
 .life span.lit{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-3px)}
-#process .loc{left:0;top:72px;width:452px}
+#process .page{position:absolute;left:0;top:78px;width:452px;box-sizing:border-box;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+#process .pk{margin:0 0 8px;font:500 12px/1 var(--mono);color:var(--mute)}
+#process .page h3{margin:0 0 14px;font:400 30px/1.1 var(--serif);color:var(--ink)}
+#process .page dl{display:grid;grid-template-columns:90px 1fr;gap:8px 12px;margin:0;font:400 15px/1.3 var(--sans)}
+#process .page dt{color:var(--mute)}#process .page dd{margin:0;color:var(--ink)}
+#process .st{display:inline-block;font:650 14px/1 var(--sans);padding:6px 10px;border-radius:99px;background:#ECECE8;color:var(--ink2);transition:background .3s,color .3s,transform .35s cubic-bezier(.2,1.8,.4,1)}
+#process .st.bump{transform:scale(1.12)}
+#process .st.live{background:var(--green);color:#fff}
+#process .st.old{background:var(--ink);color:#fff}
+#process .teams{position:absolute;left:478px;top:78px;width:278px}
+#process .teams .chips{margin-top:4px}
 #process .loc .lab{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(11,11,12,.9);color:#C9CBD1;font:400 13px/1.4 var(--sans);padding:9px 11px;border-radius:6px}
 #process .loc .lab b{display:block;color:var(--annot);font:600 13px/1.3 var(--sans);margin-bottom:3px}
 #process .langs{position:absolute;left:478px;top:72px;width:278px}
@@ -226,21 +242,26 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 .pbi.on svg rect:nth-child(2){transition-delay:.12s}.pbi.on svg rect:nth-child(3){transition-delay:.24s}.pbi.on svg rect:nth-child(4){transition-delay:.36s}.pbi.on svg rect:nth-child(5){transition-delay:.48s}
 .pbi b{display:block;font:400 30px/1.05 var(--serif)}
 .pbi p.t{margin:8px 0 0;font:400 15px/1.4 var(--sans);color:#C9CBD1}
-.plan{position:absolute;left:304px;top:6px;width:452px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px 16px 12px;box-sizing:border-box}
-.plan h3{margin:0 0 10px;font:650 15px/1.2 var(--sans);color:var(--ink)}
-.plan .row{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid var(--rule);opacity:.25;transform:translateX(8px);transition:opacity .3s,transform .4s var(--ease)}
+.plan{position:absolute;left:0;top:6px;width:756px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px 16px 12px;box-sizing:border-box}
+.plan h3{margin:0 0 10px;font:650 17px/1.2 var(--sans);color:var(--ink)}
+.plan .row{display:grid;grid-template-columns:230px 1fr 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid var(--rule);opacity:.25;transform:translateX(8px);transition:opacity .3s,transform .4s var(--ease)}
 .plan .row.on{opacity:1;transform:none}
-.plan .row b{font:650 14px/1.3 var(--sans);color:var(--ink);grid-row:span 2}
-.plan .row span{font:400 13.5px/1.35 var(--sans);color:var(--ink2)}
+.plan .row b{font:650 15px/1.3 var(--sans);color:var(--ink)}
+.plan .row span{font:400 14.5px/1.35 var(--sans);color:var(--ink2)}
 .plan .row span.a{color:var(--green);font-weight:600}
 .plan .note{margin:8px 0 0;font:400 12px/1.3 var(--sans);color:var(--mute)}
 /* 9c. accessibility */
 .altcard{position:absolute;left:0;top:6px;width:420px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,17,17,.08),0 24px 48px -20px rgba(17,17,17,.35)}
-.altcard img{display:block;width:100%;height:190px;object-fit:cover;object-position:0 0}
+.altcard img{display:block;width:100%;height:150px;object-fit:cover;object-position:0 0}
 .altcard .alt{padding:11px 14px 13px;border-top:1px solid var(--rule);font:400 13.5px/1.45 var(--sans);color:var(--ink2);opacity:0;transition:opacity .4s}
 .altcard .alt.on{opacity:1}
 .altcard .alt code{font:600 12px/1 var(--mono);color:#fff;background:var(--blue);padding:3px 6px;border-radius:3px;margin-right:6px}
-.twelve{position:absolute;left:0;top:360px;width:420px;display:flex;align-items:baseline;gap:12px}
+.loc2{position:absolute;left:0;top:326px;width:420px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px}
+.loc2 img{width:150px;height:84px;object-fit:cover;object-position:0 0;border-radius:6px}
+.loc2 p{margin:0;font:400 13px/1.35 var(--sans);color:var(--ink2)}
+.loc2 b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.altcard .n12{display:block;color:var(--ink);font-weight:650;margin-bottom:3px}
+.twelve{display:none}
 .twelve b{font:400 64px/1 var(--serif);color:var(--ink);letter-spacing:-.02em}
 .twelve span{font:400 16px/1.35 var(--sans);color:var(--ink2)}
 .axe{position:absolute;left:444px;top:6px;width:312px;box-sizing:border-box;background:var(--night);color:#fff;border-radius:12px;padding:18px 20px 20px}
@@ -293,6 +314,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
   <p class="k">For Swan's Technical Writer role</p>
   <h1>Hello, Swan Team<span class="hi" id="hi"></span></h1>
   <p class="sub"><b>Karan Deshmukh, technical writer.</b> Every requirement of your posting, with proof, in under three minutes.</p>
+  <p class="voice">My words, narrated with an AI voice.</p>
 </div></section>
 
 <section class="slide" id="who"><div class="cam">
@@ -336,7 +358,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 <section class="slide" id="api"><div class="cam">
   <h2 class="q" id="q-api">APIs?</h2>
   <div class="body" id="b-api">
-    <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">his library API</span></div><pre><span id="g-q1"><span class="k">query</span> FirstPage {</span><span id="g-q2">  documents(<span class="k">first</span>: <span class="n">3</span>) {</span><span id="g-q3">    totalCount</span><span id="g-q4">    edges { node { id title kind } }</span><span id="g-q5">  }</span><span id="g-q6">}</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "documents": {</span><span id="g-r2">  "totalCount": <span class="n">25</span>,</span><span id="g-r3">  "edges": [{ "node": { "id": <span class="s">"cg-threat"</span>,</span><span id="g-r4">      "title": <span class="s">"Threat model"</span>, …</span></pre></div>
+    <div class="gq in" id="g1"><div class="hd"><b>POST</b>/graphql<span style="margin-left:auto;color:#8E9097">my library API</span></div><pre><span id="g-q1"><span class="k">query</span> FirstPage {</span><span id="g-q2">  documents(<span class="k">first</span>: <span class="n">3</span>) {</span><span id="g-q3">    totalCount</span><span id="g-q4">    edges { node { id title kind } }</span><span id="g-q5">  }</span><span id="g-q6">}</span></pre><pre class="res"><span class="lb">Response, recorded on the build</span><span id="g-r1">{ "data": { "documents": {</span><span id="g-r2">  "totalCount": <span class="n">25</span>,</span><span id="g-r3">  "edges": [{ "node": { "id": <span class="s">"cg-threat"</span>,</span><span id="g-r4">      "title": <span class="s">"Threat model"</span>, …</span></pre></div>
     <div class="checks in" id="g2"><h3>Checked on every build</h3><ol><li id="g-c1"><i></i>Read the first page</li><li id="g-c2"><i></i>Read the next page</li><li id="g-c3"><i></i>Keep one kind of document</li><li id="g-c4"><i></i>Read one document</li><li id="g-c5"><i></i>Feedback without a token<em>ERROR</em></li><li id="g-c6"><i></i>A field that doesn't exist<em>ERROR</em></li><li class="more" id="g-c7"><i></i>and 5 more, errors included</li></ol>
       <div class="pass in" id="g4"><span>Answers that match</span><b><span id="gn">0</span> of 11</b></div></div>
     <div class="fails in" id="g3"><b>If one answer changes, the build fails.</b> The guide can't drift from the API.</div>
@@ -362,49 +384,48 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
       <div class="row t-no in" id="x2"><span class="tag">False</span><span class="why">On the server, <b>the user signed in with the password alone.</b> Recorded in evidence.json.</span></div>
       <div class="row t-ok in" id="x3"><span class="tag">Fixed</span><span class="why"><b>Add Configure OTP in Required user actions, then Save,</b> with a caution that says why.</span></div>
     </div>
-    <div class="mdb"><span class="chip pop" id="x4">GPT knowledge pack at MongoDB</span><span class="chip pop" id="x5">Human validation before publication</span></div>
+    <div class="mdb"><span class="chip pop" id="x4">GPT knowledge pack, MongoDB</span><span class="chip pop" id="x6">Prompts and sources</span><span class="chip pop" id="x5">Human validation</span></div>
   </div>
 </div></section>
 
 <section class="slide" id="media"><div class="cam">
   <h2 class="q" id="q-media">Visuals?</h2>
   <div class="body" id="b-media">
-    <div class="player"><div class="scr"><span class="rec">REC</span><img id="f1" class="on" src="kc-50.jpg" alt=""><img id="f2" src="kc-75.jpg" alt=""><img id="f3" src="kc-100.jpg" alt=""><img id="f4" src="kc-125.jpg" alt=""></div>
-      <div class="ctl"><i></i><div class="pb" id="pb"><span></span></div><small>Reset a User's OTP Credential</small></div></div>
+    <div class="player"><div class="scr"><span class="rec">REC</span><img id="f1" class="on" src="kc-50.jpg" alt=""><img id="f2" src="kc-75.jpg" alt=""><img id="f3" src="kc-100.jpg" alt=""><img id="f4" src="kc-125.jpg" alt=""><div class="gif" id="gif"><img id="gf0" src="gif-00.jpg" alt=""><img id="gf1" src="gif-01.jpg" alt=""><img id="gf2" src="gif-02.jpg" alt=""><img id="gf3" src="gif-03.jpg" alt=""><img id="gf4" src="gif-04.jpg" alt=""><img id="gf5" src="gif-05.jpg" alt=""><img id="gf6" src="gif-06.jpg" alt=""><img id="gf7" src="gif-07.jpg" alt=""><img id="gf8" src="gif-08.jpg" alt=""><img id="gf9" src="gif-09.jpg" alt=""><img id="gf10" src="gif-10.jpg" alt=""><img id="gf11" src="gif-11.jpg" alt=""><img id="gf12" src="gif-12.jpg" alt=""><img id="gf13" src="gif-13.jpg" alt=""><img id="gf14" src="gif-14.jpg" alt=""><img id="gf15" src="gif-15.jpg" alt=""><img id="gf16" src="gif-16.jpg" alt=""><img id="gf17" src="gif-17.jpg" alt=""><img id="gf18" src="gif-18.jpg" alt=""><img id="gf19" src="gif-19.jpg" alt=""><img id="gf20" src="gif-20.jpg" alt=""><img id="gf21" src="gif-21.jpg" alt=""><img id="gf22" src="gif-22.jpg" alt=""><img id="gf23" src="gif-23.jpg" alt=""><img id="gf24" src="gif-24.jpg" alt=""><img id="gf25" src="gif-25.jpg" alt=""><img id="gf26" src="gif-26.jpg" alt=""><img id="gf27" src="gif-27.jpg" alt=""><img id="gf28" src="gif-28.jpg" alt=""><img id="gf29" src="gif-29.jpg" alt=""><img id="gf30" src="gif-30.jpg" alt=""><img id="gf31" src="gif-31.jpg" alt=""><img id="gf32" src="gif-32.jpg" alt=""><img id="gf33" src="gif-33.jpg" alt=""><img id="gf34" src="gif-34.jpg" alt=""><img id="gf35" src="gif-35.jpg" alt=""></div></div>
+      <div class="ctl"><i></i><div class="pb" id="pb"><span></span></div><small id="ptitle">Reset a User's OTP Credential</small></div></div>
     <div class="tracks in" id="tr"><div class="v"><label>Video</label><span style="left:0;width:30%"></span><span style="left:32%;width:26%"></span><span style="left:60%;width:40%"></span></div><div class="a"><label>Voiceover</label><span style="left:3%;width:40%"></span><span style="left:46%;width:44%"></span></div><div class="c"><label>Captions</label><span style="left:3%;width:18%"></span><span style="left:24%;width:20%"></span><span style="left:47%;width:22%"></span><span style="left:72%;width:20%"></span></div></div>
-    <div class="strip in" id="gs"><b>GIF</b><img src="kc-50.jpg" alt=""><img src="kc-75.jpg" alt=""><img src="kc-100.jpg" alt=""><img src="kc-125.jpg" alt=""></div>
     <div class="list">
       <span class="chip pop" id="t1">Product Videos</span><span class="chip pop" id="t2">Narrated Walkthroughs</span><span class="chip pop" id="t3">Voiceover</span><span class="chip pop" id="t4">GIFs</span><span class="chip pop" id="t5">Annotated Screenshots</span>
       <span class="chip t pop" id="t6">Snagit</span><span class="chip t pop" id="t7">Final Cut Pro</span><span class="chip t pop" id="t8">Google Vids</span>
     </div>
-    <div class="yt pop" id="yt"><img src="qr-yt.svg" alt=""><span><b>Watch his videos</b><small>Scan for his YouTube playlist</small></span></div>
+    <div class="yt pop" id="yt"><img src="qr-yt.svg" alt=""><span><b>Watch my videos</b><small>Scan for my YouTube playlist</small></span></div>
   </div>
 </div></section>
 
 <section class="slide" id="process"><div class="cam">
-  <h2 class="q" id="q-process">The Whole Process</h2>
+  <h2 class="q" id="q-process">The Whole Lifecycle?</h2>
   <div class="body" id="b-process">
     <div class="life"><span id="l1">Intake</span><span id="l2">Draft</span><span id="l3">Self-Edit</span><span id="l4">SME Review</span><span id="l5">Approval</span><span id="l6">Publish</span><span id="l7">Archive</span></div>
-    <div class="shot loc in" id="q1"><img src="pseudo.png" alt=""><span class="lab"><b>Translation test</b> A pseudo-locale accents every word and makes it longer. Any plain text left is a string a translator can't reach.</span></div>
-    <div class="langs in" id="q2"><b>29</b><p>languages covered by the localization workflows he supported at Magna</p>
-      <div class="chips"><span class="chip" id="e1">Engineering</span><span class="chip" id="e2">Product</span><span class="chip" id="e3">Support</span></div></div>
+    <div class="page in" id="q1"><p class="pk">One page, from request to retirement</p><h3>Reset a User's OTP Credential</h3>
+      <dl><dt>Owner</dt><dd>Karan Deshmukh</dd><dt>Version</dt><dd>1.2</dd><dt>Status</dt><dd><b class="st" id="st">Requested</b></dd></dl></div>
+    <div class="teams in" id="q2"><p class="pk">Working with</p><div class="chips"><span class="chip" id="e1">Engineering</span><span class="chip" id="e2">Product</span><span class="chip" id="e3">Support</span></div></div>
   </div>
 </div></section>
 
 <section class="slide" id="measure"><div class="cam">
-  <h2 class="q" id="q-measure">Dashboards?</h2>
+  <h2 class="q" id="q-measure">Performance?</h2>
   <div class="body" id="b-measure">
-    <div class="pbi in" id="p1"><p class="lb">At Magna</p><svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><rect x="0" y="30" width="16" height="30" rx="2" fill="#2F6BFF"/><rect x="26" y="14" width="16" height="46" rx="2" fill="#6CE975"/><rect x="52" y="22" width="16" height="38" rx="2" fill="#F4C542"/><rect x="78" y="6" width="16" height="54" rx="2" fill="#6CE975"/><rect x="104" y="18" width="16" height="42" rx="2" fill="#2F6BFF"/></svg><b>Power BI</b><p class="t">Dashboards of delivery and review status</p></div>
-    <div class="plan in" id="p2"><h3>For every page: what he would measure, and the fix</h3><div class="row" id="m1"><b>Can readers find it?</b><span>Searches with no result</span><span class="a">Add the missing terms to titles</span></div><div class="row" id="m2"><b>Does it solve the task?</b><span>“Was this helpful?” answers</span><span class="a">Read every “no” and fix the step</span></div><div class="row" id="m3"><b>Does it cut support load?</b><span>Tickets per month, before and after</span><span class="a">A rise flags a page out of date</span></div><div class="row" id="m4"><b>Is it still true?</b><span>Days since the last review</span><span class="a">Review it before the next release</span></div><p class="note">A plan from his case study, with no invented numbers.</p></div>
+    
+    <div class="plan in" id="p2"><h3>For every page: what I track, and the fix</h3><div class="row" id="m1"><b>Can readers find it?</b><span>Searches with no result</span><span class="a">Add the missing terms to titles</span></div><div class="row" id="m2"><b>Does it solve the task?</b><span>“Was this helpful?” answers</span><span class="a">Read every “no” and fix the step</span></div><div class="row" id="m3"><b>Does it cut support load?</b><span>Tickets per month, before and after</span><span class="a">A rise flags a page out of date</span></div><div class="row" id="m4"><b>Is it still true?</b><span>Days since the last review</span><span class="a">Review it before the next release</span></div><p class="note">The plan from my case study, with no invented numbers.</p></div>
   </div>
 </div></section>
 
 <section class="slide" id="access"><div class="cam">
-  <h2 class="q" id="q-access">Accessibility?</h2>
+  <h2 class="q" id="q-access">Accessibility and Localization?</h2>
   <div class="body" id="b-access">
-    <div class="altcard in" id="a1"><img src="alt.jpg" alt=""><p class="alt" id="a2"><code>alt</code>The Users page of the admin console. The search box is outlined in green, and the username alex.morgan is outlined and marked 1.</p></div>
-    <div class="twelve in" id="a3"><b>12 of 12</b><span>screenshots with alternative text<br>in his case study</span></div>
-    <div class="axe in" id="a4"><p class="lb">axe-core, WCAG 2.2 AA</p><h3>Every page of his site</h3>
+    <div class="altcard in" id="a1"><img src="alt.jpg" alt=""><p class="alt" id="a2"><code>alt</code><b class="n12">12 of 12 screenshots</b> The Users page of the admin console. The search box is outlined in green, and the username alex.morgan is outlined and marked 1.</p></div>
+    <div class="loc2 in" id="a3"><img src="pseudo.png" alt=""><p><b>Translation test</b>A pseudo-locale accents every word. Plain text left over is a string a translator can't reach.</p></div>
+    <div class="axe in" id="a4"><p class="lb">axe-core, WCAG 2.2 AA</p><h3>Every page of my site</h3>
       <div class="dev" id="a5"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="1" y="1" width="24" height="15" rx="2" fill="none" stroke="#C9CBD1" stroke-width="2"/><path d="M9 21h8M13 16v5" stroke="#C9CBD1" stroke-width="2"/></svg>On a desktop<em>checked</em></div><div class="dev" id="a6"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="8" y="1" width="11" height="20" rx="2.5" fill="none" stroke="#C9CBD1" stroke-width="2"/><path d="M12 17.5h3" stroke="#C9CBD1" stroke-width="2"/></svg>On a phone<em>checked</em></div>
       <div class="zero in" id="a7"><b>0</b><span>WCAG problems</span></div></div>
   </div>
@@ -412,12 +433,12 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 
 <section class="slide dark" id="card"><div class="cam">
   <h2 class="in" id="z1">Every Requirement, <em>Answered</em></h2>
-  <p class="ready in" id="z4">Karan is ready to start. Scan for more.</p>
+  <p class="ready in" id="z4">I'm ready to start. Scan for more.</p>
   <div class="codes">
-    <figure class="code main pop" id="sc1"><img src="qr.svg" alt=""><b>His Portfolio</b><small>Made for Swan</small></figure>
-    <figure class="code pop" id="sc2"><img src="qr-yt.svg" alt=""><b>His Videos</b><small>YouTube playlist</small></figure>
-    <figure class="code pop" id="sc3"><img src="qr-gif.svg" alt=""><b>His GIFs</b><small>How-to GIFs on Drive</small></figure>
-    <figure class="code pop" id="sc4"><img src="qr-cv.svg" alt=""><b>His CV</b><small>PDF</small></figure>
+    <figure class="code main pop" id="sc1"><img src="qr.svg" alt=""><b>My Portfolio</b><small>Made for Swan</small></figure>
+    <figure class="code pop" id="sc2"><img src="qr-yt.svg" alt=""><b>My Videos</b><small>YouTube playlist</small></figure>
+    <figure class="code pop" id="sc3"><img src="qr-gif.svg" alt=""><b>My GIFs</b><small>How-to GIFs on Drive</small></figure>
+    <figure class="code pop" id="sc4"><img src="qr-cv.svg" alt=""><b>My CV</b><small>PDF</small></figure>
   </div>
   <div class="reach in" id="z3"><p class="talk" id="z6">Let's talk</p>
     <p class="who"><b>Karan Deshmukh</b>, technical writer<span class="tel" id="tel"></span><span class="mail">domail2karandeshmukh@gmail.com</span><span class="place">Based in France</span></p></div>
@@ -451,6 +472,11 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 // The film calls these. Time moves only when the film moves it, so every count and tick lands on its frames.
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
+function gif(ms) {
+  on("gif"); $("ptitle").textContent = "Share a File with an Expiration Date"; var r = document.querySelector(".player .rec"); r.textContent = "GIF"; r.classList.add("g");
+  for (var k = 0; k < 36; k++) (function (k) { setTimeout(function () { if (k) $("gf" + (k - 1)).classList.remove("on"); $("gf" + k).classList.add("on"); }, k * ms); })(k);
+}
+function status(t, c) { var e = $("st"); e.textContent = t; e.className = "st bump" + (c ? " " + c : ""); setTimeout(function () { e.classList.remove("bump"); }, 300); }
 function seq(ids, gap) { ids.split(" ").forEach(function (i, n) { setTimeout(function () { on(i); }, n * gap); }); }
 function up(id, to, ms) { var b = $(id), n = 0, step = ms / to; (function f() { b.textContent = n; if (n < to) { n++; setTimeout(f, step); } })(); }
 function greet(name) { document.querySelector("#intro h1").innerHTML = "Hello, " + name + "<br>and the Swan Team" + '<span class="hi" id="hi"></span>'; document.querySelector("#intro h1").style.fontSize = "84px"; }
