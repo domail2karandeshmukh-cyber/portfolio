@@ -1,0 +1,411 @@
+"""
+The Brindlemark sandbox API. Brindlemark is a fictional embedded-banking platform, invented for a documentation
+demonstration: it isn't a bank, and it isn't affiliated with Swan or any bank. The sandbox runs on your own computer,
+keeps everything in memory, and moves no money. Every company, account and IBAN in it is invented.
+
+Every request needs an access token from POST /oauth/token. Mutations whose names start with `sandbox` do what, in
+production, a compliance team, a payment scheme or a customer's bank would do.
+"""
+type Query {
+  "The account holder with this ID, or null if there is none."
+  accountHolder(id: ID!): AccountHolder
+  "The account with this ID, or null if there is none."
+  account(id: ID!): Account
+  "The payment with this ID, or null if there is none."
+  payment(id: ID!): Payment
+  """
+  Webhook events, oldest first. `resourceId` keeps the events of one account holder or payment.
+  `first` is how many to return: 1 to 100, and 20 if you leave it out.
+  """
+  webhookEvents(resourceId: ID, first: Int = 20): [WebhookEvent!]!
+  "The webhook event with this ID, or null if there is none."
+  webhookEvent(id: ID!): WebhookEvent
+}
+
+type Mutation {
+  "Registers a company as an account holder. Its verification (KYB) starts as PENDING."
+  onboardCompany(input: OnboardCompanyInput!): OnboardCompanyPayload!
+  "Opens a euro payment account, with a fictional sandbox IBAN, for an account holder whose verification is VERIFIED."
+  openAccount(input: OpenAccountInput!): OpenAccountPayload!
+  """
+  Sends a SEPA credit transfer from an account. The idempotency key makes the request safe to send again: the same key
+  with the same input returns the same payment.
+  """
+  initiateCreditTransfer(input: InitiateCreditTransferInput!): InitiateCreditTransferPayload!
+  "Sandbox only. Sets the result of an account holder's verification, as a compliance team would."
+  sandboxSetVerificationStatus(input: SandboxSetVerificationStatusInput!): SandboxSetVerificationStatusPayload!
+  "Sandbox only. Adds money to an account, as an incoming transfer would."
+  sandboxCreditAccount(input: SandboxCreditAccountInput!): SandboxCreditAccountPayload!
+  "Sandbox only. Settles a payment, as the payment scheme would: INITIATED to PENDING, then BOOKED or REJECTED."
+  sandboxSettlePayment(input: SandboxSettlePaymentInput!): SandboxSettlePaymentPayload!
+  "Sandbox only. Sends a webhook event to your endpoint again, now, with a new timestamp and signature."
+  sandboxResendWebhookEvent(input: SandboxResendWebhookEventInput!): SandboxResendWebhookEventPayload!
+}
+
+"An instant in UTC, in ISO 8601: 2026-12-01T09:00:05Z."
+scalar DateTime
+
+"An amount of money. `value` is a decimal string with two decimals, so no precision is lost: 1250.00."
+type Money {
+  value: String!
+  "An ISO 4217 currency code. Always EUR in this sandbox."
+  currency: String!
+}
+
+input MoneyInput {
+  "A positive amount with at most two decimals: 1250, 1250.5 or 1250.50."
+  value: String!
+  "An ISO 4217 currency code. SEPA transfers are in euros: EUR."
+  currency: String!
+}
+
+"A company that holds payment accounts. Brindlemark checks it (KYB, know your business) before it can open one."
+type AccountHolder {
+  id: ID!
+  legalName: String!
+  registrationNumber: String!
+  "An ISO 3166 two-letter country code."
+  country: String!
+  verificationStatus: VerificationStatus!
+  "Why the verification was refused. Null unless the status is REFUSED."
+  refusalReason: String
+  accounts: [Account!]!
+  createdAt: DateTime!
+}
+
+"Where the account holder's verification (KYB) stands."
+enum VerificationStatus {
+  "Brindlemark is checking the company. It can't open an account yet."
+  PENDING
+  "The checks passed. The company can open accounts."
+  VERIFIED
+  "The checks failed. The company can't open accounts."
+  REFUSED
+}
+
+"The two results a verification can end in."
+enum VerificationDecision {
+  VERIFIED
+  REFUSED
+}
+
+"A euro payment account."
+type Account {
+  id: ID!
+  holder: AccountHolder!
+  name: String!
+  "A fictional sandbox IBAN, in electronic format (no spaces). It starts with ZZ, which is no country's code."
+  iban: String!
+  currency: String!
+  "What you can send now: the booked balance, less the payments that aren't booked or rejected yet."
+  availableBalance: Money!
+  "The balance of the account's ledger. A payment counts here once it is BOOKED."
+  bookedBalance: Money!
+  createdAt: DateTime!
+}
+
+"A SEPA credit transfer sent from an account."
+type Payment {
+  id: ID!
+  account: Account!
+  scheme: PaymentScheme!
+  amount: Money!
+  creditor: Creditor!
+  "The text the creditor sees with the payment."
+  reference: String
+  status: PaymentStatus!
+  "Each status the payment has had, oldest first."
+  statusHistory: [PaymentStatusChange!]!
+  "Why the payment was rejected. Null unless the status is REJECTED."
+  rejectionReason: String
+  idempotencyKey: String!
+  createdAt: DateTime!
+}
+
+"The SEPA scheme a credit transfer is sent through."
+enum PaymentScheme {
+  "SEPA Credit Transfer."
+  SCT
+  "SEPA Instant Credit Transfer."
+  SCT_INST
+}
+
+"Where a payment stands."
+enum PaymentStatus {
+  "Brindlemark accepted the payment and reserved the amount on the account."
+  INITIATED
+  "The payment was sent to the scheme. Brindlemark waits for the answer."
+  PENDING
+  "The payment was settled and debited from the account. A final status."
+  BOOKED
+  "The payment didn't go through, and the amount was released. A final status."
+  REJECTED
+}
+
+"The two final statuses a settlement can end in."
+enum SettlementOutcome {
+  BOOKED
+  REJECTED
+}
+
+type PaymentStatusChange {
+  status: PaymentStatus!
+  at: DateTime!
+}
+
+"Who receives a credit transfer."
+type Creditor {
+  name: String!
+  "The IBAN in electronic format, without spaces."
+  iban: String!
+}
+
+input OnboardCompanyInput {
+  "The company's registered name: 1 to 140 characters."
+  legalName: String!
+  "The company's registration number, as its registry gives it: 1 to 40 characters."
+  registrationNumber: String!
+  "An ISO 3166 two-letter country code, in capitals: FR."
+  country: String!
+}
+
+input OpenAccountInput {
+  accountHolderId: ID!
+  "A name for the account, shown to the account holder: 1 to 60 characters."
+  name: String!
+}
+
+input CreditorInput {
+  "1 to 70 characters."
+  name: String!
+  "The creditor's IBAN, with or without spaces."
+  iban: String!
+}
+
+input InitiateCreditTransferInput {
+  accountId: ID!
+  amount: MoneyInput!
+  creditor: CreditorInput!
+  "SCT if you leave it out."
+  scheme: PaymentScheme = SCT
+  "Up to 140 characters."
+  reference: String
+  """
+  A key you make for this payment, such as a UUID: 1 to 64 letters, digits, hyphens or underscores. Send the same key
+  when you send the same payment again.
+  """
+  idempotencyKey: String!
+}
+
+input SandboxSetVerificationStatusInput {
+  accountHolderId: ID!
+  status: VerificationDecision!
+  "Why the verification was refused. Only with REFUSED."
+  reason: String
+}
+
+input SandboxCreditAccountInput {
+  accountId: ID!
+  amount: MoneyInput!
+}
+
+input SandboxSettlePaymentInput {
+  paymentId: ID!
+  outcome: SettlementOutcome!
+  "Why the payment was rejected. Only with REJECTED."
+  rejectionReason: String
+}
+
+input SandboxResendWebhookEventInput {
+  eventId: ID!
+}
+
+"""
+Something that happened to an account holder or a payment, sent to your webhook endpoint as JSON. `payload` is the
+body of every delivery, byte for byte: the signature covers exactly these bytes.
+"""
+type WebhookEvent {
+  id: ID!
+  "payment.status_changed or account_holder.verification_status_changed."
+  type: String!
+  "The account holder or payment the event is about."
+  resourceId: ID!
+  createdAt: DateTime!
+  payload: String!
+  "Each time the event was sent, oldest first. Empty when no endpoint is set."
+  deliveries: [WebhookDelivery!]!
+  "When the sandbox will send the event again, or null when it won't."
+  nextRetryAt: DateTime
+}
+
+"One time an event was sent to your endpoint."
+type WebhookDelivery {
+  "1 for the first time the event was sent."
+  attempt: Int!
+  reason: DeliveryReason!
+  sentAt: DateTime!
+  "The headers sent with the payload."
+  headers: [HttpHeader!]!
+  "The HTTP status your endpoint answered, or null if it didn't answer within 5 seconds."
+  responseStatus: Int
+}
+
+enum DeliveryReason {
+  "The first delivery, when the event happened."
+  FIRST
+  "A delivery after the previous one failed."
+  RETRY
+  "A delivery you asked for with sandboxResendWebhookEvent."
+  RESEND
+}
+
+type HttpHeader {
+  name: String!
+  value: String!
+}
+
+"A rule of the API that stopped a mutation. Each problem is a type of its own, so a client can handle it by type."
+interface Problem {
+  message: String!
+}
+
+"A field of the input breaks a rule: it is empty, too long, or in the wrong format."
+type InvalidFieldProblem implements Problem {
+  message: String!
+  "The field, as a path in the input: legalName, creditor.name."
+  field: String!
+}
+
+type AccountHolderNotFoundProblem implements Problem {
+  message: String!
+  accountHolderId: ID!
+}
+
+"The account holder's verification isn't VERIFIED, so it can't open an account."
+type AccountHolderNotVerifiedProblem implements Problem {
+  message: String!
+  accountHolderId: ID!
+  verificationStatus: VerificationStatus!
+}
+
+"The account holder's verification already has a result. A result is final."
+type VerificationAlreadyDecidedProblem implements Problem {
+  message: String!
+  accountHolderId: ID!
+  verificationStatus: VerificationStatus!
+}
+
+type AccountNotFoundProblem implements Problem {
+  message: String!
+  accountId: ID!
+}
+
+"The amount isn't a positive number with at most two decimals."
+type InvalidAmountProblem implements Problem {
+  message: String!
+  value: String!
+}
+
+type UnsupportedCurrencyProblem implements Problem {
+  message: String!
+  currency: String!
+  supportedCurrencies: [String!]!
+}
+
+"The creditor's IBAN can't receive a SEPA transfer from the sandbox."
+type InvalidIbanProblem implements Problem {
+  message: String!
+  iban: String!
+  reason: IbanProblemReason!
+}
+
+enum IbanProblemReason {
+  "Not two letters, two digits and up to 30 letters or digits."
+  FORMAT
+  "A country the sandbox doesn't send transfers to."
+  COUNTRY
+  "Not the length of an IBAN of its country."
+  LENGTH
+  "The check digits don't match the rest of the IBAN (ISO 13616, modulo 97)."
+  CHECKSUM
+}
+
+"The available balance is lower than the amount."
+type InsufficientFundsProblem implements Problem {
+  message: String!
+  availableBalance: Money!
+  requestedAmount: Money!
+}
+
+"The idempotency key was already used for a payment with a different input."
+type IdempotencyKeyReusedProblem implements Problem {
+  message: String!
+  idempotencyKey: String!
+  "The payment made with this key."
+  paymentId: ID!
+}
+
+type PaymentNotFoundProblem implements Problem {
+  message: String!
+  paymentId: ID!
+}
+
+"The payment is already BOOKED or REJECTED. Those statuses are final."
+type PaymentAlreadySettledProblem implements Problem {
+  message: String!
+  paymentId: ID!
+  status: PaymentStatus!
+}
+
+type WebhookEventNotFoundProblem implements Problem {
+  message: String!
+  eventId: ID!
+}
+
+"No webhook endpoint is set, so there is nowhere to send the event. Start the sandbox with WEBHOOK_URL."
+type WebhookEndpointNotSetProblem implements Problem {
+  message: String!
+}
+
+type OnboardCompanySuccess {
+  accountHolder: AccountHolder!
+}
+union OnboardCompanyPayload = OnboardCompanySuccess | InvalidFieldProblem
+
+type OpenAccountSuccess {
+  account: Account!
+}
+union OpenAccountPayload = OpenAccountSuccess | AccountHolderNotFoundProblem | AccountHolderNotVerifiedProblem | InvalidFieldProblem
+
+type InitiateCreditTransferSuccess {
+  payment: Payment!
+}
+union InitiateCreditTransferPayload =
+  | InitiateCreditTransferSuccess
+  | AccountNotFoundProblem
+  | InvalidAmountProblem
+  | UnsupportedCurrencyProblem
+  | InvalidIbanProblem
+  | InsufficientFundsProblem
+  | IdempotencyKeyReusedProblem
+  | InvalidFieldProblem
+
+type SandboxSetVerificationStatusSuccess {
+  accountHolder: AccountHolder!
+}
+union SandboxSetVerificationStatusPayload = SandboxSetVerificationStatusSuccess | AccountHolderNotFoundProblem | VerificationAlreadyDecidedProblem
+
+type SandboxCreditAccountSuccess {
+  account: Account!
+}
+union SandboxCreditAccountPayload = SandboxCreditAccountSuccess | AccountNotFoundProblem | InvalidAmountProblem | UnsupportedCurrencyProblem
+
+type SandboxSettlePaymentSuccess {
+  payment: Payment!
+}
+union SandboxSettlePaymentPayload = SandboxSettlePaymentSuccess | PaymentNotFoundProblem | PaymentAlreadySettledProblem
+
+type SandboxResendWebhookEventSuccess {
+  event: WebhookEvent!
+}
+union SandboxResendWebhookEventPayload = SandboxResendWebhookEventSuccess | WebhookEventNotFoundProblem | WebhookEndpointNotSetProblem
