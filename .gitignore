@@ -4,3 +4,5 @@ public/
 .vercel/
 *.log
 __pycache__/
+# Private: the phone number for application CVs
+content/cv/private.json
