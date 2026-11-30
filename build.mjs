@@ -151,7 +151,7 @@ for (const f of reel) {
   console.log(`film: ${f.id} (${f.length}) ${f.title}${f.captions ? ", with captions" : ""}`);
 }
 // Films made to be sent with a link rather than shown in the list of films: the film and its poster, at /films/<id>.mp4.
-for (const id of ["for-swan", "why-swan"]) if (existsSync(`content/films/${id}.mp4`)) {
+for (const id of ["why-swan"]) if (existsSync(`content/films/${id}.mp4`)) {
   await fs.copyFile(`content/films/${id}.mp4`, `${OUT}/films/${id}.mp4`);
   for (const ext of ["jpg", "vtt", "srt"]) if (existsSync(`content/films/${id}.${ext}`)) await fs.copyFile(`content/films/${id}.${ext}`, `${OUT}/films/${id}.${ext}`);
   console.log(`film: ${id}, unlisted`);
