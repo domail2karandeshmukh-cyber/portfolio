@@ -80,6 +80,17 @@
   if (rw) (function () {
     var stage = $(".rw-stage", rw), raw = $(".rw-raw", rw), doc = $(".rw-doc", rw), tabs = $$(".rw-tabs button", rw);
     var state = +rw.dataset.state, timers = [], settle = 0, auto = false;
+    // The stages take turns in one box. The box keeps the tallest stage's height from the start, so the page below it
+    // never moves while the demonstration plays (it used to grow by up to 265 pixels on a phone).
+    var rz = 0;
+    function reserve() {
+      var m = 0;
+      Array.prototype.forEach.call(stage.children, function (c) { m = Math.max(m, c.offsetHeight); });
+      if (m) stage.style.minHeight = m + "px";
+    }
+    reserve();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(reserve, 150); });
     function stagger() {
       $$("mark", raw).forEach(function (m, i) { m.style.setProperty("--i", Math.min(i, 16)); });
       $$("s", raw).forEach(function (m, i) { m.style.setProperty("--i", Math.min(i + 3, 16)); });
