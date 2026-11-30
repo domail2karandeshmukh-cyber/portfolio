@@ -215,7 +215,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 /* 9. how I work: one ticket across the board */
 #process .ex{position:absolute;right:0;top:-46px;margin:0;font:500 12px/1 var(--mono);color:var(--mute)}
 .board{position:absolute;left:0;top:0;width:756px;height:182px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.board .col{background:#ECECE8;border-radius:9px;padding:9px 9px 0}
+.board .col{background:#ECECE8;border-radius:9px;padding:9px 9px 0;transition:background .25s}
 .board .col b{display:flex;justify-content:space-between;font:650 13px/1 var(--sans);color:var(--ink2)}
 .board .col b em{font-style:normal;font-weight:500;color:var(--mute)}
 .board .col.here{background:#E3F5E6}
@@ -500,6 +500,8 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--ni
 var current = document.getElementById("intro"), done = {};
 function $(id) { return document.getElementById(id); }
 function ver(t) { var e = $("ver"); e.textContent = t; e.classList.add("bump"); setTimeout(function () { e.classList.remove("bump"); }, 400); }
+/* The whole lifecycle in one pass: each column lights in turn, left to right. The ticket does not move. */
+function lifecycle() { var c = document.querySelectorAll(".board .col"); [].forEach.call(c, function (e, i) { setTimeout(function () { e.classList.add("here"); }, i * 260); setTimeout(function () { e.classList.remove("here"); }, i * 260 + 520); }); }
 function col(n) { var c = document.querySelectorAll(".board .col"), w = (756 - 4 * 9) / 5 + 9; [].forEach.call(c, function (e, i) { e.classList.toggle("here", i === n); }); $("tk").style.transform = "translateX(" + (n * w) + "px)"; }
 function status(t, c) { var e = $("st"); e.textContent = t; e.className = "st bump" + (c ? " " + c : ""); setTimeout(function () { e.classList.remove("bump"); }, 300); }
 function gifbig(ms) {

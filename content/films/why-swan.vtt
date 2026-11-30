@@ -73,148 +73,158 @@ zero, and published it with Docusaurus.
 APIs?
 
 17
-00:00:48.000 --> 00:00:49.780
+00:00:47.981 --> 00:00:49.668
 I love digging into them.
 
 18
-00:00:49.830 --> 00:00:52.856
-I built a GraphQL API just to document it.
+00:00:49.718 --> 00:00:53.978
+I built an embedded-banking sandbox, a
+GraphQL API like yours,
 
 19
-00:00:52.906 --> 00:00:58.349
-Eleven examples, errors included, run
-against a live server on every build.
+00:00:54.028 --> 00:00:58.704
+just to document it: onboarding, SEPA
+transfers and signed webhooks.
 
 20
-00:00:58.399 --> 00:01:01.255
-If one answer changes, the build fails.
+00:00:58.754 --> 00:01:02.179
+Thirty-six examples run against it on
+every build.
 
 21
-00:01:02.267 --> 00:01:03.267
-Accuracy?
+00:01:02.229 --> 00:01:04.939
+If one answer changes, the build fails.
 
 22
-00:01:02.869 --> 00:01:04.157
-I test what I write.
+00:01:05.933 --> 00:01:06.933
+Accuracy?
 
 23
-00:01:04.207 --> 00:01:08.305
+00:01:06.536 --> 00:01:07.824
+I test what I write.
+
+24
+00:01:07.874 --> 00:01:11.972
 The old article left an account protected
 by a password alone.
 
-24
-00:01:08.355 --> 00:01:11.316
+25
+00:01:12.022 --> 00:01:14.983
 I proved it on Keycloak, and fixed the
 steps.
 
-25
-00:01:11.366 --> 00:01:13.173
+26
+00:01:15.033 --> 00:01:16.839
 In banking, that's the job.
 
-26
-00:01:13.967 --> 00:01:14.967
+27
+00:01:17.633 --> 00:01:18.633
 AI tools?
 
-27
-00:01:14.597 --> 00:01:17.346
+28
+00:01:18.263 --> 00:01:21.013
 For me, they're a power tool, not a pen.
 
-28
-00:01:17.396 --> 00:01:22.736
+29
+00:01:21.063 --> 00:01:26.402
 At MongoDB, I helped improve the prompts
 and sources of a GPT knowledge pack,
 
-29
-00:01:22.786 --> 00:01:24.765
+30
+00:01:26.452 --> 00:01:28.432
 validated before publication.
 
-30
-00:01:24.815 --> 00:01:29.575
+31
+00:01:28.482 --> 00:01:33.241
 And in my case study, my review caught a
 false step the AI had kept.
 
-31
-00:01:30.367 --> 00:01:31.367
+32
+00:01:34.033 --> 00:01:35.033
 Visuals?
 
-32
-00:01:30.924 --> 00:01:34.773
+33
+00:01:34.590 --> 00:01:38.440
 I make those too: product videos, narrated
 walkthroughs,
 
-33
-00:01:34.823 --> 00:01:40.413
+34
+00:01:38.490 --> 00:01:44.080
 voiceovers and annotated screenshots, with
 Snagit, Final Cut Pro and Google Vids.
 
-34
-00:01:40.463 --> 00:01:42.135
+35
+00:01:44.130 --> 00:01:45.801
 And GIFs, like this one.
 
-35
-00:01:48.433 --> 00:01:52.560
-And how I work: a page starts as a Jira
-ticket with acceptance criteria.
-
 36
-00:01:52.610 --> 00:01:56.446
+00:01:52.100 --> 00:01:53.100
+And how I work,
+
+37
+00:01:52.973 --> 00:01:57.812
+across the whole lifecycle: a page starts
+as a Jira ticket with acceptance criteria.
+
+38
+00:01:57.862 --> 00:02:01.711
 I gather the facts from engineering and
 product, draft in a branch,
 
-37
-00:01:56.496 --> 00:01:57.839
+39
+00:02:01.761 --> 00:02:03.108
 and open a pull request.
 
-38
-00:01:57.889 --> 00:02:02.761
+40
+00:02:03.158 --> 00:02:08.047
 Once the review approves it, it ships with
 a release note, and I keep it up to date.
 
-39
-00:02:04.067 --> 00:02:05.067
+41
+00:02:09.333 --> 00:02:10.333
 Performance?
 
-40
-00:02:04.904 --> 00:02:09.183
+42
+00:02:10.171 --> 00:02:14.449
 For every page, I plan what to track:
 searches with no result,
 
-41
-00:02:09.233 --> 00:02:13.771
+43
+00:02:14.499 --> 00:02:19.037
 “was this helpful?” answers and support
 tickets, each with a fix.
 
-42
-00:02:14.767 --> 00:02:16.984
+44
+00:02:20.033 --> 00:02:22.250
 Accessibility and localization?
 
-43
-00:02:17.034 --> 00:02:19.689
+45
+00:02:22.300 --> 00:02:24.956
 Alternative text on every screenshot.
 
-44
-00:02:19.739 --> 00:02:25.540
+46
+00:02:25.006 --> 00:02:30.806
 Axe-core on every page of my site, on a
 desktop and a phone: zero WCAG problems.
 
-45
-00:02:25.590 --> 00:02:30.636
+47
+00:02:30.856 --> 00:02:35.902
 And a pseudo-locale test catches any
 string a translator can't reach.
 
-46
-00:02:31.633 --> 00:02:33.693
+48
+00:02:36.900 --> 00:02:38.960
 Every requirement, answered.
 
-47
-00:02:33.743 --> 00:02:35.125
+49
+00:02:39.010 --> 00:02:40.391
 I'm ready to start.
 
-48
-00:02:35.175 --> 00:02:39.570
+50
+00:02:40.441 --> 00:02:44.837
 Scan a code for my portfolio, my videos,
 my GIFs and my CV.
 
-49
-00:02:39.620 --> 00:02:40.620
+51
+00:02:44.887 --> 00:02:45.887
 Let's talk!

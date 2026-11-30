@@ -150,7 +150,7 @@ _scenes = {
         (at("media", "product videos"), "on('t1')"), (at("media", "narrated"), "on('t2')"), (at("media", "voiceovers"), "on('t3')"),
         (at("media", "annotated"), "on('t5')"), (at("media", "Snagit"), "on('t6')"), (at("media", "Final Cut"), "on('t7')"), (at("media", "Google Vids"), "on('t8')"),
         (at("media", "And GIFs"), "on('t4'); tick('r-plus'); gifbig(80)"), (at("media", "And GIFs") + 6.4, "on('yt')")]),
-    "process": scene("process", 1.2, [(0, "go('process'); ask('process')"), (at("process", "a Jira ticket"), "on('tk'); col(0)"),
+    "process": scene("process", 1.2, [(0, "go('process'); ask('process')"), (at("process", "across the whole lifecycle"), "lifecycle()"), (at("process", "a Jira ticket"), "on('tk'); col(0)"),
         (at("process", "acceptance criteria"), "on('wk1')"), (at("process", "I gather the facts"), "col(1)"),
         (at("process", "draft in a branch"), "on('tkbr'); cls('ac1', 'ok')"), (at("process", "open a pull request"), "col(2); on('wk2'); cls('ac2', 'ok')"),
         (at("process", "the review approves"), "cls('rv1', 'ok'); setTimeout(function () { cls('rv2', 'ok'); }, 350); cls('ac3', 'ok')"),

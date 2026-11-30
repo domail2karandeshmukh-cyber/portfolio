@@ -646,7 +646,7 @@ html[lang=hi] .sig{line-height:1.3}
 
 /* A mailto link that opened nothing, because no email program is set up: the address to copy, and Gmail's compose
    page (app.js). */
-.mail-help{position:fixed;left:50%;bottom:22px;z-index:45;transform:translateX(-50%);width:min(30rem,calc(100vw - 24px));padding:16px 56px 16px 20px;border-radius:var(--r2);background:var(--ink);color:#fff;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);font-size:.96rem;line-height:1.45;animation:lift .35s var(--ease)}
+.mail-help{position:fixed;left:50%;bottom:22px;z-index:45;transform:translateX(-50%);width:min(30rem,calc(100vw - 24px));padding:16px 56px 16px 20px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r2);background:var(--ink);color:#fff;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);font-size:.96rem;line-height:1.45;animation:lift .35s var(--ease)}
 .mail-help p{margin:0 0 12px}
 .mail-help b{font-weight:600;overflow-wrap:anywhere}
 .mail-help-act{display:flex;flex-wrap:wrap;gap:8px}
